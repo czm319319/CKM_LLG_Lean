@@ -1,0 +1,13 @@
+name = "LimitsToLearning"
+defaultTargets = ["LimitsToLearning", "Tools"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "LimitsToLearning"
+
+[[lean_lib]]
+name = "Tools"

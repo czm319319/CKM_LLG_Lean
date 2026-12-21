@@ -1,0 +1,2871 @@
+\documentclass[11pt]{article}
+
+
+\usepackage[onehalfspacing]{setspace}
+\usepackage{graphicx,hyperref,pgfplots,dcolumn,ctable,floatpag,ulem}
+\usepackage{array,multirow,float,subcaption}
+
+\usepackage{comment,etex,authblk,amsmath,fullpage,amsfonts,titletoc,titlesec,amssymb,theorem}
+\usepackage{booktabs} 
+\usepackage{array} 
+\usepackage{adjustbox}
+
+\newlength\mytemplength
+\newcommand\parboxc[3]{
+\settowidth{\mytemplength}{#3}
+\parbox[#1][#2]{\mytemplength}{\centering #3}
+}
+
+
+
+
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\usepackage{graphicx}
+
+\hypersetup{colorlinks=true,
+linkcolor=blue,
+citecolor=blue,
+urlcolor=blue}
+
+\usetikzlibrary{pgfplots.groupplots}
+\usetikzlibrary{patterns, arrows}
+\usetikzlibrary{arrows,positioning,shadows,shapes,calc,fit,backgrounds}
+\usetikzlibrary{decorations.pathreplacing,calc}
+\tikzset{>=stealth}
+
+\reversemarginpar
+\newcommand{\insertfigure}[1]{
+\marginpar{\hspace{-0.3cm}
+\begin{tikzpicture}
+\node[draw=black!40,very thick,rounded corners,fill=black!5,font=\footnotesize,text width=1.3cm,text centered,inner sep=0.15cm] {#1};
+\end{tikzpicture}}}
+
+\floatpagestyle{plain}
+
+\makeatletter
+\def\pgfplots@drawtickgridlines@INSTALLCLIP@onorientedsurf#1{}
+\makeatother
+
+
+
+\usepackage{caption}
+\usepackage{longtable}
+\captionsetup{position=above,
+labelsep=colon,
+labelfont={bf},
+textfont={},
+skip=0.8cm,
+justification=justified,
+margin=0cm}
+
+\captionsetup{position=below,
+labelsep=endash,
+labelfont={sc},
+textfont={},
+skip=0.5cm,
+justification=justified,
+margin=0cm}
+
+
+\definecolor{jy}{RGB}{255,196,105}
+
+\newcommand{\fignotes}[1]{
+\bigskip
+\begin{center}
+\parbox{\textwidth}{\small
+\addtolength{\baselineskip}{0.1\baselineskip}
+#1}
+\end{center}}
+
+\newcommand{\figcap}[2]{
+\caption{#1}
+\begin{center}
+\parbox{\textwidth}{\small
+\addtolength{\baselineskip}{0.1\baselineskip}
+#2}
+\end{center}}
+\usepackage{mathrsfs}
+
+
+
+
+\usepackage{natbib}
+\setlength{\bibhang}{.3in}
+\setlength{\bibsep}{.03in plus0.05in minus0.05in}
+\makeatletter
+\renewcommand{\bibsection}{
+\begin{center}
+\section*{\refname\@mkboth{\MakeUppercase{\refname}}
+{\MakeUppercase{\refname}}}
+
+\end{center}
+}
+\makeatother
+
+
+\setcounter{MaxMatrixCols}{10}
+
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{acknowledgement}[theorem]{Acknowledgment}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{assumption}{Assumption}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{case}[theorem]{Case}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conclusion}[theorem]{Conclusion}
+\newtheorem{condition}[theorem]{Condition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}{Corollary}
+\newtheorem{criterion}[theorem]{Criterion}
+\newtheorem{definition}{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\newtheorem{lemma}{Lemma}
+
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{proposition}{Proposition}
+
+\newtheorem{theorem-app}{Theorem}[section]
+\newtheorem{lemma-app}[theorem-app]{Lemma}
+\newtheorem{proposition-app}[theorem-app]{Proposition}
+
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{solution}[theorem]{Solution}
+\newtheorem{summary}[theorem]{Summary}
+
+
+
+\usepackage{natbib}
+\setlength{\bibhang}{.3in}
+\setlength{\bibsep}{.03in plus0.05in minus0.05in}
+\makeatletter
+\renewcommand{\bibsection}{
+\begin{center}
+\section*{\refname\@mkboth{\MakeUppercase{\refname}}
+{\MakeUppercase{\refname}}}
+
+\end{center}
+}
+\makeatother
+
+\newenvironment{proof}[1][\proofname]{
+\par\normalfont\trivlist\item[\hskip\labelsep\textbf{#1}.]\ignorespaces}
+{\hfill $\square$ 
+\endtrivlist}
+\newcommand{\proofname}{Proof}
+
+\def \E{\epsilon}
+\newcommand{\id}{{\rm Id}}
+\newcommand{\Ls}{\Lambda^s}
+\newcommand{\Sv}{\bar\Lambda}
+\newcommand{\sv}{\bar\lambda}
+\newcommand{\cm}{\mathcal M}
+\newcommand{\cw}{\mathcal W}
+\newcommand{\gs}{\sigma}
+\newcommand{\cU}{{\mathcal U}}
+\newcommand{\gD}{\Delta}
+\newcommand{\ga}{\alpha}
+\newcommand{\gb}{\beta }
+\newcommand{\gl}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gd}{\delta}
+\newcommand{\C}{{\mathbb C}}
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\Prr}{{\mathbb P}}
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\D}{{\mathbb D}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\Var}{{\operatorname{Var}}}
+\newcommand{\gO}{\Omega}
+\newcommand{\go}{\omega}
+\newcommand{\Exp}{{\operatorname{Exp}}}
+\newcommand{\Tail}{{\operatorname{Tail}}}
+\newcommand{\cL}{{\mathcal L}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cf}{\mathcal F}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\gS}{{\Sigma}}
+\newcommand{\bB}{{\bf B}}
+\newcommand{\bD}{{\bf D}}
+\newcommand{\bQ}{{\bf Q}}
+\newcommand{\gL}{{\Lambda}}
+\newcommand{\bM}{{\bf M}}
+\newcommand{\bA}{{\bf A}}
+\newcommand{\cQ}{{\mathcal Q}}
+\newcommand{\supp}{{\rm supp}}
+\newcommand{\cI}{{\mathcal I}}
+\newcommand{\cZ}{{\mathcal Z}}
+\newcommand{\Cov}{{\rm Cov}}
+\newcommand{\bX}{{\bf X}}
+\newcommand{\bq}{{\bf q}}
+\newcommand{\bP}{{\bf P}}
+\newcommand{\bS}{{\bf S}}
+\newcommand{\cF}{{\mathcal F}}
+\newcommand{\cE}{{\mathcal E}}
+\newcommand{\cM}{{\mathcal M}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{{\mathcal S}}
+\newcommand{\cX}{{\mathcal X}}
+\newcommand{\cH}{{\mathcal H}}
+\newcommand{\cA}{{\mathcal A}}
+\newcommand{\cG}{{\mathcal G}}
+\newcommand{\cK}{{\mathcal K}}
+\newcommand{\cB}{{\mathcal B}}
+\newcommand{\cC}{{\mathcal C}}
+\newcommand{\bR}{{\bf R}}
+\newcommand{\bb}{{\bf b}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ve}{\operatorname{vec}}
+\newcommand{\cV}{{\mathcal{V}}}
+\newcommand{\bZ}{{\bf Z}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pr}{\Pi}
+\newcommand{\ps}{\Pi^{s}}
+\newcommand{\pa}{\Pi^{a}}
+\newcommand{\psh}{\hat\Pi^{s}}
+\newcommand{\pah}{\hat\Pi^{a}}
+\newcommand{\w}{w}
+\newcommand{\ws}{w^{s}}
+\newcommand{\wa}{w^{a}}
+\newcommand{\wo}{v}
+\newcommand{\woo}{u}
+\newcommand{\wi}{\hat w^{a}}
+\newcommand{\ls}{\lambda^{s}}
+\newcommand{\la}{\lambda^{a}}
+\newcommand{\Li}{L}
+\newcommand{\op}{'}
+\newcommand{\esssup}{\operatorname{esssup}}
+
+\newcommand{\Si}{{\Psi_R}}
+\newcommand{\Sit}{\Sigma_{R,t}}
+\newcommand{\Ss}{\Sigma_{S}}
+\newcommand{\Prob}{\operatorname{Prob}}
+\newcommand{\qt}{\tilde{q}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\um}{\underline{m}}
+\newcommand{\tum}{\widetilde{m}}
+\newcommand{\bPsi}{{\bf\Psi}}
+
+\usepackage{bbm}
+\usepackage{color}
+\long\def\cmt#1{{\color{blue}\sf[#1]}}
+\long\def\onur#1{{\color{red}\sf[#1]}}
+\long\def\confusion#1{{\color{brown}\sf[#1]}}
+ 
+\newcommand{\edit}[1]{{\color{blue}#1}}
+\newcommand{\del}[1]{{\color{red}\sout{#1}}}
+\newcommand{\editcolor}{}
+
+\usepackage{mathtools}
+
+
+
+\widowpenalty=20000
+
+\clubpenalty=500
+\hyphenpenalty=500
+
+
+\newcommand{\ascom}[1]{\colorbox{yellow}{\scriptsize{{ [AS}: #1 \textbf{]}}}}
+
+
+\newcommand{\be}{\begin{equation}}
+\newcommand{\wt}{\tilde \omega}
+\newcommand{\kt}{\tilde k}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+\newcommand{\bee}{\begin{equation*}}
+\newcommand{\eee}{\end{equation*}}
+\def\SM#1{{\color [rgb]{0,0.0,0.8} [SM: #1]}}
+\def\FP#1{{\color [rgb]{0,0.8,0.0} [FP: #1]}}
+\newcommand{\sgn}{\textrm{sgn}}
+
+
+
+\newcounter{procedure}
+\newenvironment{procedure}[1][]{
+\refstepcounter{procedure}
+\par\medskip
+\noindent \textbf{Procedure~\theprocedure. #1}\rmfamily
+\par\medskip
+}{\par\medskip}
+
+
+\emergencystretch=3em
+
+
+
+\newcolumntype{d}[1]{D{.}{.}{#1}} 
+\newcommand{\hd}[1]{\multicolumn{1}{c}{#1}} 
+
+\newcommand{\shorttablesetup}{\centering\setstretch{1}\small\setlength{\tabcolsep}{3pt}
+\captionsetup{position=above,skip=8pt}}
+
+
+\newcommand{\longtablesetup}{\centering\setstretch{1}\scriptsize\renewcommand{\arraystretch}{0.97}\setlength{\tabcolsep}{3pt}
+\captionsetup{font=scriptsize,position=above,skip=6pt}\thisfloatpagestyle{plain}}
+
+\makeatletter
+\newcolumntype{e}[1]{>{\editcolor\DC@{.}{.}{#1}}c<{\DC@end}}
+\makeatother
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\lhead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newenvironment{printed}{\par\smallskip\noindent\itshape\ignorespaces}{\par\smallskip}
+\begin{document}
+\begin{center}
+{\Large\bfseries Limits to (Machine) Learning: Statement Ledger}\\[0.8em]
+Zhimin Chen, Bryan Kelly, and Semyon Malamud
+\end{center}
+\noindent For each numbered result of the paper, in printed order, this ledger quotes the printed
+statement, names the Lean theorems that prove it, and gives the Lean statement in mathematical
+notation.
+\section*{Proposition 1}
+\lhead{Printed statement.}
+\begin{printed}
+For the linear estimator (11),
+\begin{equation*}\tag{18}
+\begin{aligned}
+&MSE_{OOS}(\hat f)\ =\ E_{OOS}[\eps^2]\ +\ \widehat\cB\ +\ \widehat\cI\ +\ \widehat\cV\,,
+\end{aligned}
+\end{equation*}
+where
+\begin{equation*}\tag{19}
+\begin{aligned}
+&\widehat\cB\ =\ \underbrace{E_{OOS}[(f-\hat f^s)^2]}_{{bias}}\ \ge\ 0\\
+&\widehat\cV\ =\ \underbrace{E_{OOS}[(\hat f^\eps)^2]}_{{variance}}\ \ge\ 0,
+\end{aligned}
+\end{equation*}
+and
+\begin{equation*}\tag{20}
+\widehat\cI\ =\ \underbrace{-2E_{OOS}[(f-\hat f^s)(\hat f^\eps-\eps)+\eps \hat f^\eps]}_{interaction}.
+\end{equation*}
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_dec} (module \lean{Decomposition}).
+
+\lhead{Lean statement.} Let $T$ and $m$ be sample sizes and let a sample consist of an $m\times T$
+weight matrix $\widehat\cK$, in-sample signal and noise vectors $f,\eps\in\R^T$ and
+out-of-sample vectors $f_{OOS},\eps_{OOS}\in\R^m$. Put $y=f+\eps$, $\hat f=\widehat\cK y$,
+$\hat f^s=\widehat\cK f$, $\hat f^\eps=\widehat\cK\eps$, and let $E_{OOS}$ denote the average over
+the $m$ out-of-sample periods. Then
+$MSE_{OOS}(\hat f)=E_{OOS}[\eps^2]+\widehat\cB+\widehat\cI+\widehat\cV$, $\widehat\cB\ge0$ and
+$\widehat\cV\ge0$, with $\widehat\cB$, $\widehat\cI$ and $\widehat\cV$ defined as in (19)--(20).
+\clearpage
+\section*{Theorem 1}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose that one of the following holds:
+\begin{itemize}
+\item[(a)] Assumption~1 and the regularity conditions of Assumption~3 in Appendix~A.1 hold;
+\item[(b)] $\hat f$ is ridge regression~(12) on signals that may respond to return shocks, and Assumption~7 in Appendix~G holds.
+\end{itemize}
+Then, as $T_{OOS}\to\infty$ in case~(a) and $T,T_{OOS}\to\infty$ in case~(b), with $T/T_{OOS}=O(1)$, the {out-of-sample} MSE from (15) satisfies
+\begin{equation*}\tag{23}
+\liminf \frac{MSE_{OOS}(\hat f)}{1+\widehat\cL}\ \ge\ \underbrace{\gs_\eps^2}_{infeasible}\,
+\end{equation*}
+in probability,\footnote{We say that $\liminf X_T\ge Y_T$ holds in probability if, for every fixed $\delta>0$, $\Prob(X_T<Y_T-\delta)\to0$ along the asymptotic regime of the result in question, or equivalently, the negative part of $X_T-Y_T$ converges to zero in probability.}
+where
+\begin{equation*}\tag{24}
+\widehat\cL\ =\ \frac{1}{T_{OOS}}\tr \Bigl(\widehat\cK'\widehat\cK\Bigr)
+\end{equation*}
+is the Limits-to-Learning Gap (LLG). {The bound is asymptotically exact if $f_t=0$ for all $t\ge 0.$}
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_llg1_case_a} proves case~(a) (module
+\lean{LLG}), and \lean{LimitsToLearning.paper_llg1_case_b} proves case~(b) (module \lean{CaseB}).
+
+\lhead{Lean statement.} Both theorems concern a sequence of experiments indexed by $n$.
+Experiment $n$ has sample sizes $T$ and $T_{OOS}$, a sub-$\sigma$-algebra $\cH$, real processes
+$f_t$, $\eps_t$ and $\gs_t^2$, and a $T_{OOS}\times T$ weight matrix $\widehat\cK$. Training row
+$s=0,\ldots,T-1$ carries $f_s$ and $y_{s+1}=f_s+\eps_{s+1}$, evaluation row
+$t=T,\ldots,T+T_{OOS}-1$ carries $f_t$ and $y_{t+1}=f_t+\eps_{t+1}$, the forecasts are the
+entries of $\widehat\cK y$ with $y=(y_1,\ldots,y_T)'$, $MSE_{OOS}(\hat f)$ is (15),
+$A=\widehat\cK'\widehat\cK/T_{OOS}$, $\widehat\cL=\tr A$ is (24), and
+$\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$. For a nonnegative $X$ and a sub-$\sigma$-algebra
+$\cA$, $E[X\mid\cA]=Y$ (or $\le Y$) means that $\int_G X\,d\Prob$ equals $\int_G Y\,d\Prob$ (or
+is at most $\int_G\max\{Y,0\}\,d\Prob$) for every $G\in\cA$, with values in $[0,\infty]$; the
+equalities here have $Y\ge0$, and a bound $Y$ enters through its positive part.
+
+In case~(a), let $\underline\gs^2$ and $\gs_\eps^2$ be reals and, for each $n$, let $C_\cH$ and
+$C_\cH'$ be random variables. The hypotheses are the following. First, $T_{OOS}\to\infty$ and
+$T/T_{OOS}=O(1)$. Second, for every $n$, Assumption~1, that is: $f_t$, the entries of
+$\widehat\cK$ and $C_\cH$ are $\cH$-measurable; every $\eps_t$ is measurable; $\gs_{t+1}^2$ is
+$\cG_t$-measurable and $\gs_{t+1}^2=E[\eps_{t+1}^2\mid\cG_t]$; $\gs_t^2\ge0$ and
+$\gs_{t+1}^2\ge\underline\gs^2>0$ at every outcome; $\eps_{t+1}$ is integrable with integral zero
+over $G\cap\{C_\cH\le M\}$ for every $G\in\cG_t$ and every real $M$;
+$E[\eps_{t+1}^4\mid\cH]\le C_\cH$; and $\gs_\eps^2>0$ and $E[\eps_{t+1}^2\mid\cH]=\gs_\eps^2$; all
+for every $t\ge0$. Third, $C_\cH=O_p(1)$. Fourth, for every $n$, the volatility-mixing condition
+(A.1) of Assumption~3 in the following form: $C_\cH'$ is $\cH$-measurable, and for every real $M$
+and every $s\ge1$ the variables
+$\xi_{st}=(\gs_s^2-\gs_\eps^2)(\gs_t^2-\gs_\eps^2)\mathbf 1\{C_\cH\le M\}$, $t\ge1$, are integrable
+and, almost surely on $\{C_\cH\le M\}$, $\sum_{t\ge1}|E[\xi_{st}\mid\cH]|\le\max\{C_\cH',0\}$,
+the sum taken in $[0,\infty]$. Fifth, $C_\cH'=O_p(1)$ and $\tr(A^2)=o_p(1)$. The conclusions are that
+$\Prob\bigl(MSE_{OOS}(\hat f)/(1+\widehat\cL)<\gs_\eps^2-\delta\bigr)\to0$ for every $\delta>0$,
+and that, if $f_t=0$ for every $n$, every $t\ge0$ and every outcome, then
+$MSE_{OOS}(\hat f)/(1+\widehat\cL)-\gs_\eps^2=o_p(1)$.
+
+In case~(b), experiment $n$ also carries a dimension $P$, exogenous signals $Z_t\in\R^P$,
+non-random responses $\phi_j\in\R^P$, a random penalty $z$ and, for every $J$, a
+$P\times\min(J,P)$ matrix $U_J$. The signals are defined by (G.6),
+$S_t=Z_t+\sum_{j=0}^{t-1}\phi_j\eps_{t-j}$, and $\Omega=\sum_{j\ge0}\phi_j\phi_j'$. The hypotheses
+are that $\widehat\cK$ is ridge regression (12) on these signals,
+$\widehat\cK=S_{OOS}(zI+\hat\Psi)^{-1}S'/T$ with $\hat\Psi=S'S/T$, $S$ and $S_{OOS}$ stacking the
+training and evaluation rows $S_t'$, and Assumption~7, that is: $T\to\infty$, $T_{OOS}/T$ is
+eventually at least some $c>0$, and $P/T=O(1)$; $\sum_j\|\phi_j\|^2$ is finite for every $n$ and
+bounded uniformly in $n$, and for every $\epsilon>0$ there is a $k$ with
+$\sum_{j\ge k}\|\phi_j\|^2\le\epsilon$ for every $n$; for every $n$, the innovation conditions of
+case~(a), namely the $\cH$-measurability of $f_t$ and $C_Z$, the conditions on $\eps_t$ and
+$\gs_t^2$ given $\cG_t$, the localized mean-zero condition and $E[\eps_{t+1}^4\mid\cH]\le C_Z$,
+with $C_Z$ in place of $C_\cH$, and $C_Z=O_p(1)$; the entries of every $Z_t$ and $z$ are
+$\cH$-measurable, $z>0$ at every outcome, and $1/z=O_p(1)$; $\|Z'Z/T\|_{op}$,
+$\|Z_O'Z_O/T_{OOS}\|_{op}$ and the training and evaluation averages of $f_t^4$ are $O_p(1)$,
+where $Z$ and $Z_O$ stack the training and evaluation rows $Z_t'$; for every $n$ and $J$,
+$U_J'U_J=I$, $\Omega U_J=U_J\diag(\lambda)$ for some vector $\lambda$, and
+$v'\Omega v\le\lambda_iv'v$ for every $i$ and every $v$ with $U_J'v=0$; for every fixed $J\ge1$,
+$\|\gamma_H^{(J)}\|=o_p(1)$ and $\|\gamma_A^{(J)}\|=o_p(1)$, where $\gamma_H^{(J)}$ and
+$\gamma_A^{(J)}$ are the cross-leverages (G.4) with $U=U_J$, $\Theta_j=U_J'\phi_j$ and $H_\perp$,
+$A_\perp$ computed from ridge regression with penalty $z$ on $(I-U_JU_J')Z_t$; and, finally,
+$\gs_\eps^2>0$, $E[\eps_{t+1}^2\mid\cH]=\gs_\eps^2$ for every $n$ and $t$, and the
+volatility-mixing condition of case~(a) for every $n$ with $C_Z$ and an $\cH$-measurable
+$C_Z'=O_p(1)$. The conclusions are those of case~(a).
+\clearpage
+\section*{Theorem 2}
+\lhead{Printed statement.}
+\begin{printed}
+Let $T_{OOS}\to\infty$ in case~(a) and $T,T_{OOS}\to\infty$ in case~(b), and suppose that one of the following holds.\footnote{We set $R^2_{OOS}(\hat f)=1$ and $\widehat\cL_{rob}=0$ on the event $E_{OOS}[y^2]=0$.}
+\begin{itemize}
+\item[(a)] Assumption~2 holds;
+\item[(b)] Assumption~6 in Appendix~G holds.
+\end{itemize}
+Then:
+\begin{itemize}
+\item[(i)] If $f_t=0$ for all $t$ and, in case~(a),
+\begin{equation*}\tag{33}
+\frac{\widehat\cL}{T_{OOS}}=o_p(1),
+\qquad
+\|A-W\|_F^2=o_p(1),
+\end{equation*}
+then
+\begin{equation*}
+R^2_{OOS}(\hat f)+\widehat\cL_{rob}=o_p(1).
+\tag{34}\end{equation*}
+\item[(ii)] Suppose, in case~(a), that the regularity conditions of Assumption~5 in Appendix~B also hold. If, for some $\kappa\ge0$,
+\begin{equation*}\tag{35}
+\sum_{s=1}^T w_s f_{s-1}^2
+\le
+\kappa\widehat\cL E_{OOS}[f^2]+o_p(1),
+\end{equation*}
+then
+\begin{equation*}\tag{36}
+\tilde R_*^2
+\ge
+\frac{R^2_{OOS}(\hat f)+\widehat\cL_{rob}}
+     {1+\kappa\widehat\cL}
+-o_p(1).
+\end{equation*}
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_thm_robust_llg_case_a_i} proves (a)(i) and
+\lean{LimitsToLearning.paper_thm_robust_llg_case_a_ii} proves (a)(ii) (module \lean{LLG});
+\lean{LimitsToLearning.paper_thm_robust_llg_case_b_i} proves (b)(i) and
+\lean{LimitsToLearning.paper_thm_robust_llg_case_b_ii} proves (b)(ii) (module
+\lean{GeneralFeedbackHighDim}).
+
+\lhead{Lean statement.} All four theorems concern a sequence of experiments indexed by $n$.
+Experiment $n$ has sample sizes $T$ and $T_{OOS}$, a sub-$\sigma$-algebra $\cH$, real processes
+$f_t$, $\eps_t$ and $\gs_t^2$, and a $T_{OOS}\times T$ weight matrix $\widehat\cK$. Training row
+$s=0,\ldots,T-1$ carries $f_s$ and $y_{s+1}=f_s+\eps_{s+1}$, evaluation row
+$t=T,\ldots,T+T_{OOS}-1$ carries $f_t$, $y_{t+1}=f_t+\eps_{t+1}$ and $\gs_{t+1}^2$, and the
+forecasts are the entries of $\widehat\cK y$ with $y=(y_1,\ldots,y_T)'$. With
+$A=\widehat\cK'\widehat\cK/T_{OOS}$, $w_s=A_{ss}$, $W=\diag(w_1,\ldots,w_T)$ and
+$\widehat\cL=\tr A$, let $D=E_{OOS}[y^2]$, $R^2_{OOS}(\hat f)=1-MSE_{OOS}(\hat f)/D$,
+$\widehat N=\sum_{s=1}^Tw_sy_s^2$, $\widehat\cL_{rob}=\widehat N/D$, $q=\sum_{s=1}^Tw_sf_{s-1}^2$,
+$a=E_{OOS}[f^2]$, $b=E_{OOS}[\gs^2]$ and $\tilde R_*^2=a/(a+b)$, where a ratio with a zero
+denominator is $0$. Let $\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$. For a nonnegative $X$,
+$E[X\mid\cA]=Y$ (or $\le Y$) means that $\int_GX\,d\Prob$ equals $\int_GY\,d\Prob$ (or is at most
+$\int_G\max\{Y,0\}\,d\Prob$) for every $G\in\cA$, with values in $[0,\infty]$; the equalities here
+have $Y\ge0$, and a bound $Y$ enters through its positive part.
+
+The innovation conditions with a real $\underline\gs^2$ and a random variable $C$ are: $f_t$ and
+$C$ are $\cH$-measurable; every $\eps_t$ is measurable; $\gs_{t+1}^2$ is $\cG_t$-measurable and
+$\gs_{t+1}^2=E[\eps_{t+1}^2\mid\cG_t]$; $\gs_t^2\ge0$ and $\gs_{t+1}^2\ge\underline\gs^2>0$ at
+every outcome; $\eps_{t+1}$ is integrable with integral zero over $G\cap\{C\le M\}$ for every
+$G\in\cG_t$ and every real $M$; and $E[\eps_{t+1}^4\mid\cH]\le C$; all for every $t\ge0$.
+Assumption~2 for experiment $n$ is these conditions with $C=C_\cH$ together with the
+$\cH$-measurability of the entries of $\widehat\cK$.
+
+In (a)(i), the hypotheses are $T_{OOS}\to\infty$; Assumption~2 for every $n$; $C_\cH=O_p(1)$;
+$f_t=0$ for every $n$, every $t\ge0$ and every outcome; $\widehat\cL/T_{OOS}=o_p(1)$; and
+$\|A-W\|_F^2=o_p(1)$. The conclusion is $R^2_{OOS}(\hat f)+\widehat\cL_{rob}=o_p(1)$. In (a)(ii),
+the hypotheses are $T_{OOS}\to\infty$; Assumption~2 for every $n$; $C_\cH=O_p(1)$;
+Assumption~5, that is, $\widehat\cL=O_p(1)$, $\|A\|_{op}=o_p(1)$ for the spectral norm,
+$q=O_p(1)$ and $a=O_p(1)$; and reals $\kappa_n\ge0$ with
+$\Prob(\kappa_n\widehat\cL a<q-\delta)\to0$ for every $\delta>0$. The conclusion is
+$\Prob\bigl(\tilde R_*^2<(R^2_{OOS}(\hat f)+\widehat\cL_{rob})/(1+\kappa_n\widehat\cL)-\delta\bigr)\to0$
+for every $\delta>0$.
+
+In case~(b), experiment $n$ also carries a dimension $P$, exogenous signals $Z_t\in\R^P$,
+non-random responses $\phi_j\in\R^P$, a random penalty $z$ and, for every $J$, a
+$P\times\min(J,P)$ matrix $U_J$. The signals are defined by (G.6),
+$S_t=Z_t+\sum_{j=0}^{t-1}\phi_j\eps_{t-j}$, and $\Omega=\sum_{j\ge0}\phi_j\phi_j'$. Both theorems
+assume that $\widehat\cK$ is ridge regression (12) on these signals,
+$\widehat\cK=S_{OOS}(zI+\hat\Psi)^{-1}S'/T$ with $\hat\Psi=S'S/T$, $S$ and $S_{OOS}$ stacking the
+training and evaluation rows $S_t'$, and Assumption~6, that is: $T\to\infty$ and $T_{OOS}/T$ is
+eventually at least some $c>0$; $\sum_j\|\phi_j\|^2$ is finite for every $n$ and bounded
+uniformly in $n$, and for every $\epsilon>0$ there is a $k$ with
+$\sum_{j\ge k}\|\phi_j\|^2\le\epsilon$ for every $n$; the innovation conditions for every $n$ with
+$C=C_Z$, and $C_Z=O_p(1)$; the entries of every $Z_t$ and $z$ are $\cH$-measurable, $z>0$ at
+every outcome, and $1/z=O_p(1)$; $\|Z'Z/T\|_{op}$, $\|Z_O'Z_O/T_{OOS}\|_{op}$ and the training
+and evaluation averages of $f_t^4$ are $O_p(1)$, where $Z$ and $Z_O$ stack the training and
+evaluation rows $Z_t'$; for every $n$ and $J$, $U_J'U_J=I$, $\Omega U_J=U_J\diag(\lambda)$ for
+some vector $\lambda$, and $v'\Omega v\le\lambda_iv'v$ for every $i$ and every $v$ with
+$U_J'v=0$; and, for every fixed $J\ge1$, $\|\gamma_H^{(J)}\|=o_p(1)$ and
+$\|\gamma_A^{(J)}\|=o_p(1)$, where $\gamma_H^{(J)}$ and $\gamma_A^{(J)}$ are the cross-leverages
+(G.4) with $U=U_J$, $\Theta_j=U_J'\phi_j$ and $H_\perp$, $A_\perp$ computed from ridge regression
+with penalty $z$ on $(I-U_JU_J')Z_t$. In (b)(i), the further hypothesis is $f_t=0$ for every $n$,
+$t$ and outcome, and the conclusion is that of (a)(i). In (b)(ii), the further hypothesis is the
+condition on $\kappa_n\ge0$ of (a)(ii), and the conclusion is that of (a)(ii).
+\clearpage
+\section*{Proposition 2 (LLG for HJ Bounds)}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose $y_{t+1}$ satisfies Assumption~1 with constant conditional variance, $\gs_{t+1}^2=\gs_\eps^2$, the regularity conditions of Assumption~3 for case~(a) of Theorem~1 hold as $T,T_{OOS}\to\infty$ with $T/T_{OOS}=O(1)$, $E[f_t^2]$ does not depend on $t$, and $E_{OOS}[f^2]\to_p E[f_t^2]$. Let $\widetilde{\cM}_{t+1}$ be any SDF with $E_t[\widetilde{\cM}_{t+1}^2]<\infty$, $E_t[\widetilde{\cM}_{t+1}]\neq0$, and $E_t[\widetilde{\cM}_{t+1}R_{t+1}]=0$, such as the IMRS of an agent who knows $f_t$ in (6). Then, in the sense of (25),\footnote{We set $R^2_{OOS}(\hat f)=1$ on the event $E_{OOS}[y^2]=0$ and read the ratio on the right as $+\infty$ when $R^2_{OOS}(\hat f)=1$.}
+\begin{equation*}\tag{43}
+E\left[\frac{\Var_t[\widetilde{\cM}_{t+1}]}{E_t[\widetilde{\cM}_{t+1}]^2}\right]\ \ge\ \lim\sup_{T,T_{OOS}\to\infty} \frac{R^2_{OOS}(\hat f)+\widehat\cL}{1-R_{OOS}^2(\hat f)}.
+\end{equation*}
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_param_learning} (module \lean{HJBounds}).
+
+\lhead{Lean statement.} The statement involves a sequence of experiments, the econometrician's
+samples, and a reference experiment, the return process at the date of the SDF. Each experiment
+has sample sizes $T$ and $T_{OOS}$, a sub-$\sigma$-algebra $\cH$, real processes $f_t$, $\eps_t$
+and $\gs_t^2$, and a $T_{OOS}\times T$ weight matrix $\widehat\cK$, with
+$y_{t+1}=f_t+\eps_{t+1}$, training rows $t=0,\ldots,T-1$, evaluation rows
+$t=T,\ldots,T+T_{OOS}-1$, forecasts $\widehat\cK y$ with $y=(y_1,\ldots,y_T)'$, and
+$\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$. For a nonnegative $X$, $E[X\mid\cA]=Y$ (or $\le Y$)
+means that $\int_GX\,d\Prob$ equals $\int_GY\,d\Prob$ (or is at most $\int_G\max\{Y,0\}\,d\Prob$)
+for every $G\in\cA$, with values in $[0,\infty]$; the equalities here have $Y\ge0$, and a bound $Y$
+enters through its positive part. Assumption~1 for an experiment, with reals $\underline\gs^2$,
+$\gs_\eps^2$ and a random variable $C$, means: $f_t$, the entries of $\widehat\cK$ and $C$ are
+$\cH$-measurable; every $\eps_t$ is measurable; $\gs_{t+1}^2$ is $\cG_t$-measurable and
+$\gs_{t+1}^2=E[\eps_{t+1}^2\mid\cG_t]$; $\gs_t^2\ge0$ and $\gs_{t+1}^2\ge\underline\gs^2>0$ at
+every outcome; $\eps_{t+1}$ is integrable with integral zero over $G\cap\{C\le M\}$ for every
+$G\in\cG_t$ and every real $M$; $E[\eps_{t+1}^4\mid\cH]\le C$; and $\gs_\eps^2>0$ and
+$E[\eps_{t+1}^2\mid\cH]=\gs_\eps^2$; all for every $t\ge0$.
+
+The hypotheses on the sequence are those of Theorem~1(a): $T_{OOS}\to\infty$ and
+$T/T_{OOS}=O(1)$; Assumption~1 for every $n$ with common $\underline\gs^2$, $\gs_\eps^2$ and
+$C=C_\cH=O_p(1)$; for every $n$, (A.1) in the form that $C'_\cH$ is $\cH$-measurable and, for
+every real $M$ and every $s\ge1$, the variables
+$\xi_{st}=(\gs_s^2-\gs_\eps^2)(\gs_t^2-\gs_\eps^2)\mathbf 1\{C_\cH\le M\}$ are integrable and
+$\sum_{t\ge1}|E[\xi_{st}\mid\cH]|\le\max\{C'_\cH,0\}$ almost surely on $\{C_\cH\le M\}$, the sum
+taken in $[0,\infty]$; $C'_\cH=O_p(1)$;
+and $\tr(A^2)=o_p(1)$ for $A=\widehat\cK'\widehat\cK/T_{OOS}$. In addition, for a real $\mu_f$,
+$E_{OOS}[f^2]-\mu_f=o_p(1)$. The reference experiment satisfies Assumption~1 with some
+$\underline\gs_0^2$ and $C_0$ and the same $\gs_\eps^2$, has $\gs_{s+1}^2=\gs_\eps^2$ for every $s$
+and outcome, and has $E[f_s^2]=\mu_f$ for every $s$. At a date $t$, with $E_t$ conditional on its
+$\cG_t$ and $R_{t+1}=f_t+\eps_{t+1}$, the SDF $\widetilde\cM$ is a measurable random variable and
+$m_1$, $m_2$ are $\cG_t$-measurable with $m_2\ge0$, $E_t[\widetilde\cM^2]=m_2$, $m_1\neq0$
+almost surely, and the following two localized moment conditions: $\widetilde\cM-m_1$ is
+integrable with integral zero over $G\cap\{m_2\le M\}$, and $\widetilde\cM R_{t+1}$ is
+integrable with integral zero over $G\cap\{m_2+f_t^2\le M\}$, for every $G\in\cG_t$ and every
+real $M$.
+
+The conclusion uses $\mathrm{LHS}=\int\max\{(m_2-m_1^2)/m_1^2,0\}\,d\Prob\in[0,\infty]$,
+with the integrand $0$ where $m_1=0$,
+$x_n=(R^2_{OOS}(\hat f)+\widehat\cL)/(1+\widehat\cL)$ for experiment $n$, with
+$R^2_{OOS}(\hat f)=1-MSE_{OOS}(\hat f)/E_{OOS}[y^2]$ and a ratio with a zero denominator equal to
+$0$, and $\phi(x)=x/(1-x)$ for $x<1$, $\phi(x)=+\infty$ for $x\ge1$. It states that
+$\Prob(\phi(x_n)>\mathrm{LHS}+\delta)\to0$ for every $\delta>0$.
+\clearpage
+\section*{Proposition 3}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose the return process and the forecast satisfy the conditions of Proposition~2, with $T_{OOS}\to\infty$ and $T/T_{OOS}=O(1)$, and the agent's beliefs satisfy the regularity conditions in Appendix~D. If the agent learns from the past $T$ observations and prices $R_{T+1}$ under the posterior $\nu_T$ as displayed above, then the agent's SDF is (45), it prices $R_{T+1}$ under objective probabilities,\footnote{Appendix~D states the precise sense of objective pricing. $R^2_{OOS}(\hat f)$ and the ratio on the right follow the conventions of Proposition~2.} and
+\begin{equation*}\tag{46}
+E\left[
+\frac{\Var_T[\ell_T(R_{T+1})E[I_{T+1}|R_{T+1}]]}
+{E_T[\ell_T(R_{T+1})E[I_{T+1}|R_{T+1}]]^2}
+\right]
+\ \ge\ \lim\sup
+\frac{R^2_{OOS}(\hat f)+\widehat\cL}
+{1-R_{OOS}^2(\hat f)}.
+\end{equation*}
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_gap} (module \lean{HJBounds}).
+
+\lhead{Lean statement.} The statement involves a sequence of experiments, the econometrician's
+samples, and a reference experiment, the return process at the agent's date. Each experiment has
+sample sizes $T$ and $T_{OOS}$, a sub-$\sigma$-algebra $\cH$, real processes $f_t$, $\eps_t$ and
+$\gs_t^2$, and a $T_{OOS}\times T$ weight matrix $\widehat\cK$, with $y_{t+1}=f_t+\eps_{t+1}$,
+training rows $t=0,\ldots,T-1$, evaluation rows $t=T,\ldots,T+T_{OOS}-1$, forecasts
+$\widehat\cK y$ with $y=(y_1,\ldots,y_T)'$, and $\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$. For
+a nonnegative $X$, $E[X\mid\cA]=Y$ (or $\le Y$) means that $\int_GX\,d\Prob$ equals
+$\int_GY\,d\Prob$ (or is at most $\int_G\max\{Y,0\}\,d\Prob$) for every $G\in\cA$, with values in
+$[0,\infty]$; the equalities here have $Y\ge0$, and a bound $Y$ enters through its positive part. Assumption~1 for an
+experiment, with reals $\underline\gs^2$, $\gs_\eps^2$ and a random variable $C$, means: $f_t$,
+the entries of $\widehat\cK$ and $C$ are $\cH$-measurable; every $\eps_t$ is measurable;
+$\gs_{t+1}^2$ is $\cG_t$-measurable and $\gs_{t+1}^2=E[\eps_{t+1}^2\mid\cG_t]$; $\gs_t^2\ge0$
+and $\gs_{t+1}^2\ge\underline\gs^2>0$ at every outcome; $\eps_{t+1}$ is integrable with integral
+zero over $G\cap\{C\le M\}$ for every $G\in\cG_t$ and every real $M$;
+$E[\eps_{t+1}^4\mid\cH]\le C$; and $\gs_\eps^2>0$ and $E[\eps_{t+1}^2\mid\cH]=\gs_\eps^2$; all
+for every $t\ge0$.
+
+The hypotheses on the sequence and the reference experiment are those of Proposition~2: for the
+sequence, $T_{OOS}\to\infty$, $T/T_{OOS}=O(1)$, Assumption~1 for every $n$ with common
+$\underline\gs^2$, $\gs_\eps^2$ and $C=C_\cH=O_p(1)$, (A.1) for every $n$ in the localized form
+($C'_\cH$ is $\cH$-measurable and, for every real $M$ and $s\ge1$, the variables
+$\xi_{st}=(\gs_s^2-\gs_\eps^2)(\gs_t^2-\gs_\eps^2)\mathbf 1\{C_\cH\le M\}$ are integrable and
+$\sum_{t\ge1}|E[\xi_{st}\mid\cH]|\le\max\{C'_\cH,0\}$ almost surely on $\{C_\cH\le M\}$, the sum
+taken in $[0,\infty]$),
+$C'_\cH=O_p(1)$, $\tr(A^2)=o_p(1)$ for $A=\widehat\cK'\widehat\cK/T_{OOS}$, and
+$E_{OOS}[f^2]-\mu_f=o_p(1)$ for a real $\mu_f$; for the reference experiment, Assumption~1 with
+the same $\gs_\eps^2$, $\gs_{s+1}^2=\gs_\eps^2$ for every $s$ and outcome, and $E[f_s^2]=\mu_f$
+for every $s$. At the agent's date $t$, let $R=f_t+\eps_{t+1}$ in the reference experiment.
+Further hypotheses are: sub-$\sigma$-algebras $\cF$ and $\cA$ with $f_t$ $\cF$-measurable and
+$\cF\subseteq\cA\subseteq\cG_t$; for every outcome $\omega$ a probability measure
+$\nu_*(\omega)$ on $\R$, $\cA$-measurable in $\omega$, with
+$\Prob(G\cap\{R\in B\})=\int_G\nu_*(B)\,d\Prob$ for every $G\in\cA$ and Borel $B$; for every
+outcome a probability measure $\nu_T(\omega)$ on $\R$ with $\nu_T\ll\nu_*$ almost surely; jointly
+$\cA\otimes\cB(\R)$-measurable functions $\ell,g:\Omega\times\R\to\R$, with $\ell\ge0$ and, for
+almost every $\omega$, $\ell(\omega,\cdot)=d\nu_T(\omega)/d\nu_*(\omega)$
+$\nu_*(\omega)$-almost everywhere; for almost every $\omega$, $r\mapsto g(\omega,r)\,r$ is
+$\nu_T(\omega)$-integrable and $\int g(\omega,r)\,r\,\nu_T(\omega)(dr)=0$; and, for
+$\widetilde\cM=\ell(\cdot,R)\,g(\cdot,R)$, $\cA$-measurable $m_1$, $m_2$ with $m_2\ge0$,
+$E[\widetilde\cM^2\mid\cA]=m_2$, $m_1\neq0$ almost surely, and $\widetilde\cM-m_1$ integrable
+with integral zero over $G\cap\{m_2\le M\}$ for every $G\in\cA$ and real $M$.
+
+The conclusions are, first, that $\widetilde\cM R$ is integrable with integral zero over
+$G\cap\{m_2+f_t^2\le M\}$ for every $G\in\cA$ and every real $M$; and, second, the bound of
+Proposition~2: with $\mathrm{LHS}=\int\max\{(m_2-m_1^2)/m_1^2,0\}\,d\Prob\in[0,\infty]$, the
+integrand $0$ where $m_1=0$,
+$x_n=(R^2_{OOS}(\hat f)+\widehat\cL)/(1+\widehat\cL)$ for experiment $n$, a ratio with a zero
+denominator equal to $0$, and $\phi(x)=x/(1-x)$ for $x<1$, $\phi(x)=+\infty$ for $x\ge1$,
+$\Prob(\phi(x_n)>\mathrm{LHS}+\delta)\to0$ for every $\delta>0$.
+\clearpage
+\section*{Proposition 4}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose that $E[S_t]=0$, $E[S_tS_t']=\Psi$, and the training innovations are independent of $S$. Suppose also that the new signal $S_{\rm new}$ is independent of $(\beta,S,y)$ with $E[S_{\rm new}]=0$ and $E[S_{\rm new}S_{\rm new}']=\Psi$, and that the new shock $\eps_{\rm new}$ is independent of $(\beta,S_{\rm new},S,y)$ with mean zero and variance $\gs_\eps^2$. Conditional on the realized value
+of $\beta$, we have
+\begin{equation*}
+\begin{aligned}
+&\Var[y_{\rm new}\mid\beta]\ =\ \beta'\Psi\beta\ +\ \gs_\eps^2\\
+&\Var_{S_{\rm new}}[Q_T(S_{\rm new})\mid S,y]
+ =\ \hat\beta_T(cz)'\Psi \hat\beta_T(cz)
+\end{aligned}
+\tag{50}\end{equation*}
+and, for every $T$,
+\begin{equation*}
+E_\eps\left[
+\Var_{S_{\rm new}}[Q_T(S_{\rm new})\mid S,y]
+\mid S,\beta\right]
+\ \ge\ \gs_\eps^2\widehat\cL,
+\tag{51}\end{equation*}
+where $\widehat\cL=\dfrac1T\tr \Bigr(\Psi\hat\Psi(zcI+\hat\Psi)^{-2}\Bigr)$ is the LLG from (28), computed with the true $\Psi$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_prop_excess} (module \lean{ExcessVolatility}).
+
+\lhead{Lean statement.} Fix integers $T,P\ge0$, a $T\times P$ matrix $S$, a vector
+$\beta\in\R^P$, reals $c$, $z$ and $\gs_\eps^2$, and a $P\times P$ matrix $\Psi$. On a
+probability space, let $S_{\rm new}\in\R^P$ and $\eps_{\rm new}\in\R$ be square integrable with
+$E[S_{\rm new}]=0$, $E[S_{\rm new}S_{\rm new}']=\Psi$, $E[\eps_{\rm new}]=0$,
+$E[\eps_{\rm new}^2]=\gs_\eps^2$ and $E[S_{\rm new}\eps_{\rm new}]=0$, and let $\eps\in\R^T$ be
+square integrable with $E[\eps]=0$ and $E[\eps\eps']=\gs_\eps^2I_T$. Put $\hat\Psi=S'S/T$,
+$R=(czI+\hat\Psi)^{-1}$, $\hat\beta_T(cz)=RS'y/T$ for $y\in\R^T$, and
+$\widehat\cL=\tr(\Psi\hat\Psi R^2)/T$. Then
+\[
+\Var(\beta'S_{\rm new}+\eps_{\rm new})=\beta'\Psi\beta+\gs_\eps^2;
+\]
+for every $y\in\R^T$,
+$\Var\bigl(\hat\beta_T(cz)'S_{\rm new}\bigr)=\hat\beta_T(cz)'\Psi\hat\beta_T(cz)$; and, for
+$y=S\beta+\eps$,
+\[
+\gs_\eps^2\widehat\cL\ \le\ E\bigl[\hat\beta_T(cz)'\Psi\hat\beta_T(cz)\bigr].
+\]
+The matrix inverse is Lean's, which is zero for a singular matrix, and for $T=0$ every factor
+$1/T$ is zero.
+\clearpage
+\section*{Lemma A.1 (Ridge regularity)}
+\lhead{Printed statement.}
+\begin{printed}
+Consider the ridge estimator (12). Suppose that $z\geq z_0>0$,
+$P/T=O(1)$, and $T,T_{OOS}\to\infty$. If
+\begin{equation*}\tag{A.5}
+\begin{aligned}
+E[\|\hat\Psi\|^2\|\hat\Psi_{OOS}\|^2]&=O(1),\\
+E\left[\left\{
+\frac1{T_{OOS}}\sum_{t=T}^{T+T_{OOS}-1}f_t^2
++\|\hat\Psi\|\|\hat\Psi_{OOS}\|
+\frac1T\sum_{t=0}^{T-1}f_t^2
+\right\}^2\right]&=O(1),
+\end{aligned}
+\end{equation*}
+then all three asymptotic conditions in
+(A.4) hold.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_lem_ridge_primitive_conditions} (module
+\lean{RidgeConditions}).
+
+\lhead{Lean statement.} The theorem concerns a sequence of experiments indexed by $n$.
+Experiment $n$ has sample sizes $T$ and $T_{OOS}$, a real process $f_t$ and a
+$T_{OOS}\times T$ weight matrix $\widehat\cK$; it also carries a dimension $P$, a signal path
+$S_\tau\in\R^P$, $\tau\ge0$, whose coordinates are measurable, and a penalty $z$, an arbitrary
+function of the outcome. Let $z_0$ and $\gs_\eps^2$ be reals. Write $S$ and $S_{OOS}$ for the
+matrices with rows $S_\tau'$, $\tau=0,\ldots,T-1$, and $S_t'$, $t=T,\ldots,T+T_{OOS}-1$,
+$\hat\Psi=S'S/T$, $\hat\Psi_{OOS}=S_{OOS}'S_{OOS}/T_{OOS}$, $\|\cdot\|$ for the spectral norm,
+and $\hat f^s=\widehat\cK(f_0,\ldots,f_{T-1})'$. The hypotheses are: $z_0>0$ and $z\ge z_0$ at
+every outcome; $\widehat\cK=S_{OOS}(zI+\hat\Psi)^{-1}S'/T$, ridge regression (12); $P/T=O(1)$;
+$T\to\infty$ and $T_{OOS}\to\infty$; and, for some constants and all large $n$,
+\[
+E\bigl[\|\hat\Psi\|^2\|\hat\Psi_{OOS}\|^2\bigr]\le C_1,
+\qquad
+E\Bigl[\Bigl\{\frac1{T_{OOS}}\sum_{t=T}^{T+T_{OOS}-1}f_t^2
++\|\hat\Psi\|\|\hat\Psi_{OOS}\|\frac1T\sum_{t=0}^{T-1}f_t^2\Bigr\}^2\Bigr]\le C_2,
+\]
+where expectations of nonnegative quantities are integrals with values in $[0,\infty]$. The
+conclusion is that, as $n\to\infty$,
+\begin{gather*}
+\frac{1}{T_{OOS}^2}E\bigl[\tr\{(\widehat\cK'\widehat\cK)^2\}\bigr]\to0,
+\qquad
+\frac{(\gs_\eps^2)^+}{T_{OOS}^2}E\Bigl[\sum_{j=1}^{T}\Bigl(\sum_{t=T}^{T+T_{OOS}-1}
+(f_t-\hat f_t^s)\widehat\cK_{tj}\Bigr)^2\Bigr]\to0,
+\\
+\frac{(\gs_\eps^2)^+}{T_{OOS}^2}E\Bigl[\sum_{t=T}^{T+T_{OOS}-1}(f_t-\hat f^s_t)^2\Bigr]\to0,
+\end{gather*}
+with $\widehat\cK_{tj}$ the weight of training observation $j$ in the forecast of evaluation row
+$t$, and with the convention $0\cdot\infty=0$ in $[0,\infty]$.
+\clearpage
+\section*{Lemma B.1}
+\lhead{Printed statement.}
+\begin{printed}
+Under Assumptions~2 and~5,
+\begin{equation*}
+MSE_{OOS}(\hat f)\ge b+N-o_p(1),
+\qquad
+\widehat N=N+q+o_p(1).
+\tag{B.9}\end{equation*}
+The first relation is an equality up to $o_p(1)$ if $f\equiv0$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_lem_robust_pieces} (module \lean{LLG}).
+
+\lhead{Lean statement.} The theorem concerns a sequence of experiments indexed by $n$.
+Experiment $n$ has sample sizes $T$ and $m=T_{OOS}$, a sub-$\sigma$-algebra $\cH$, real processes
+$f_t$, $\eps_t$ and $\gs_t^2$, and an $m\times T$ weight matrix $K=\widehat\cK$. Training row
+$s=0,\ldots,T-1$ carries $f_s$, $y_{s+1}=f_s+\eps_{s+1}$ and $\gs_{s+1}^2$, evaluation row
+$t=T,\ldots,T+m-1$ carries $f_t$, $y_{t+1}=f_t+\eps_{t+1}$ and $\gs_{t+1}^2$, and the forecasts
+are the entries of $Ky$ with $y=(y_1,\ldots,y_T)'$. With $A=K'K/m$, $w_s=A_{ss}$ and
+$\widehat\cL=\tr A$, let $N=\sum_{s=1}^Tw_s\gs_s^2$, $\widehat N=\sum_{s=1}^Tw_sy_s^2$,
+$q=\sum_{s=1}^Tw_sf_{s-1}^2$, $a=E_{OOS}[f^2]$ and $b=E_{OOS}[\gs^2]$, and let
+$\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$. For a nonnegative $X$, $E[X\mid\cA]=Y$ (or $\le Y$)
+means that $\int_GX\,d\Prob$ equals $\int_GY\,d\Prob$ (or is at most $\int_G\max\{Y,0\}\,d\Prob$)
+for every $G\in\cA$, with values in $[0,\infty]$; the equalities here have $Y\ge0$, and a bound $Y$
+enters through its positive part.
+
+Let $\underline\gs^2$ be a real and, for each $n$, $C_\cH$ a random variable. The hypotheses are
+the following. First, $m\to\infty$. Second, for every $n$, Assumption~2, that is: $f_t$, the
+entries of $K$ and $C_\cH$ are $\cH$-measurable; every $\eps_t$ is measurable; $\gs_{t+1}^2$ is
+$\cG_t$-measurable and $\gs_{t+1}^2=E[\eps_{t+1}^2\mid\cG_t]$; $\gs_t^2\ge0$ and
+$\gs_{t+1}^2\ge\underline\gs^2>0$ at every outcome; $\eps_{t+1}$ is integrable with integral zero
+over $G\cap\{C_\cH\le M\}$ for every $G\in\cG_t$ and every real $M$; and
+$E[\eps_{t+1}^4\mid\cH]\le C_\cH$; all for every $t\ge0$. Third, $C_\cH=O_p(1)$. Fourth,
+Assumption~5, that is, $\widehat\cL=O_p(1)$, $\|A\|_{op}=o_p(1)$ for the spectral norm,
+$q=O_p(1)$ and $a=O_p(1)$. The conclusions are that
+$\Prob\bigl(MSE_{OOS}(\hat f)<b+N-\delta\bigr)\to0$ for every $\delta>0$; that
+$\widehat N-N-q=o_p(1)$; and that, if $f_t=0$ for every $n$, every $t\ge0$ and every outcome,
+then $MSE_{OOS}(\hat f)-b-N=o_p(1)$.
+\clearpage
+\section*{Proposition C.1 (Evaluation-only randomization)}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose joint sign invariance holds given $\mathcal C$, the complete statistic of a fixed specification, defined everywhere by assigning a fixed value on any event where its formula is undefined, such as $\widehat R=1$ when $E_{OOS}[y^2]+\widehat N=0$, and jointly measurable in the evaluation labels and $\mathcal C$-measurable quantities, is recomputed in every draw (including any maximum over feature maps or average across series, with one sign per month shared across series), and the $B$ sign vectors are i.i.d.\ uniform and drawn independently of the evaluation labels and $\mathcal C$ jointly. Then the $p$-value (38) satisfies
+\[
+\Prob(p\le\alpha\mid\mathcal C)
+\le\frac{\lfloor\alpha(B+1)\rfloor}{B+1}\le\alpha,
+\qquad 0\le\alpha\le1.
+\]
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_prop_eval_only_flips} (module \lean{SignFlip}).
+
+\lhead{Lean statement.} Let $(\Omega,\cF,P)$ be a probability space and $\cC\subseteq\cF$ a
+sub-$\sigma$-algebra. Let $m$, $n$ and $B$ be natural numbers (evaluation months, series and sign
+draws), and let $Y$ be a measurable random $m\times n$ panel of evaluation labels. For a sign
+vector $g\in\{-1,1\}^m$, let $g\cdot y$ be the panel $y$ with every label of month $t$ multiplied
+by $g_t$, one sign per month shared by all series. Let $\Phi(y,\omega)$ be a real function of a
+panel $y\in\R^{m\times n}$ and of $\omega\in\Omega$ that is measurable with respect to the product
+of the Borel $\sigma$-algebra and $\cC$. Assume:
+\begin{itemize}
+\item[(a)] for every $g\in\{-1,1\}^m$, every Borel set $S$ of panels and every $A\in\cC$,
+$P(A\cap\{g\cdot Y\in S\})=P(A\cap\{Y\in S\})$;
+\item[(b)] the sign vectors $\xi_1,\ldots,\xi_B$ are measurable, each is uniform on
+$\{-1,1\}^m$, they are mutually independent, and the vector $(\xi_1,\ldots,\xi_B)$ is independent
+of $\sigma(Y)\vee\cC$.
+\end{itemize}
+Let $p=\bigl(1+\#\{b\le B:\Phi(\xi_b\cdot Y,\omega)\ge\Phi(Y,\omega)\}\bigr)/(1+B)$. Then, for every
+$\alpha\in[0,1]$ and every $A\in\cC$,
+\[
+P\bigl(A\cap\{p\le\alpha\}\bigr)\le\frac{\lfloor\alpha(B+1)\rfloor}{B+1}\,P(A),
+\qquad
+\frac{\lfloor\alpha(B+1)\rfloor}{B+1}\le\alpha .
+\]
+\clearpage
+\section*{Proposition C.2 (Sign flips without strict exogeneity)}
+\lhead{Printed statement.}
+\begin{printed}
+Let $m=T_{OOS}\to\infty$ with $n$, $J$, and $B$ fixed (the training size $T$ may vary with $m$), and draw the $B$ sign vectors as in Proposition~C.1. Suppose that
+\begin{enumerate}
+\item[(i)] each $\hat f_{ij,t}$ is $\cF_t$-measurable, each $y_{i,t+1}$ is $\cF_{t+1}$-measurable, and $E\|\psi_{t+1}\|^2<\infty$ for every series and evaluation row,
+\item[(ii)] for a nonsingular matrix $\Sigma$ and every $\epsilon>0$,
+\[
+E_{OOS}\bigl[E[\psi_{t+1}\psi_{t+1}'\mid\cF_t]\bigr]\to_p\Sigma,\qquad E_{OOS}\bigl[E[\|\psi_{t+1}\|^2\mathbf 1\{\|\psi_{t+1}\|>\epsilon\sqrt m\}\mid\cF_t]\bigr]\to_p0;
+\]
+\item[(iii)] $d_{ij}\to_p\bar d_{ij}$ for non-random $\bar d_{ij}>0$, and $(g,Z)\to_d(g_\infty,G)$, where $G\sim\cN(0,\Sigma)$ is independent of $g_\infty$.
+\end{enumerate}
+Then the $p$-value (38) of (C.2) satisfies $\Prob(p\le\alpha)\to\lfloor\alpha(B+1)\rfloor/(B+1)\le\alpha$ for every $\alpha\in[0,1]$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_prop_flip_mds} (module \lean{SignFlipMDS}).
+
+\lhead{Lean statement.} Fix $n\ge1$ series, $J\ge1$ feature maps and $B$ sign draws. Consider a
+sequence of experiments indexed by $k$, experiment $k$ having $m_k$ evaluation rows. Experiment
+$k$ carries $\sigma$-algebras $\cF_{k,0}\subseteq\cF_{k,1}\subseteq\cdots$ contained in $\cF$,
+outcomes $y_{i,t+1}$ and forecasts $\hat f_{ij,t}$ for the evaluation rows $t=0,\ldots,m_k-1$,
+and a measurable random array $(\widehat N_{ij})$. With $E_{OOS}$ the average over the $m_k$
+rows, define $a_{ij}$, $c_{ij}$, $d_{ij}$, $Z_{ij}=\sqrt{m_k}\,a_{ij}$,
+$g_{ij}=\sqrt{m_k}(\widehat N_{ij}-c_{ij})/d_{ij}$ and $\psi_{t+1}$ as in Appendix~C, and let
+$\widehat R=n^{-1}\sum_i\max_j(2a_{ij}-c_{ij}+\widehat N_{ij})/d_{ij}$, a function of the panel of
+outcomes with the forecasts and $\widehat N$ held fixed. A ratio with a zero denominator is $0$.
+Assume:
+\begin{itemize}
+\item[(i)] $\hat f_{ij,t}$ is $\cF_{k,t}$-measurable, $y_{i,t+1}$ is $\cF_{k,t+1}$-measurable, and
+$E\|\psi_{t+1}\|^2<\infty$, for every $k$, $i$, $j$ and $t$;
+\item[(ii)] $\Sigma$ is an $nJ\times nJ$ matrix with $\det\Sigma\ne0$; for every pair of entries
+$(p,q)$, $E_{OOS}[E[\psi_{p,t+1}\psi_{q,t+1}\mid\cF_{k,t}]]-\Sigma_{pq}=o_p(1)$; and for every
+$\epsilon>0$,
+$E_{OOS}[E[\|\psi_{t+1}\|^2\mathbf 1\{\|\psi_{t+1}\|>\epsilon\sqrt{m_k}\}\mid\cF_{k,t}]]=o_p(1)$;
+\item[(iii)] there are non-random $\bar d_{ij}>0$ with $d_{ij}-\bar d_{ij}=o_p(1)$, and a
+probability measure $\mu_g$ on $\R^{nJ}$ such that $(g,Z)$ converges in distribution to
+$\mu_g\otimes\cN(0,\Sigma)$;
+\item[(iv)] the sign vectors $\xi_{k,1},\ldots,\xi_{k,B}$ are measurable, each is uniform on
+$\{-1,1\}^{m_k}$, they are mutually independent, and the vector $(\xi_{k,1},\ldots,\xi_{k,B})$ is
+independent of $\sigma(y)\vee\sigma(\hat f)\vee\sigma(\widehat N)$ of experiment $k$.
+\end{itemize}
+Let $p$ be the $p$-value (38) of $\widehat R$, where draw $b$ multiplies every outcome of row $t$
+by $\xi_{k,b,t}$, one sign per row shared by all series, and leaves the forecasts and $\widehat N$
+unchanged. Then, for every $\alpha\in[0,1]$, $P(p\le\alpha)\to\lfloor\alpha(B+1)\rfloor/(B+1)$ as
+$k\to\infty$, and $\lfloor\alpha(B+1)\rfloor/(B+1)\le\alpha$.
+\clearpage
+\section*{Lemma E.1 (Concentration of martingale quadratic forms)}
+\lhead{Printed statement.}
+\begin{printed}
+Let $u=(u_1,\ldots,u_n)'$ be a random vector, let $\mathcal H_n$ be a sigma-field, let
+$\mathcal G_0=\mathcal H_n$ and $\mathcal G_i=\mathcal H_n\vee\sigma(u_1,\ldots,u_i)$, and suppose
+\[
+E[u_i\mid\mathcal G_{i-1}]=0,\qquad
+E[u_i^2\mid\mathcal G_{i-1}]=\gs^2,\qquad
+E[u_i^4\mid\mathcal G_{i-1}]\leq C_4
+\quad\text{a.s.}
+\]
+Let $A_n$ be a symmetric $\mathcal H_n$-measurable random $n\times n$ matrix. Then,
+for a constant $C=C(C_4,\gs^2)$,
+\begin{equation*}\tag{E.2}
+E\left[\left\{\frac1n u'A_nu-
+\frac{\gs^2}{n}\tr(A_n)\right\}^2\right]
+\leq \frac{C}{n^2}E[\tr(A_n^2)].
+\end{equation*}
+Consequently, if $n^{-2}E[\tr(A_n^2)]\to0$, then
+\begin{equation*}
+\frac1n u'A_nu-\frac{\gs^2}{n}\tr(A_n)\ \longrightarrow\ 0
+\tag{E.3}\end{equation*}
+in $L_2$, and hence in probability.
+\end{printed}
+\lhead{Lean theorems.} In module \lean{QuadraticForms}, the bound (E.2) is
+\lean{LimitsToLearning.paper_lem_quad} and the consequence (E.3) is
+\lean{LimitsToLearning.paper_lem_quad_conv}.
+
+\lhead{Lean statement.} The hypotheses for one dimension $n$ are the following. $\cH\subseteq\cF$
+is a sub-$\sigma$-algebra, $u_1,\ldots,u_n$ are measurable random variables, $A$ is a random
+$n\times n$ matrix with $\cH$-measurable entries that is symmetric for every $\omega$, and
+$\gs^2\ge0$ and $C_4$ are real numbers. With $\cG_0=\cH$ and
+$\cG_i=\cH\vee\sigma(u_1,\ldots,u_i)$, for every $i$ and every $G\in\cG_{i-1}$: $u_i$ is
+integrable and $E[u_i\mathbf 1_G]=0$; $E[u_i^2\mathbf 1_G]=\gs^2P(G)$; and
+$E[u_i^4\mathbf 1_G]\le\max(C_4,0)\,P(G)$. Expectations of nonnegative variables take values in
+$[0,\infty]$.
+
+\lean{paper_lem_quad}: under these hypotheses,
+\[
+E\Bigl[\Bigl\{\frac1nu'Au-\frac{\gs^2}n\tr(A)\Bigr\}^2\Bigr]
+\le\max\Bigl(\frac{2C_4+4\gs^4}{n^2},0\Bigr)\,E[\tr(A^2)].
+\]
+
+\lean{paper_lem_quad_conv}: let $k\mapsto(n_k,u_k,\cH_k,A_k)$ be a sequence that satisfies these
+hypotheses for every $k$ with the same $\gs^2$ and $C_4$. If $n_k^{-2}E[\tr(A_k^2)]\to0$, then
+$E[\{n_k^{-1}u_k'A_ku_k-\gs^2n_k^{-1}\tr(A_k)\}^2]\to0$ and
+$n_k^{-1}u_k'A_ku_k-\gs^2n_k^{-1}\tr(A_k)=o_p(1)$.
+\clearpage
+\section*{Lemma E.2}
+\lhead{Printed statement.}
+\begin{printed}
+Let $\eps=(\eps_t)_{t=1}^T$ satisfy Assumption~4, and suppose
+in addition that, for every $t$,
+\[
+E[\eps_t^3\mid\mathcal G_{t-1}]=0,
+\qquad
+E[\eps_t^4\mid\mathcal G_{t-1}]=3\gs_\eps^4
+\quad\text{a.s.}
+\]
+Let $a_T\neq0$ and $A_T\neq0$ a.s.\footnote{If either component is identically zero, we omit it and apply the statement to the remaining component. For example, the linear term is zero when $f_t=0$ for all $t$.} be, respectively, an
+$\mathcal H$-measurable vector and an $\mathcal H$-measurable symmetric
+random matrix. Suppose
+\begin{equation*}\tag{E.8}
+\frac{\max_t a_{t,T}^2}{\|a_T\|^2}\ \to_p\ 0,
+\qquad
+\frac{\|A_T\|_{op}^2}{\tr(A_T^2)}\ \to_p\ 0.
+\end{equation*}
+For $q=(q_1,q_2)\in\R^2$ and $\gs_\eps^2=1$, let
+\begin{equation*}\tag{E.9}
+\Delta_{t,T}(q)=q_1\frac{a_{t,T}}{\|a_T\|}\eps_t
++\frac{q_2}{\sqrt{2\tr(A_T^2)}}
+\Bigl\{(A_T)_{tt}(\eps_t^2-1)
++2\sum_{s<t}(A_T)_{st}\eps_s\eps_t\Bigr\}.
+\end{equation*}
+Assume its predictable quadratic variation
+and conditional Lindeberg condition satisfy
+\begin{equation*}\tag{E.10}
+\sum_{t=1}^T E[\Delta_{t,T}(q)^2\mid\mathcal G_{t-1}]
+\to_p q_1^2+q_2^2,
+\qquad
+\sum_{t=1}^T E[\Delta_{t,T}(q)^2
+\mathbf 1_{\{|\Delta_{t,T}(q)|>\eta\}}\mid\mathcal G_{t-1}]
+\to_p0
+\end{equation*}
+for every fixed $q$ and $\eta>0$.
+Then the conditional law given $(a_T,A_T)$ converges in probability to
+the standard bivariate Gaussian law:
+\begin{equation*}
+\left(
+\frac{a_T'\eps}{\gs_\eps\|a_T\|},
+\frac{\eps'A_T\eps-\gs_\eps^2\tr(A_T)}
+{\sqrt{2}\,\gs_\eps^2\{\tr(A_T^2)\}^{1/2}}
+\right)
+\ \Longrightarrow\ \cN(0,I_2).
+\tag{E.11}\end{equation*}
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_ext_sriniv} (module \lean{CLT}).
+
+\lhead{Lean statement.} Assume that $(\Omega,\cF)$ is a standard Borel space and assume the named
+input \lean{HallHeydeCor31}. Fix reals $\gs^2$, $\delta$ and $C$. For each $n$, let $T_n$ be a
+natural number, $\cH_n\subseteq\cF$ a sub-$\sigma$-algebra, $\eps_{n,1},\ldots,\eps_{n,T_n}$
+random variables, $a_n\in\R^{T_n}$ a random vector with $\cH_n$-measurable entries and $A_n$ a
+random $T_n\times T_n$ matrix with $\cH_n$-measurable entries that is symmetric for every
+$\omega$. Put $\cG_{n,t}=\cH_n\vee\sigma(\eps_{n,1},\ldots,\eps_{n,t})$. Assume:
+\begin{itemize}
+\item[(m)] for every $n$ and $t$: $\eps_{n,t}$ is measurable; $\gs^2>0$ and $\delta>0$; and,
+given $\cG_{n,t-1}$, $\eps_{n,t}$ has conditional mean $0$, conditional variance $\gs^2$,
+conditional third moment $0$, conditional fourth moment $3\gs^4$, and conditional moment of
+$|\eps_{n,t}|^{4+\delta}$ at most $C$. The first and third conditions state integrability and a
+zero integral over every event of $\cG_{n,t-1}$. The others are written through integrals over
+these events.
+\item[(q)] for every $q=(q_1,q_2)\in\R^2$, with $u_t=\eps_{n,t}/\gs$,
+$\ell_t=q_1a_{n,t}/\|a_n\|$, $M=q_2A_n/\{2\tr(A_n^2)\}^{1/2}$,
+$b_t=\ell_t+2\sum_{s<t}M_{st}u_s$ and $\Delta_t=b_tu_t+M_{tt}(u_t^2-1)$: first,
+$\sum_t(b_t^2+2M_{tt}^2)\to q_1^2+q_2^2$ in probability; second, for every $\eta>0$ there are
+nonnegative $\cG_{n,t-1}$-measurable versions $L_t$ of
+$E[\Delta_t^2\mathbf 1\{|\Delta_t|>\eta\}\mid\cG_{n,t-1}]$ with $\sum_tL_t\to0$ in probability.
+\end{itemize}
+Let
+$Z_n=\bigl(a_n'\eps_n/(\gs\|a_n\|),\,(\eps_n'A_n\eps_n-\gs^2\tr A_n)/(\sqrt2\,\gs^2\{\tr(A_n^2)\}^{1/2})\bigr)$,
+where a component with a zero denominator is $0$. Then the conditional law of $Z_n$ given
+$\cH_n$ converges in probability to $\cN(0,I_2)$, and so does the conditional law of $Z_n$ given
+$\sigma(a_n,A_n)$.
+\clearpage
+\section*{Lemma E.3}
+\lhead{Printed statement.}
+\begin{printed}
+Each array below is, for every $T$, either identically zero or almost surely nonzero, and the set of identically zero arrays is the same for all $T$. When an array is identically zero, we omit its linear or quadratic component from the hypotheses, correlation matrices, and conclusion. The normalizations then apply to the remaining components. Under the moment conditions of Lemma~E.2, let
+$(a_{k,T},A_{k,T})$, $k=1,\ldots,K$, be $\mathcal H$-measurable, with $A_{k,T}$ symmetric and
+each pair satisfying (E.8). Suppose the following
+limits exist in probability and are non-random:
+\begin{equation*}\tag{E.12}
+\rho^L_{k\ell}
+=\lim\frac{a_{k,T}'a_{\ell,T}}{\|a_{k,T}\|\|a_{\ell,T}\|},
+\qquad
+\rho^Q_{k\ell}
+=\lim\frac{\tr(A_{k,T}A_{\ell,T})}
+{\{\tr(A_{k,T}^2)\tr(A_{\ell,T}^2)\}^{1/2}},
+\end{equation*}
+and let $\Gamma$ be the block-diagonal matrix with blocks $(\rho^L_{k\ell})$
+and $(\rho^Q_{k\ell})$. For every fixed vector $q$, suppose the Cram\'er--Wold
+projection $\sum_t\Delta_{t,T}(q)$ of the retained standardized forms
+satisfies (E.10) with $q'\Gamma q$ in place of
+$q_1^2+q_2^2$. Then, conditionally on $\cH$, and hence on the coefficient arrays, the retained standardized
+linear and quadratic forms converge jointly in probability to a centered
+Gaussian law. Its linear--linear covariance block is
+$(\rho^L_{k\ell})$, its quadratic--quadratic block is
+$(\rho^Q_{k\ell})$, and its two off-diagonal blocks are zero.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_ext_sriniv_multivar} (module \lean{CLT}).
+
+\lhead{Lean statement.} Assume that $(\Omega,\cF)$ is a standard Borel space and assume the named
+input \lean{HallHeydeCor31}. Fix natural numbers $K_L$ and $K_Q$, a $K_L\times K_L$ matrix
+$\rho^L$, a $K_Q\times K_Q$ matrix $\rho^Q$, and reals $\gs^2$, $\delta$ and $C$. For each $n$,
+let $T_n$, $\cH_n$, $\eps_{n,1},\ldots,\eps_{n,T_n}$ and $\cG_{n,t}$ be as in the entry for
+Lemma~E.2, let $a_{n,1},\ldots,a_{n,K_L}\in\R^{T_n}$ be random vectors with $\cH_n$-measurable
+entries, and let $A_{n,1},\ldots,A_{n,K_Q}$ be random $T_n\times T_n$ matrices with
+$\cH_n$-measurable entries, each symmetric for every $\omega$. Assume:
+\begin{itemize}
+\item[(m)] the moment conditions (m) of the entry for Lemma~E.2 hold for every $n$, with the same
+$\gs^2$, $\delta$ and $C$;
+\item[(z)] for every $n$ and $k$, $a_{n,k}\ne0$ almost surely and $A_{n,k}\ne0$ almost surely;
+\item[(c)] for all $k,\ell$,
+$a_{n,k}'a_{n,\ell}/(\|a_{n,k}\|\|a_{n,\ell}\|)-\rho^L_{k\ell}=o_p(1)$ and
+$\tr(A_{n,k}A_{n,\ell})/\{\tr(A_{n,k}^2)\tr(A_{n,\ell}^2)\}^{1/2}-\rho^Q_{k\ell}=o_p(1)$;
+\item[(q)] for every $q=(q^L,q^Q)\in\R^{K_L}\times\R^{K_Q}$, the two conditions (q) of the entry
+for Lemma~E.2 hold for
+$\ell=\sum_kq^L_ka_{n,k}/\|a_{n,k}\|$ and $M=\sum_kq^Q_kA_{n,k}/\{2\tr(A_{n,k}^2)\}^{1/2}$, with
+limit $q'\Gamma q=q^{L\prime}\rho^Lq^L+q^{Q\prime}\rho^Qq^Q$ in place of $q_1^2+q_2^2$, where
+$\Gamma=\diag(\rho^L,\rho^Q)$.
+\end{itemize}
+Let $Z_n$ be the vector of the $K_L$ standardized linear forms $a_{n,k}'\eps_n/(\gs\|a_{n,k}\|)$
+and the $K_Q$ standardized quadratic forms
+$(\eps_n'A_{n,k}\eps_n-\gs^2\tr A_{n,k})/(\sqrt2\,\gs^2\{\tr(A_{n,k}^2)\}^{1/2})$. Then $\Gamma$ is
+positive semidefinite, and the conditional law of $Z_n$ given $\cH_n$, and its conditional law
+given the $\sigma$-algebra generated by all the arrays $a_{n,k}$ and $A_{n,k}$, converge in
+probability to $\cN(0,\Gamma)$.
+\clearpage
+\section*{Lemma F.1}
+\lhead{Printed statement.}
+\begin{printed}
+If $\widehat\cL>0$, then
+\begin{gather*}
+\sum_{s=1}^Tw_sf_{s-1}^2=\widehat\cL\,E_{TR}[f^2]+\widehat\cL\,\frac1T\sum_{s=1}^T(\omega_s-1)f_{s-1}^2,\tag{F.3}\\
+\Bigl|\frac1T\sum_{s=1}^T(\omega_s-1)f_{s-1}^2\Bigr|\le\delta_T^{1/2}\,E_{TR}[f^4]^{1/2},\tag{F.4}\\
+\sum_{s=1}^Tw_sf_{s-1}^2\le\widehat\cL\,(1+\delta_T)^{1/2}\,E_{TR}[f^4]^{1/2}.\tag{F.5}
+\end{gather*}
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_lem_kappa_identity} (module \lean{Kappa}).
+
+\lhead{Lean statement.} Let $T$ and $m$ be sample sizes and let a sample consist of an $m\times T$
+weight matrix $\widehat\cK$, in-sample conditional means and noise
+$f_0,\ldots,f_{T-1}$ and $\eps_1,\ldots,\eps_T$, and out-of-sample vectors. Put
+$A=\widehat\cK'\widehat\cK/m$, $w_s=A_{ss}$ and $\widehat\cL=\tr A=\sum_sw_s$. For the training
+observations $s=1,\ldots,T$, which carry $f_{s-1}$, put $E_{TR}[f^k]=T^{-1}\sum_sf_{s-1}^k$,
+$\omega_s=Tw_s/\widehat\cL$ and $\delta_T=T^{-1}\sum_s(\omega_s-1)^2$, with $\delta_T=0$ when
+$\widehat\cL=0$. If $\widehat\cL>0$, then (F.3), (F.4) and (F.5) hold, with these definitions.
+\clearpage
+\section*{Proposition F.1}
+\lhead{Printed statement.}
+\begin{printed}
+Let $T,T_{OOS}\to\infty$, let $\kappa\ge0$ be a constant, and suppose that $\widehat\cL=O_p(1)$ and $E_{TR}[f^4]=O_p(1)$. On the event $\widehat\cL=0$, set $\delta_T=0$. On the event $\widehat\cL\,E_{OOS}[f^2]=0$, where $\kappa_T^*$ is undefined, let $\kappa_T^*$ take an arbitrary fixed measurable value (for instance $0$), and likewise for the ratio $E_{TR}[f^2]/E_{OOS}[f^2]$ in (F.7) on the event $E_{OOS}[f^2]=0$.
+\begin{itemize}
+\item[(i)] If $\widehat\cL=o_p(1)$ and $\delta_T=O_p(1)$, then $\sum_sw_sf_{s-1}^2=o_p(1)$, and condition~(35) holds for every $\kappa\ge0$.
+\item[(ii)] If $\delta_T=o_p(1)$, then
+\begin{equation*}\tag{F.6}
+\sum_{s=1}^Tw_sf_{s-1}^2=\widehat\cL\,E_{TR}[f^2]+o_p(1),
+\end{equation*}
+and condition~(35) holds for every $\kappa\ge0$ such that $E_{TR}[f^2]\le\kappa E_{OOS}[f^2]+o_p(1)$. If, in addition, $E_{OOS}[f^2]=O_p(1)$ and $\widehat\cL$ and $E_{OOS}[f^2]$ are bounded away from zero with probability approaching one, then
+\begin{equation*}\tag{F.7}
+\kappa_T^*=\frac{E_{TR}[f^2]}{E_{OOS}[f^2]}+o_p(1),
+\end{equation*}
+and condition~(35) holds if and only if $(\kappa_T^*-\kappa)^+=o_p(1)$.
+\item[(iii)] If $\delta_T=o_p(1)$ and $(f_t)$ is strictly stationary with $E[f_t^4]<\infty$, then $E_{TR}[f^4]=O_p(1)$, $E_{TR}[f^2]-E_{OOS}[f^2]=o_p(1)$, and condition~(35) holds with $\kappa=1$.
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_prop_kappa_i}, part~(i), and
+\lean{LimitsToLearning.paper_prop_kappa_ii}, part~(ii) (module \lean{Kappa});
+\lean{LimitsToLearning.paper_prop_kappa_iii}, part~(iii) (module \lean{KappaStationary}).
+
+\lhead{Lean statement.} Consider a sequence of experiments indexed by $n$. Experiment $n$ has
+sample sizes $T$ and $T_{OOS}$, a random $T_{OOS}\times T$ weight matrix $\widehat\cK$ and a
+random path of conditional means $f_t$. Define $w_s$, $\widehat\cL$, $E_{TR}[f^k]$ and
+$\delta_T$ (with $\delta_T=0$ on $\{\widehat\cL=0\}$) as in the entry for Lemma~F.1, let
+$E_{OOS}[f^2]$ be the average of $f_t^2$ over the evaluation rows, let
+$\kappa_T^*=\sum_sw_sf_{s-1}^2/(\widehat\cL E_{OOS}[f^2])$ with value $0$ where the denominator
+is $0$, and let $E_{TR}[f^2]/E_{OOS}[f^2]$ be $0$ where $E_{OOS}[f^2]=0$. Write (35) for
+$\sum_sw_sf_{s-1}^2\le\kappa\widehat\cL E_{OOS}[f^2]+o_p(1)$, where an inequality up to $o_p(1)$,
+$X\le Y+o_p(1)$, means $(X-Y)^+=o_p(1)$.
+\begin{itemize}
+\item[(i)] If $E_{TR}[f^4]=O_p(1)$, $\widehat\cL=o_p(1)$ and $\delta_T=O_p(1)$, then
+$\sum_sw_sf_{s-1}^2=o_p(1)$, and (35) holds for every constant $\kappa\ge0$.
+\item[(ii)] If $\widehat\cL=O_p(1)$, $E_{TR}[f^4]=O_p(1)$ and $\delta_T=o_p(1)$, then (F.6) holds;
+(35) holds for every constant $\kappa\ge0$ with $E_{TR}[f^2]\le\kappa E_{OOS}[f^2]+o_p(1)$; and
+if, in addition, $E_{OOS}[f^2]=O_p(1)$ and there are $c_1,c_2>0$ with
+$P(\widehat\cL<c_1)\to0$ and $P(E_{OOS}[f^2]<c_2)\to0$, then (F.7) holds and, for every constant
+$\kappa\ge0$, (35) holds if and only if $(\kappa_T^*-\kappa)^+=o_p(1)$.
+\item[(iii)] Suppose $T\to\infty$ and $T_{OOS}\to\infty$; the conditional means are one process
+$(f_t)_{t\ge0}$ common to all experiments, with each $f_t$ measurable; the shift preserves the
+law of the path $(f_t)_{t\ge0}$ on $\R^{\N}$; $E[f_0^4]<\infty$; $\widehat\cL=O_p(1)$; and
+$\delta_T=o_p(1)$. Then $E_{TR}[f^4]=O_p(1)$, $E_{TR}[f^2]-E_{OOS}[f^2]=o_p(1)$, and (35) holds
+with $\kappa=1$.
+\end{itemize}
+\clearpage
+\section*{Example F.1}
+\lhead{Printed statement.}
+\begin{printed}
+Let the signals $S_t\in\R^d$, with $d$ fixed, be i.i.d.\ $\cN(0,\Psi)$ with $\Psi$ positive definite, let $f_t=\beta'S_t$ with $\beta\ne0$, and let $\hat f$ be the ridge forecast~(12) with a penalty $z_T\ge0$ that converges in probability to $\bar z\ge0$. Let $T,T_{OOS}\to\infty$ and $M=(\bar zI+\Psi)^{-1}\Psi(\bar zI+\Psi)^{-1}$. Then
+\begin{gather*}
+T\widehat\cL\to_p\tr(M\Psi),
+\qquad
+\delta_T\to_p\frac{2\tr\{(M\Psi)^2\}}{\{\tr(M\Psi)\}^2},\tag{F.8}\\
+\kappa_T^*\to_p1+\frac{2\beta'\Psi M\Psi\beta}{\tr(M\Psi)\,\beta'\Psi\beta}>1.\tag{F.9}
+\end{gather*}
+For $\Psi=I$, the limit of $\kappa_T^*$ is $1+2/d$; for a single predictor it is three.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_ex_kappa_fixed} (module
+\lean{KappaExampleMerged}).
+
+\lhead{Lean statement.} Fix $d$. Let $S_0,S_1,\ldots$ be random vectors in $\R^d$ that are
+mutually independent, each with law $\cN(0,\Psi)$, where $\Psi$ is positive definite, and let
+$\beta\in\R^d$ with $\beta\ne0$. Consider a sequence of experiments indexed by $n$, experiment
+$n$ having sample sizes $T$ and $T_{OOS}$ and a random penalty $z_T$. Assume $T\to\infty$,
+$T_{OOS}\to\infty$, $z_T\ge0$ almost surely, and $z_T-\bar z=o_p(1)$ for a constant $\bar z\ge0$.
+In every experiment the conditional mean is $f_t=\beta'S_t$ for all $t$, and the weight matrix is
+the ridge kernel $\widehat\cK_{ts}=T^{-1}S_t'(z_TI+\hat\Psi)^{-1}S_s$ for evaluation rows
+$t=T,\ldots,T+T_{OOS}-1$ and training rows $s=0,\ldots,T-1$, with
+$\hat\Psi=T^{-1}\sum_{s<T}S_sS_s'$. Let $\widehat\cL$, $\delta_T$ and $\kappa_T^*$ be as in the
+entry for Proposition~F.1, with value $0$ for $\delta_T$ on $\{\widehat\cL=0\}$ and for
+$\kappa_T^*$ on $\{\widehat\cL E_{OOS}[f^2]=0\}$. Let
+$M=(\bar zI+\Psi)^{-1}\Psi(\bar zI+\Psi)^{-1}$ and
+$k=1+2\beta'\Psi M\Psi\beta/\{\tr(M\Psi)\,\beta'\Psi\beta\}$. Then
+\[
+T\widehat\cL-\tr(M\Psi)=o_p(1),\qquad
+\delta_T-\frac{2\tr\{(M\Psi)^2\}}{\{\tr(M\Psi)\}^2}=o_p(1),\qquad
+\kappa_T^*-k=o_p(1),
+\]
+$k>1$, $k=1+2/d$ if $\Psi=I$, and $k=3$ if $d=1$.
+\clearpage
+\section*{Theorem G.1}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose that $T,m\to\infty$; that $\gs_{t+1}^2\ge\underline\gs^2$ for a non-random $\underline\gs^2>0$ and $\sup_{t\ge0}E[\eps_{t+1}^4\mid\cF_0^+]\le C_0$ a.s.\ for an $\cF_0^+$-measurable $C_0=O_p(1)$; that each evaluation forecast $\hat f_t$ is $\cF_t^+$-measurable; and that $a$, $\widehat\cB$, and $\eps'A\eps=\|K\eps\|^2/m$ are $O_p(1)$. Then
+\begin{equation*}\tag{G.2}
+D-MSE_{OOS}(\hat f)+\widehat N=a+q-\widehat\cB+\Xi+o_p(1).
+\end{equation*}
+\begin{itemize}
+\item[(i)] If $f_t=0$ for all $t$ and $X_2=o_p(1)$, then $R^2_{OOS}(\hat f)+\widehat\cL_{rob}=o_p(1)$.
+\item[(ii)] If $\Xi\le o_p(1)$ and (35) holds for some $\kappa\ge0$, then the bound (36) holds for $\tilde R_*^2$ in (32).
+\end{itemize}
+Under Assumptions~2 and~5, $\Xi=o_p(1)$.
+\end{printed}
+\lhead{Lean theorems.} In module \lean{Feedback}:\newline
+\lean{LimitsToLearning.paper_thm_feedback_identity} (identity (G.2)),\newline
+\lean{LimitsToLearning.paper_thm_feedback_i} (part (i)),\newline
+\lean{LimitsToLearning.paper_thm_feedback_ii} (part (ii)),\newline
+\lean{LimitsToLearning.paper_thm_feedback_strict} (the last sentence).
+
+\lhead{Lean statement.} The first three theorems concern a sequence of experiments indexed by
+$n$ on one probability space. Experiment $n$ carries sample sizes $T$ and $m$, sub-$\sigma$-algebras
+$F_0,F_1,\ldots$, processes $f_t$, $\eps_t$ and $\gs^2_t$, and forecast weights $K$, a random
+$m\times T'$ matrix whose number of columns $T'$ may differ from $T$. The training sample of $K$ is
+$f_0,\ldots,f_{T'-1}$ and $\eps_1,\ldots,\eps_{T'}$, and evaluation row $t\in\{0,\ldots,m-1\}$ has
+forecast origin $T+t$, conditional mean $f_{T+t}$ and innovation $\eps_{T+t+1}$; outcomes are
+$y_{t+1}=f_t+\eps_{t+1}$. From these,
+$\hat f=Ky$, $D=E_{OOS}[y^2]$, $MSE_{OOS}(\hat f)$, $R^2_{OOS}(\hat f)=1-MSE_{OOS}(\hat f)/D$,
+$A=K'K/m$, $w_s=A_{ss}$, $\widehat\cL=\tr A$, $\widehat N=\sum_sw_sy_s^2$,
+$\widehat\cL_{rob}=\widehat N/D$, $q$, $a$, $b$, $g$, $\widehat\cB$, $\eps'A\eps$ and
+$\tilde R^2_*=a/(a+b)$ are computed as in Appendix~G. The Lean definition of $\Xi$ combines three
+sums from the proof of Lemma~B.1; the lemma \lean{feedbackXi_eq} shows that it equals
+$2X_1-X_2+2X_3$, with $X_1$, $X_2$ and $X_3$ defined as in (G.1). Let $\underline\gs^2$ be a real
+number, the same for every $n$, and let $C_0$ be a random variable for each $n$. The common
+hypotheses of the first three theorems are the following. (H1)~$m\to\infty$. (H2)~For every $n$:
+$F_t\subseteq F_{t+1}$; $f_t$ and $\gs^2_{t+1}$ are $F_t$-measurable and $\eps_{t+1}$ is
+$F_{t+1}$-measurable; $\gs^2_t\ge0$; for every real $M$ and every $B\in F_t$, $\eps_{t+1}$ is
+integrable on $B\cap\{C_0\le M\}$ with integral zero, that is, $E[\eps_{t+1}\mid F_t]=0$ localized on
+the events $\{C_0\le M\}$; $\gs^2_{t+1}=E[\eps^2_{t+1}\mid F_t]$; $\underline\gs^2>0$ and
+$\gs^2_{t+1}\ge\underline\gs^2$ at every outcome; $C_0$ is $F_0$-measurable and
+$E[\eps^4_{t+1}\mid F_0]\le C_0$ for every $t$; and each evaluation forecast $\hat f_t$ is
+$F_{T+t}$-measurable. (H3)~$C_0=O_p(1)$, and $a$, $\widehat\cB$ and $\eps'A\eps$ are $O_p(1)$.
+
+Under (H1)--(H3), \lean{paper_thm_feedback_identity} concludes
+$D-MSE_{OOS}(\hat f)+\widehat N-(a+q-\widehat\cB+\Xi)=o_p(1)$. \lean{paper_thm_feedback_i}
+assumes in addition that $f_t=0$ for every $n$, $t$ and outcome and that $X_2=o_p(1)$, and
+concludes $R^2_{OOS}(\hat f)+\widehat\cL_{rob}=o_p(1)$. \lean{paper_thm_feedback_ii} assumes in
+addition that $\Prob(\Xi>\delta)\to0$ for every $\delta>0$, and that $\kappa_n\ge0$ is a non-random
+sequence with $\Prob(q>\kappa_n\widehat\cL a+\delta)\to0$ for every $\delta>0$. It concludes that
+$\Prob\bigl(\tilde R^2_*<(R^2_{OOS}(\hat f)+\widehat\cL_{rob})/(1+\kappa_n\widehat\cL)-\delta\bigr)\to0$
+for every $\delta>0$.
+
+\lean{paper_thm_feedback_strict} concerns the experiments' own weights $\widehat\cK$, with $T$
+columns, and $\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$ as in Assumption~1. It assumes
+Assumption~2 for every $n$, that is: $\cH$ is a sub-$\sigma$-algebra; $f_t$, the weights and
+$C_\cH$ are $\cH$-measurable; the $\eps_t$ are measurable; $\gs^2_{t+1}$ is $\cG_t$-measurable and
+$\gs^2_t\ge0$; $E[\eps_{t+1}\mid\cG_t]=0$ in the localized form above with $C_\cH$ in place of
+$C_0$; $\gs^2_{t+1}=E[\eps^2_{t+1}\mid\cG_t]\ge\underline\gs^2>0$ at every outcome; and
+$E[\eps^4_{t+1}\mid\cH]\le C_\cH$ for every $t$. It further assumes $C_\cH=O_p(1)$;
+Assumption~5, that is, $\widehat\cL$, $q$ and $a$ are $O_p(1)$ and $\|A\|_{op}=o_p(1)$; and
+$\widehat\cB=O_p(1)$. It concludes $\Xi=o_p(1)$.
+\clearpage
+\section*{Proposition G.1}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose all randomness is generated by independent primitive shocks $u_0,u_1,u_2,\ldots$, where $u_0$ is the fitting randomness and $u_t$ the shocks of period $t$, which may include shocks to the signals; and $\eps_s=\gs_s\nu_s$, where $S_t$ and $y_t$ are functions of $u_0,\ldots,u_t$, $\gs_s$ is an $\cF_{s-1}^+$-measurable function of $u_0,\ldots,u_{s-1}$, and $\nu_s$ is a component of $u_s$ with mean zero and unit variance, independent of its other components, so that $\eps_s$ is the innovation and $\gs_s^2$ the conditional variance given $\cF_{s-1}^+$. For a non-random $N$ and a square-integrable statistic $X=\sum_{s=1}^N\eps_sH_s$ whose coefficients $H_s$ are measurable functions of $(u_0,\ldots,u_N)$ (as for $X_1$, $X_2$, and $X_3$ below, with $N=T+m$), with $\gs_sH_s$ and $\gs_sH_s^{[s]}$ integrable, let $H_s^{[s]}$ denote $H_s$ recomputed with $\nu_s$ replaced by an independent copy, $X^{[k]}$ denote $X$ recomputed with $u_k$ replaced by an independent copy, and
+\[
+\Gamma_1(X)=\sum_sE\bigl|\eps_s\bigl(H_s-H_s^{[s]}\bigr)\bigr|,\qquad \Gamma_2(X)=\sum_kE\bigl(X-X^{[k]}\bigr)^2.
+\]
+Then $|E[X]|\le\Gamma_1(X)$ (trivially when $\Gamma_1(X)=\infty$) and $\Var(X)\le\Gamma_2(X)/2$. In particular, if $\Gamma_1$ and $\Gamma_2$ vanish for $X_1$ (with $H_s=w_sf_{s-1}$), $X_2$ (with $H_s=2\sum_{r<s}A_{sr}\eps_r$), and $X_3$ (with $H_s=(K'g)_s/m$), then $X_1$, $X_2$, $X_3$, and $\Xi$ are $o_p(1)$, and the conclusions of Theorem~G.1 hold under its remaining hypotheses.
+\end{printed}
+\lhead{Lean theorems.} In module \lean{StabilityExtended}:\newline
+\lean{LimitsToLearning.paper_prop_stability} (the two bounds),\newline
+\lean{LimitsToLearning.paper_prop_stability_mean} (the mean bound),\newline
+\lean{LimitsToLearning.paper_prop_stability_littleOP} (``in particular'', $o_p(1)$),\newline
+\lean{LimitsToLearning.paper_prop_stability_feedback} (``in particular'', the conclusions of
+Theorem~G.1).\newline
+In module \lean{Stability}:\newline
+\lean{LimitsToLearning.paper_prop_stability_var} (the variance bound).
+
+\lhead{Lean statement.} The model consists of a probability space, a natural number $N$, a
+measurable space $B$, and measurable random variables $u_0,\ldots,u_{N-1}$ and
+$u'_0,\ldots,u'_{N-1}$ with values in $\R\times B$, such that the $2N$ variables are mutually
+independent, $u'_k$ has the law of $u_k$, and, for every $s\ge1$, the first coordinate $\nu_s$ of
+$u_s$ is independent of its second coordinate, integrable, with $E[\nu_s]=0$ and $E[\nu_s^2]=1$. A
+statistic is given by measurable functions $\gs_s$ and $H_s$ of the shock vector
+$u=(u_0,\ldots,u_{N-1})$, $1\le s<N$, where $\gs_s(u)$ depends only on $u_0,\ldots,u_{s-1}$, as
+$X=\sum_{s=1}^{N-1}\gs_s(u)\nu_sH_s(u)$; write $\eps_s=\gs_s(u)\nu_s$. The statistic must satisfy:
+$X$ is square integrable, and $\gs_sH_s$ and $\gs_sH_s^{[s]}$ are integrable for $s\ge1$, where
+$H_s^{[s]}$ is $H_s$ evaluated with $\nu_s$ replaced by the first coordinate $\nu'_s$ of $u'_s$ and
+the second coordinate of $u_s$ kept. $\Gamma_1(X)=\sum_{s\ge1}E|\eps_s(H_s-H_s^{[s]})|$ takes values
+in $[0,\infty]$, each expectation being the integral of a nonnegative function, with the value
+$\infty$ allowed. $\Gamma_2(X)=\sum_{k=0}^{N-1}E(X-X^{[k]})^2$, where $X^{[k]}$ is $X$ recomputed
+with $u_k$ replaced by $u'_k$.
+
+\lean{paper_prop_stability_mean} concludes $|E[X]|\le\Gamma_1(X)$ in $[0,\infty]$.
+\lean{paper_prop_stability_var} takes the named input \lean{Assumed.EfronStein} as a hypothesis and concludes
+$\Var(X)\le\Gamma_2(X)/2$. \lean{paper_prop_stability} takes the named input and concludes both
+bounds. \lean{paper_prop_stability_littleOP} takes the named input and a sequence of models on one
+probability space, in which $N$, $B$, the shocks, $\gs_s$ and $H_s$ may depend on $n$, with
+statistics $X_n$ that satisfy the requirements above. If $\Gamma_1(X_n)\to0$ and
+$\Gamma_2(X_n)\to0$, then $X_n=o_p(1)$.
+
+\lean{paper_prop_stability_feedback} takes the named input, a sequence of experiments with weights
+$K$ as in the entry for Theorem~G.1, and a sequence of models with one family $\gs_s$ and three
+families $H^{(1)}_s$, $H^{(2)}_s$, $H^{(3)}_s$ such that, at every outcome,
+$X_i=\sum_s\gs_s(u)\nu_sH^{(i)}_s(u)$ for $i=1,2,3$, with $X_1$, $X_2$ and $X_3$ of (G.1). It
+assumes that each of the three statistics satisfies the requirements above and that its $\Gamma_1$
+and $\Gamma_2$ tend to zero, and it assumes the hypotheses (H1)--(H3) of the entry for
+Theorem~G.1. It concludes that $X_1$, $X_2$, $X_3$ and $\Xi$ are $o_p(1)$; that
+$D-MSE_{OOS}(\hat f)+\widehat N-(a+q-\widehat\cB)=o_p(1)$; that
+$R^2_{OOS}(\hat f)+\widehat\cL_{rob}=o_p(1)$ if $f_t=0$ for every $n$, $t$ and outcome; and that,
+for every non-random sequence $\kappa_n\ge0$ with $q\le\kappa_n\widehat\cL a+o_p(1)$, (36) holds
+with $\kappa_n$ in place of $\kappa$, both inequalities in the form of the entry for Theorem~G.1.
+\clearpage
+\section*{Theorem G.2}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose that (G.3) holds and $m/T$ is bounded away from zero; that $z$ is $\cH_Z$-measurable with $z^{-1}=O_p(1)$; that
+\[
+E[\eps_{t+1}\mid\cG_t^Z]=0,\qquad E[\eps_{t+1}^2\mid\cG_t^Z]=\gs_{t+1}^2\ge\underline\gs^2,\qquad \sup_{t\ge0}E[\eps_{t+1}^4\mid\cH_Z]\le C_Z,
+\]
+where $\underline\gs^2>0$ is non-random and $C_Z$ is $\cH_Z$-measurable with $C_Z=O_p(1)$;
+that $\widehat\cL_\perp$, $q_\perp$, $a$, $\widehat\cB_\perp$, and $\|K_\perp\Lambda^{\cH}\|_F^2/m$ are $O_p(1)$, where $\Lambda^{\cH}$ is $\Lambda$ with the innovations removed, having rows $U'Z_t+c_t+\sum_{j=0}^{t-1}\Theta_jf_{t-j-1}$ (which is $\cH_Z$-measurable and equals $E[\Lambda\mid\cH_Z]$ whenever $\Lambda$ is integrable), and $\|A_\perp\|_{op}=o_p(1)$; and that the training averages of $f_t^4$, $\|U'Z_t\|^2$, and $\|c_t\|^2$ and the evaluation averages of the last two are $O_p(1)$. Then
+\begin{equation*}\tag{G.5}
+\Xi=2\psi_f'M_\Lambda^{-1}\gamma_A+O_p(\|\gamma_H\|)+o_p(1).
+\end{equation*}
+\begin{itemize}
+\item[(i)] If $\gamma_H$ and $\gamma_A$ are $o_p(1)$, then $\Xi=o_p(1)$, and the conclusions of Theorem~G.1 hold under its remaining hypotheses.
+\item[(ii)] If $f_t=0$ for all $t$, then $\Xi=-2\gamma_A'M_\Lambda^{-1}\gamma_H-\gamma_H'M_\Lambda^{-1}\Upsilon M_\Lambda^{-1}\gamma_H+o_p(1)$.
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} In module \lean{LowRankFeedback}:\newline
+\lean{LimitsToLearning.paper_thm_lowrank_feedback} ((G.5)),\newline
+\lean{LimitsToLearning.paper_thm_lowrank_feedback_i} (part (i)),\newline
+\lean{LimitsToLearning.paper_thm_lowrank_feedback_ii} (part (ii)).
+
+\lhead{Lean statement.} The theorems concern a sequence of experiments on one probability space, as
+in the entry for Theorem~G.1, in which the $\sigma$-algebra $\cH$ of experiment $n$ plays the role
+of $\cH_Z$, so that $\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$ is $\cG^Z_t$. The rank $J$ is fixed.
+Experiment $n$ has a low-rank design: random vectors $Z_t\in\R^P$ and $c_t\in\R^J$, a non-random
+$P\times J$ matrix $U$ and non-random $\Theta_j\in\R^J$, where $P$ and $U$ may depend on $n$. The
+signals are defined from the experiment's $f_t$ and $\eps_t$ as
+$S_t=Z_t+U\bigl(c_t+\sum_{j<t}\Theta_j(f_{t-j-1}+\eps_{t-j})\bigr)$. With a random penalty $z$, the
+forecast weights $K$ are those of ridge regression (12) on the $S_t$, and $K_\perp$, $H_\perp$ and
+$A_\perp=K_\perp'K_\perp/m$ those of ridge regression on $(I-UU')Z_t$ at the same penalty, with
+$\widehat\cL_\perp$, $q_\perp$ and $\widehat\cB_\perp$ computed from $K_\perp$. $\Lambda$ and
+$\Lambda_O$ stack $U'S_t$ over the training rows $t=0,\ldots,T-1$ and the evaluation rows
+$t=T,\ldots,T+m-1$, and $\Lambda^{\cH}$ stacks $U'S_t-\sum_{j<t}\Theta_j\eps_{t-j}$ over the
+training rows. With $f=(f_0,\ldots,f_{T-1})'$, $M_\Lambda$, $\psi_f$, $G$ and $\Upsilon$ are defined
+as in Appendix~G, and
+\[
+\gamma_H=\frac1T\sum_{s=0}^{T-1}\gs^2_{s+1}\sum_{r=s+1}^{T-1}(H_\perp)_{rs}\Theta_{r-s-1},\qquad
+\gamma_A=\sum_{s=0}^{T-1}\gs^2_{s+1}\sum_{r=s+1}^{T-1}(A_\perp)_{rs}\Theta_{r-s-1},
+\]
+with rows indexed from $0$ and $\gs^2_{s+1}$ the experiment's conditional variances. $\Xi$ is (G.1)
+for the ridge weights $K$. Let $\underline\gs^2$ be a real number and $C_Z$ a random variable for each
+$n$. The hypotheses are the following. (H1)~$T\to\infty$, and $m/T\ge c$ eventually for some $c>0$.
+(H2)~$U'U=I$; $\Theta_j$ is the same for every $n$; and $\sum_j(1+j)\|\Theta_j\|<\infty$. (H3)~For
+every $n$: $\cH$ is a sub-$\sigma$-algebra; $f_t$ and $C_Z$ are $\cH$-measurable; the $\eps_t$ are
+measurable; $\gs^2_{t+1}$ is $\cG_t$-measurable and $\gs^2_t\ge0$; $E[\eps_{t+1}\mid\cG_t]=0$
+localized on the events $\{C_Z\le M\}$, as in the entry for Theorem~G.1;
+$\gs^2_{t+1}=E[\eps^2_{t+1}\mid\cG_t]$; $\underline\gs^2>0$ and $\gs^2_{t+1}\ge\underline\gs^2$ at
+every outcome; and $E[\eps^4_{t+1}\mid\cH]\le C_Z$ for every $t$. Further, $C_Z=O_p(1)$. (H4)~$Z_t$,
+$c_t$ and $z$ are $\cH$-measurable, $z>0$ at every outcome, and $z^{-1}=O_p(1)$.
+(H5)~$\widehat\cL_\perp$, $q_\perp$, $a$, $\widehat\cB_\perp$ and $\|K_\perp\Lambda^{\cH}\|_F^2/m$
+are $O_p(1)$, and $\|A_\perp\|_{op}=o_p(1)$. (H6)~The training averages of $f_t^4$, $\|U'Z_t\|^2$
+and $\|c_t\|^2$ and the evaluation averages of $\|U'Z_t\|^2$ and $\|c_t\|^2$ are $O_p(1)$.
+
+Under (H1)--(H6), \lean{paper_thm_lowrank_feedback} concludes that there are random variables
+$\bar C\ge0$ with $\bar C=O_p(1)$ and $r=o_p(1)$ such that
+$|\Xi-2\psi_f'M_\Lambda^{-1}\gamma_A|\le\bar C\|\gamma_H\|+r$ for every $n$ and outcome.
+\lean{paper_thm_lowrank_feedback_i} assumes in addition that $\|\gamma_H\|$ and $\|\gamma_A\|$ are
+$o_p(1)$, and concludes that $\Xi=o_p(1)$ and that the hypotheses (H1)--(H3) of the entry for
+Theorem~G.1 hold for the ridge weights $K$ with $F_t=\cG_t$ and $C_0=C_Z$, together with $q=O_p(1)$.
+\lean{paper_thm_lowrank_feedback_ii} assumes in addition that $f_t=0$ for every $n$, $t$ and
+outcome, and concludes
+$\Xi+2\gamma_A'M_\Lambda^{-1}\gamma_H+\gamma_H'M_\Lambda^{-1}\Upsilon M_\Lambda^{-1}\gamma_H=o_p(1)$.
+\clearpage
+\section*{Theorem G.3}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose that (G.6) holds with $\sup_T\tr\Omega<\infty$ and \[\lim_{n\to\infty}\sup_T\sum_{j\ge n}\|\phi_j\|^2=0;\] that $m/T$ is bounded away from zero, and that $z$ is $\cH_Z$-measurable with $z^{-1}=O_p(1)$; that the innovations satisfy the moment conditions of Theorem~G.2; and that $\|Z'Z\|_{op}/T$, $\|Z_O'Z_O\|_{op}/m$, and the training and evaluation averages of $f_t^4$ are $O_p(1)$, where $Z$ and $Z_O$ stack the training and evaluation rows $Z_t'$. Then $\bar\tau_J\to0$ as $J\to\infty$, and
+\begin{equation*}\tag{G.7}
+\Xi-2\psi_f^{(J)\prime}\bigl(M^{(J)}\bigr)^{-1}\gamma_A^{(J)}=O_p^u\bigl(\|\gamma_H^{(J)}\|+\tau_J\bigr).
+\end{equation*}
+\begin{itemize}
+\item[(i)] If $\gamma_H^{(J)}$ and $\gamma_A^{(J)}$ are $o_p(1)$ for every fixed $J$, then $\Xi=o_p(1)$, and the conclusions of Theorem~G.1 hold under its remaining hypotheses.
+\item[(ii)] If $f_t=0$ for all $t$, then, omitting the superscripts $(J)$, $\Xi+2\gamma_A'M^{-1}\gamma_H+\gamma_H'M^{-1}\Upsilon M^{-1}\gamma_H=O_p^u(\tau_J)$.
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} In module \lean{GeneralFeedbackHighDim}:\newline
+\lean{LimitsToLearning.paper_thm_general_feedback_tau} ($\bar\tau_J\to0$),\newline
+\lean{LimitsToLearning.paper_thm_general_feedback_xi} ((G.7)),\newline
+\lean{LimitsToLearning.paper_thm_general_feedback_i} (part (i)),\newline
+\lean{LimitsToLearning.paper_thm_general_feedback_ii} (part (ii)).
+
+\lhead{Lean statement.} The theorems concern a sequence of experiments on one probability space in
+which, as in the entry for Theorem~G.2, the $\sigma$-algebra $\cH$ of experiment $n$ plays the role
+of $\cH_Z$ and $\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$. Experiment $n$ has a general design:
+random vectors $Z_t\in\R^P$ and non-random $\phi_j\in\R^P$, all of which, and $P$, may depend on
+$n$. The signals are defined from the experiment's $\eps_t$ as $S_t=Z_t+\sum_{j<t}\phi_j\eps_{t-j}$,
+and $\Omega=\sum_{j\ge0}\phi_j\phi_j'$. For every $n$ and $J$ a matrix $U_J$ with $P$ rows and
+$\min(J,P)$ columns is given, and $\tau_J=\bigl(\sum_{j\ge0}\|(I-U_JU_J')\phi_j\|^2\bigr)^{1/2}$.
+For $J\ge1$, $\gamma^{(J)}_H$, $\gamma^{(J)}_A$, $\psi^{(J)}_f$, $M^{(J)}$ and $\Upsilon^{(J)}$ are
+the quantities of the entry for Theorem~G.2 with $U=U_J$ and $\Theta_j=U_J'\phi_j$, so that
+$\Lambda$ stacks $U_J'S_t$ and $K_\perp$, $H_\perp$, $A_\perp$ are those of ridge regression on
+$(I-U_JU_J')Z_t$. With a random penalty $z$, $\Xi$ is (G.1) for the weights of ridge regression
+(12) on the $S_t$. Let $\underline\gs^2$ be a real number and $C_Z$ a random variable for each $n$.
+The hypotheses are the following. (H1)~$T\to\infty$, and $m/T\ge c$ eventually for some $c>0$.
+(H2)~For every $n$, $\sum_j\|\phi_j\|^2$ is finite and at most a constant that does not depend on
+$n$; and for every $\epsilon>0$ there is $k$ with $\sum_{j\ge k}\|\phi_j\|^2\le\epsilon$ for every
+$n$. (H3)~The innovation conditions (H3) of the entry for Theorem~G.2, with $C_Z=O_p(1)$. (H4)~$Z_t$
+and $z$ are $\cH$-measurable, $z>0$ at every outcome, and $z^{-1}=O_p(1)$.
+(H5)~$\|Z'Z/T\|_{op}$, $\|Z_O'Z_O/m\|_{op}$ and the training and evaluation averages of $f_t^4$
+are $O_p(1)$. (H6)~For every $n$ and $J$, $U_J'U_J=I$, $\Omega U_J=U_J\diag(\lambda)$ for some
+vector $\lambda$, and $v'\Omega v\le\lambda_iv'v$ for every $i$ and every $v$ with $U_J'v=0$.
+
+Under (H1)--(H6), \lean{paper_thm_general_feedback_tau} concludes that for every $\epsilon>0$ there
+is $J_0$ with $\tau_J\le\epsilon$ for every $J\ge J_0$ and every $n$.
+\lean{paper_thm_general_feedback_xi} concludes that
+$\Xi-2\psi^{(J)\prime}_f(M^{(J)})^{-1}\gamma^{(J)}_A=O^u_p(\|\gamma^{(J)}_H\|+\tau_J)$, in the
+following sense: there are random $\bar C_J\ge0$ and $r_J$ such that
+$|\Xi-2\psi^{(J)\prime}_f(M^{(J)})^{-1}\gamma^{(J)}_A|\le\bar C_J(\|\gamma^{(J)}_H\|+\tau_J)+r_J$
+for every $J\ge1$, $n$ and outcome; for every $\epsilon>0$ there is $\varkappa$ with
+$\limsup_n\Prob(\bar C_J>\varkappa)\le\epsilon$ for every $J\ge1$; and $r_J=o_p(1)$ for every
+$J\ge1$. \lean{paper_thm_general_feedback_i} assumes in addition that $\|\gamma^{(J)}_H\|$ and
+$\|\gamma^{(J)}_A\|$ are $o_p(1)$ for every $J\ge1$, and concludes that $\Xi=o_p(1)$ and that the
+hypotheses (H1)--(H3) of the entry for Theorem~G.1 hold for the ridge weights with $F_t=\cG_t$ and
+$C_0=C_Z$, together with $q=O_p(1)$. \lean{paper_thm_general_feedback_ii} assumes in addition that
+$f_t=0$ for every $n$, $t$ and outcome, and concludes
+$\Xi+2\gamma_A'M^{-1}\gamma_H+\gamma_H'M^{-1}\Upsilon M^{-1}\gamma_H=O^u_p(\tau_J)$ in the same
+sense, with the superscripts $(J)$ omitted.
+\clearpage
+\section*{Theorem G.4}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose that $\eps_t=\gs_t\zeta_t$, where $\zeta_1,\zeta_2,\ldots$ are i.i.d.\ standard normal and independent of $\cH_Z$, and $\gs_t$ and $f_t$ are $\cH_Z$-measurable; that $z>0$ is $\cH_Z$-measurable; and that, given $\cH_Z$, the training and evaluation features are locally Lipschitz functions of $(\zeta_1,\ldots,\zeta_{T+m})$, and $\Xi$, the $\Phi_s$, and their first partial derivatives have finite second moments. Then
+\begin{align*}
+E[\Xi\mid\cH_Z]&=\sum_{s=1}^T\gs_s^2E[\partial_s\Phi_s\mid\cH_Z],\tag{G.8}\\
+\Var(\Xi\mid\cH_Z)&\le\sum_{t=1}^{T+m}\gs_t^2E\bigl[(\partial_t\Xi)^2\mid\cH_Z\bigr].\tag{G.9}
+\end{align*}
+If, in addition, $f_t=0$ for all $t$, the features have locally Lipschitz first derivatives, and the $\partial_r\partial_sA_{sr}$ and the products $\eps_r\,\gs_s\partial_sA_{sr}$, $r\ne s$, have finite first moments, then
+\begin{equation*}\tag{G.10}
+E[\Xi\mid\cH_Z]=-\sum_{s\ne r}\gs_s^2\gs_r^2E[\partial_r\partial_sA_{sr}\mid\cH_Z].
+\end{equation*}
+If the features move by $\partial X$ and $\partial X_O$, the weights move by
+\begin{equation*}\tag{G.11}
+\partial K=\frac1T\bigl(\partial X_O-K\,\partial X\bigr)QX'+\frac1TX_OQ\,\partial X'(I-H),
+\end{equation*}
+where $Q=(zI+X'X/T)^{-1}$ and $H=XQX'/T$.
+\end{printed}
+\lhead{Lean theorems.} In module \lean{RFFeedbackClt}:\newline
+\lean{LimitsToLearning.paper_thm_rf_feedback} ((G.8)--(G.10)).\newline
+In module \lean{RFCoupling}:\newline
+\lean{LimitsToLearning.paper_eq_rf_dK} ((G.11)).
+
+\lhead{Lean statement.} \lean{paper_thm_rf_feedback} is stated at a fixed exogenous state. The data
+are sample sizes $T$ and $m$, a number $p$ of features, real numbers $f_t$ ($t\ge0$),
+$\gs_1,\ldots,\gs_{T+m}$ and $z$, and, for every row $t$, a feature vector $X_t(\zeta)\in\R^p$ that is
+a function of the shock vector $\zeta=(\zeta_1,\ldots,\zeta_{T+m})$. The vector $\zeta$ has the
+standard normal law on $\R^{T+m}$, and all expectations and variances are taken under this law. The
+innovations are $\eps_t=\gs_t\zeta_t$; training row $s\in\{0,\ldots,T-1\}$ has features $X_s$ and
+label $f_s+\eps_{s+1}$, and evaluation row $t\in\{0,\ldots,m-1\}$ has features $X_{T+t}$ and label
+$f_{T+t}+\eps_{T+t+1}$. The weights are $K=X_OQX'/T$ with $Q=(zI+X'X/T)^{-1}$, where $X$ and $X_O$
+stack the training and evaluation features, and $A$, $w_s$, $g$, $\Xi$, the $\Phi_s$ and the
+$A_{sr}$ are the functions of $\zeta$ defined in Appendix~G. The derivative $\partial_t$ is
+$\gs_t^{-1}\partial/\partial\zeta_t$, which is $0$ when $\gs_t=0$ by Lean's $0^{-1}=0$, and
+$\partial/\partial\zeta_t$ of a function is the derivative in $\zeta_t$ with the other coordinates
+held fixed, set to $0$ where it does not exist. The hypotheses are: $z>0$;
+$\gs_t\ge0$ for every $t$; if $\gs_t=0$, every feature vector of the sample is constant in
+$\zeta_t$; every coordinate of every feature vector of the sample is locally Lipschitz in $\zeta$;
+and $\Xi$, every $\Phi_s$, and $\partial_t\Xi$ and $\partial_t\Phi_s$ for every $t$ and $s$ are
+square integrable. The conclusions are
+$E[\Xi]=\sum_{s=1}^T\gs_s^2E[\partial_s\Phi_s]$ and
+$\Var(\Xi)\le\sum_{t=1}^{T+m}\gs_t^2E[(\partial_t\Xi)^2]$, with $\Phi_s$ the term of training row
+$s-1$; and, if moreover $f_t=0$ for every $t$, every coordinate of every feature vector of the sample
+is differentiable in $\zeta$ with a locally Lipschitz derivative, and, for training indices $r\ne s$,
+$\partial_r\partial_sA_{sr}$ and $\eps_r\gs_s\partial_sA_{sr}$ are integrable, then
+$E[\Xi]=-\sum_{s\ne r}\gs_s^2\gs_r^2E[\partial_r\partial_sA_{sr}]$, the sum running over ordered
+pairs of training indices.
+
+\lean{paper_eq_rf_dK} is deterministic. Let $z>0$, and let $T\times p$ and $m\times p$ matrices
+$X(\rho)$ and $X_O(\rho)$ depend on a real parameter $\rho$ so that every entry is differentiable at
+$\rho_0$, with derivatives $\partial X$ and $\partial X_O$. Then every entry of
+$K(\rho)=X_O(\rho)Q(\rho)X(\rho)'/T$ is differentiable at $\rho_0$, with derivative the corresponding
+entry of the right side of (G.11), evaluated at $\rho_0$ with $Q=(zI+X'X/T)^{-1}$ and $H=XQX'/T$.
+\clearpage
+\section*{Proposition G.2}
+\lhead{Printed statement.}
+\begin{printed}
+Under Assumption~8, at every penalty in $\mathcal Z$,
+\[
+MSE_{OOS}(\hat f)-\widehat\cB-\gs_\eps^2\bigl(1+\widehat\cL\bigr)=MSE_{OOS}(\hat f_\perp)-\widehat\cB_\perp-\gs_\eps^2\bigl(1+\widehat\cL_\perp\bigr)+o_p(T^{-1/2}),
+\]
+and $\widehat\cL-\widehat\cL_\perp$, $\widehat\cB-\widehat\cB_\perp$, $\gs_V^2-\gs_{V,\perp}^2$, $\gs_I^2-\gs_{I,\perp}^2$, $TT_{OOS}^{-2}(\|\hat q_{OOS}\|^2-\|\hat q_{OOS,\perp}\|^2)$, $E_{OOS}[f(f-\hat f^s)]-E_{OOS}[f(f-\hat f^s_\perp)]$, and $E_{OOS}[y\hat f]-E_{OOS}[y\hat f_\perp]$ are $o_p(1)$. In particular, the conclusion of Lemma~I.1 holds for $\hat f$.
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_prop_feedback_clt} proves the comparison
+with $\hat f_\perp$, that is, the display and the seven $o_p(1)$ statements (module
+\lean{FeedbackClt}). \lean{LimitsToLearning.paper_prop_feedback_clt_mse} proves the last sentence,
+the conclusion of Lemma~I.1 for $\hat f$ (module \lean{FeedbackCltMse}).
+
+\lhead{Lean statement.} Both theorems concern a sequence of experiments indexed by $n$ on one
+probability space. Experiment $n$ has sample sizes $T$ and $m=T_{OOS}$, a sub-$\sigma$-algebra
+$\cH_Z$, conditional means $f_t$, innovations $\eps_{t+1}$ and conditional variances
+$\gs^2_{t+1}$, and $\cG^Z_t=\cH_Z\vee\sigma(\eps_1,\ldots,\eps_t)$. It carries a low-rank design:
+exogenous signals $Z_t\in\R^P$, exogenous coordinates $c_t\in\R^J$, a non-random $P\times J$
+matrix $U$ and non-random responses $\Theta_j\in\R^J$, with $J$ the same for every $n$. The
+signals are defined by (G.3), $S_t=Z_t+U(c_t+\sum_{j=0}^{t-1}\Theta_jy_{t-j})$ with
+$y_{t-j}=f_{t-j-1}+\eps_{t-j}$. The penalties $z_u$, indexed by the positions $u$ of an arbitrary
+index set, are random variables. At position $u$, $\hat f$ is ridge regression (12) on $S_t$ with
+penalty $z_u$ and $\hat f_\perp$ is ridge regression on $(I-UU')Z_t$ with the same penalty. The
+quantities $\widehat\cL_\perp$, $q_\perp$, $\widehat\cB_\perp$, $A_\perp$, $\Lambda^{\cH}$, the local
+cross-leverages $\gamma_H$, $\gamma_A$ of (G.4), $\psi_f$, $G$, $g_\perp$ and
+$\iota=\|\psi_f\|+\|G'g_\perp\|/m$ are computed from $\hat f_\perp$ as in Theorem~G.2 and before
+Assumption~8. Besides non-random constants $\gs_\eps^2$, $\underline\gs^2$, $\delta$, $C$ and
+$\cH_Z$-measurable random variables $C_Z$, one for each $n$, both theorems assume Assumption~8
+(structure \lean{AssFeedbackClt}), that is, (a)--(c) below, and (d).
+
+(a) At every position $u$, the hypotheses of Theorem~G.2 at the penalty $z_u$ (structure
+\lean{LowRankHyp}): $T\to\infty$; $m/T\ge c$ for a constant $c>0$ and all large $n$; $U'U=I$;
+$\Theta_j$ is the same for every $n$ and $\sum_j(1+j)\|\Theta_j\|<\infty$; $Z_t$, $c_t$ and $z_u$
+are $\cH_Z$-measurable, $z_u>0$ and $z_u^{-1}=O_p(1)$; the innovation conditions, namely $f_t$ is
+$\cH_Z$-measurable, $\gs^2_{t+1}$ is a $\cG^Z_t$-measurable version of
+$E[\eps^2_{t+1}\mid\cG^Z_t]$ with $\gs^2_{t+1}\ge\underline\gs^2>0$, $E[\eps_{t+1}\mid\cG^Z_t]=0$,
+$\sup_tE[\eps^4_{t+1}\mid\cH_Z]\le C_Z$ and $C_Z=O_p(1)$; $\widehat\cL_\perp$, $q_\perp$,
+$a=E_{OOS}[f^2]$, $\widehat\cB_\perp$ and $\|K_\perp\Lambda^{\cH}\|_F^2/m$ are $O_p(1)$, where
+$\Lambda^{\cH}$ has rows $U'Z_t+c_t+\sum_{j<t}\Theta_jf_{t-j-1}$, and $\|A_\perp\|_{op}=o_p(1)$; the
+training averages of $f_t^4$, $\|U'Z_t\|^2$ and $\|c_t\|^2$ and the evaluation averages of the
+last two are $O_p(1)$.
+(b) $\gs^2_{t+1}=\gs_\eps^2$, $E[\eps^3_{t+1}\mid\cG^Z_t]=0$ and
+$E[\eps^4_{t+1}\mid\cG^Z_t]=3\gs_\eps^4$ for all $t$.
+(c) At every position $u$, $T\|A_\perp\|_{op}=O_p(1)$, $\|\gamma_H\|+\|\gamma_A\|+\iota=o_p(1)$ and
+$\sqrt T(\|\gamma_H\|+\iota)(\|\gamma_H\|+\|\gamma_A\|)=o_p(1)$.
+(d) At the position $u$ considered, the hypotheses of the Lean theorem for case~(a) of
+Theorem~I.1 (structure \lean{MainCaseAConditions}) for the forecasts $\hat f_\perp$, with $\cH_Z$
+as information set, variance $\gs_\eps^2$, the constants $\delta$ and $C$ of Assumption~4, the
+grid of forecasts $\hat f_\perp(v)$ at the penalties $z_v$, and reporting forecast
+$\hat f_\perp(u)$. These are $T_{OOS}\to\infty$; Assumption~4; the conditions (A.4); the third and
+fourth conditional moments of (b); the martingale conditions of Theorem~I.2 (predictable
+quadratic variation and conditional Lindeberg conditions, with limit $1$, for the array summing to
+$\Lambda_T$ of (I.14)); Assumption~11; (I.16)--(I.17); and the conditions of Appendix~I.4, namely
+$T/T_{OOS}$ bounded away from zero and infinity, $D=E_{OOS}[y^2]$ bounded away from zero in
+probability, $A_1,A_2=O_p(1)$, $T_{OOS}^{-2}E[\|\widehat\cK'f_{OOS}\|^2+\|\widehat\cK f_{IS}\|^2]\to0$,
+and $\gs_\eps^2\le MSE_{OOS}(\hat f_\perp(v))/(1+\widehat\cL_\perp(v))+o_p(1)$ at every other grid
+position $v$.
+
+With $\mathsf P(\hat f)=MSE_{OOS}(\hat f)-\widehat\cB-\gs_\eps^2(1+\widehat\cL)$, the conclusion of
+\lean{paper_prop_feedback_clt} at position $u$ is that $\sqrt T\{\mathsf P(\hat f)-\mathsf
+P(\hat f_\perp)\}=o_p(1)$ and that the differences between $\hat f$ and $\hat f_\perp$ of
+$\widehat\cL$, $\widehat\cB$, $\gs_V^2$, $\gs_I^2$, $TT_{OOS}^{-2}\|\hat q_{OOS}\|^2$ with
+$\hat q_{OOS}=\widehat\cK'(\widehat\cK y-y_{OOS})$, $E_{OOS}[f(f-\hat f^s)]$ and $E_{OOS}[y\hat f]$
+are $o_p(1)$, each quantity computed from the weights of the forecast concerned.
+
+\lean{paper_prop_feedback_clt_mse} assumes in addition that $(\Omega,\cF)$ is a standard Borel
+space, the named input \lean{Assumed.HallHeydeCor31}, and the hypotheses of the Lean theorem for Lemma~I.1 for the
+forecasts $\hat f_\perp(u)$ with $\cH_Z$ as information set (structure
+\lean{MseCltConditionsVar}): Assumption~4 and the third and fourth conditional moments; for every
+$n$, each coefficient array $a_1,a_2,A_1,A_2,A_3$ of (I.9) is nonzero almost surely or zero almost
+surely, and the set of nonzero (retained) arrays may depend on $n$; the negligibility conditions
+(E.8) for the retained arrays; the martingale conditions (E.10) for every Cram\'er--Wold
+projection of the retained standardized forms, with limit $\sum_kq_k^2$ over the retained indices;
+and $\gs_{MSE}$ bounded away from zero in probability. Its conclusion is that
+$(\sqrt T/\gs_{MSE})\{(MSE_{OOS}(\hat f)-\widehat\cB)/(1+\widehat\cL)-\gs_\eps^2\}$ converges in
+distribution to $\cN(0,1)$, with $\gs_{MSE}$ of (I.5)--(I.6), $\widehat\cB$ and $\widehat\cL$
+computed from the weights of $\hat f=\hat f(u)$.
+\clearpage
+\section*{Proposition G.3}
+\lhead{Printed statement.}
+\begin{printed}
+Under Assumption~9, the conclusions of Proposition~G.2 hold, with $\hat f_\perp$ computed for $J=J_T$.
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_prop_feedback_clt_tc} proves the comparison
+with $\hat f_\perp$ of Proposition~G.2, that is, its display and its seven $o_p(1)$ statements
+(module \lean{FeedbackCltTc}). \lean{LimitsToLearning.paper_prop_feedback_clt_tc_mse} proves its
+last sentence, the conclusion of Lemma~I.1 for $\hat f$ (module \lean{FeedbackCltMse}).
+
+\lhead{Lean statement.} Both theorems concern a sequence of experiments indexed by $n$ on one
+probability space, with sample sizes $T$ and $m=T_{OOS}$, a sub-$\sigma$-algebra $\cH_Z$,
+conditional means $f_t$, innovations $\eps_{t+1}$, conditional variances $\gs^2_{t+1}$ and
+$\cG^Z_t=\cH_Z\vee\sigma(\eps_1,\ldots,\eps_t)$. Experiment $n$ carries a general design:
+exogenous signals $Z_t\in\R^P$ and non-random responses $\phi_j\in\R^P$, which may depend on $n$,
+with signals defined by (G.6), $S_t=Z_t+\sum_{j=0}^{t-1}\phi_j\eps_{t-j}$. It also carries an
+integer $J_n$ and a non-random $P\times J_n$ matrix $U_n$. The penalties $z_u$, indexed by the
+positions $u$ of an arbitrary index set, are random variables. At position $u$, $\hat f$ is ridge
+regression (12) on $S_t$ with penalty $z_u$, and $\hat f_\perp$ is ridge regression on
+$(I-U_nU_n')Z_t$ with the same penalty. The quantities $\gamma_H$, $\gamma_A$, $\psi_f$, $G$,
+$g_\perp$ and $\iota=\|\psi_f\|+\|G'g_\perp\|/m$ are defined as in the entry for Proposition~G.2, here for $U=U_n$ and
+$\Theta_j=U_n'\phi_j$, computed from $\hat f_\perp$. Put
+$\tau_{J_n}=(\sum_{j\ge0}\|(I-U_nU_n')\phi_j\|^2)^{1/2}$. Besides non-random constants
+$\gs_\eps^2$, $\underline\gs^2$, $\delta$, $C$ and $\cH_Z$-measurable random variables $C_Z$, both
+theorems assume Assumption~9 (structure \lean{AssFeedbackCltTc}), that is, (a)--(e) below, and
+(f).
+
+(a) $\sum_j(1+j)\|\phi_j\|$ is finite for every $n$ and bounded by one constant.
+(b) $U_n'U_n=I$, $J_n/\sqrt T\to0$ and $\sqrt T\,\tau_{J_n}\to0$.
+(c) At every position $u$, the hypotheses of Theorem~G.3 and $P/T=O(1)$ at the penalty $z_u$
+(structure \lean{GeneralHypRatio}): $T\to\infty$; $m/T\ge c$ for a constant $c>0$ and all large
+$n$; $P/T$ bounded for large $n$; $\sum_j\|\phi_j\|^2$ finite for every $n$ and bounded by one
+constant; for every $\epsilon>0$ an integer $k$ with $\sum_{j\ge k}\|\phi_j\|^2\le\epsilon$ for
+every $n$; the innovation conditions of Theorem~G.2, namely $f_t$ is $\cH_Z$-measurable,
+$\gs^2_{t+1}$ is a $\cG^Z_t$-measurable version of $E[\eps^2_{t+1}\mid\cG^Z_t]$ with
+$\gs^2_{t+1}\ge\underline\gs^2>0$, $E[\eps_{t+1}\mid\cG^Z_t]=0$,
+$\sup_tE[\eps^4_{t+1}\mid\cH_Z]\le C_Z$ and $C_Z=O_p(1)$; $Z_t$ and $z_u$ are $\cH_Z$-measurable,
+$z_u>0$ and $z_u^{-1}=O_p(1)$; $\|Z'Z\|_{op}/T$, $\|Z_O'Z_O\|_{op}/m$ and the training and
+evaluation averages of $f_t^4$ are $O_p(1)$.
+(d) $\gs^2_{t+1}=\gs_\eps^2$, $E[\eps^3_{t+1}\mid\cG^Z_t]=0$ and
+$E[\eps^4_{t+1}\mid\cG^Z_t]=3\gs_\eps^4$ for all $t$.
+(e) At every position $u$, $\sqrt{J_n}(\|\gamma_H\|+\|\gamma_A\|+\iota)=o_p(1)$ and
+$\sqrt T(\|\gamma_H\|+\iota)(\|\gamma_H\|+\|\gamma_A\|)=o_p(1)$.
+(f) At the position $u$ considered, the hypotheses of the Lean theorem for case~(a) of
+Theorem~I.1 (structure \lean{MainCaseAConditions}) for the forecasts $\hat f_\perp$, with $\cH_Z$
+as information set, variance $\gs_\eps^2$, the constants $\delta$ and $C$ of Assumption~4, the
+grid of forecasts $\hat f_\perp(v)$ at the penalties $z_v$, and reporting forecast
+$\hat f_\perp(u)$. These are listed in the entry for Proposition~G.2, clause (d): $T_{OOS}\to\infty$,
+Assumption~4, (A.4), the third and fourth conditional moments, the martingale conditions of
+Theorem~I.2, Assumption~11, (I.16)--(I.17) and the conditions of Appendix~I.4.
+
+The conclusion of \lean{paper_prop_feedback_clt_tc} at position $u$ is that of the comparison
+theorem for Proposition~G.2: with $\mathsf P(\hat f)=MSE_{OOS}(\hat f)-\widehat\cB-\gs_\eps^2(1+\widehat\cL)$,
+$\sqrt T\{\mathsf P(\hat f)-\mathsf P(\hat f_\perp)\}=o_p(1)$, and the differences between $\hat f$
+and $\hat f_\perp$ of $\widehat\cL$, $\widehat\cB$, $\gs_V^2$, $\gs_I^2$,
+$TT_{OOS}^{-2}\|\hat q_{OOS}\|^2$, $E_{OOS}[f(f-\hat f^s)]$ and $E_{OOS}[y\hat f]$ are $o_p(1)$.
+\lean{paper_prop_feedback_clt_tc_mse} assumes in addition that $(\Omega,\cF)$ is a standard Borel
+space, the named input \lean{Assumed.HallHeydeCor31}, and the hypotheses of the Lean theorem for Lemma~I.1 for the
+forecasts $\hat f_\perp(u)$ with $\cH_Z$ as information set (structure
+\lean{MseCltConditionsVar}, as in the entry for Proposition~G.2: Assumption~4 and the third and
+fourth conditional moments, each array of (I.9) nonzero almost surely or zero almost surely with a
+retained set that may depend on $n$, (E.8) and (E.10) for the retained arrays, and $\gs_{MSE}$
+bounded away from zero in probability). Its conclusion is that
+$(\sqrt T/\gs_{MSE})\{(MSE_{OOS}(\hat f)-\widehat\cB)/(1+\widehat\cL)-\gs_\eps^2\}$ converges in
+distribution to $\cN(0,1)$, with $\gs_{MSE}$ of (I.5)--(I.6), $\widehat\cB$ and $\widehat\cL$
+computed from the weights of $\hat f=\hat f(u)$.
+\clearpage
+\section*{Lemma G.1}
+\lhead{Printed statement.}
+\begin{printed}
+Let $\mathsf G:\R^n\times\R^n\to\R$ be such that $x\mapsto \mathsf G(x,\upsilon)$ is twice continuously differentiable, $\mathsf G$, $\partial^x_t\mathsf G$, and $\partial^x_t\partial^x_t\mathsf G$ are continuous, each $\partial^x_t\mathsf G$ is locally Lipschitz on $\R^{2n}$, and $\mathsf G$, $\partial^x_t\mathsf G$, $\partial^x_t\partial^x_t\mathsf G$, and, where it exists, $\partial^\upsilon_t\partial^x_t\mathsf G$ are bounded by a polynomial. Let $\zeta,\zeta'$ be independent $\cN(0,I_n)$ vectors and $\upsilon^\rho=\rho\zeta+\sqrt{1-\rho^2}\,\zeta'$. Then $\varphi(\rho)=E[\mathsf G(\zeta,\upsilon^\rho)]$ is continuous on $[0,1]$ and, for $\rho\in[0,1)$,
+\[
+\varphi'(\rho)=\sum_{t=1}^nE\bigl[\partial^\upsilon_t\partial^x_t\mathsf G(\zeta,\upsilon^\rho)\bigr].
+\]
+\end{printed}
+\lhead{Lean theorem.} The whole lemma is
+\lean{LimitsToLearning.Gauss.paper_lem_gauss_interp}, in the module \lean{GaussianInterp}.
+
+\lhead{Lean statement.} Let $n\ge0$, let $(\Omega,\cF,P)$ be a probability space, and let
+$\zeta,\zeta'\colon\Omega\to\R^n$ be independent random vectors, each with law $\cN(0,I_n)$, the
+product of $n$ standard normal laws. Let $\mathsf G\colon\R^n\times\R^n\to\R$ satisfy the
+hypotheses of the lemma (structure \lean{GaussInterpHyp}): for every $\upsilon$, the map
+$x\mapsto\mathsf G(x,\upsilon)$ is twice continuously differentiable; $\mathsf G$, each
+$\partial^x_t\mathsf G$ and each $\partial^x_t\partial^x_t\mathsf G$ are continuous on $\R^{2n}$;
+each $\partial^x_t\mathsf G$ is locally Lipschitz on $\R^{2n}$; and each of $\mathsf G$,
+$\partial^x_t\mathsf G$, $\partial^x_t\partial^x_t\mathsf G$ and
+$\partial^\upsilon_t\partial^x_t\mathsf G$ satisfies a bound $|F(p)|\le C(1+\|p\|)^k$ for some
+$C\ge0$ and $k\in\N$. A partial derivative at a point is the derivative of the function of the one
+coordinate, set to $0$ where that derivative does not exist. Put
+$\upsilon^\rho=\rho\zeta+\sqrt{1-\rho^2}\,\zeta'$ and $\varphi(\rho)=E[\mathsf G(\zeta,\upsilon^\rho)]$,
+the integral with respect to $P$. Then $\varphi$ is continuous on $[0,1]$, and at every
+$\rho\in[0,1)$ it is differentiable, with
+$\varphi'(\rho)=\sum_{t=1}^nE[\partial^\upsilon_t\partial^x_t\mathsf G(\zeta,\upsilon^\rho)]$.
+\clearpage
+\section*{Theorem G.5}
+\lhead{Printed statement.}
+\begin{printed}
+Under Assumption~10, for every $\ga\le0$,
+\[
+\limsup_{T,T_{OOS}\to\infty}\Prob\Bigl\{\sqrt{T_{OOS}}\bigl(\tilde R_*^2-\widehat R^2_{\mathrm{LB}}\bigr)<\ga\,\hat\gs_{R^2}\Bigr\}\le\Phi(\ga),
+\]
+so that, for $0<\gamma\le\frac12$, (I.3) is an asymptotic one-sided $(1-\gamma)$ confidence bound for $\tilde R_*^2$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_thm_rf_clt} (module \lean{RFFeedbackClt}) proves
+the whole theorem: the probability bound and the confidence statement for (I.3).
+
+\lhead{Lean statement.} The theorem concerns a sequence of designs indexed by $n$ on one probability
+space (structure \lean{RFCltDesign}). Design $n$ has sample sizes $T$ and $m=T_{OOS}$, a feature
+dimension $P$, a sub-$\sigma$-algebra $\cH_Z$, a non-random scale $\gs_n$, random variables $f_t$
+($t\ge0$) and $\zeta_t$ ($t\ge1$), a random vector $\zeta'\in\R^{T+m}$, and feature maps
+$h_t(\omega,\upsilon)\in\R^P$ of the state $\omega$ and of $\upsilon\in\R^{T+m}$. A finite set
+$\iota$ of grid positions, the same for every $n$, carries random penalties $z_u$, $u\in\iota$, and
+one position is the reporting position. Write $\zeta=(\zeta_1,\ldots,\zeta_{T+m})$. With labels
+driven by $x\in\R^{T+m}$ and features by $\upsilon\in\R^{T+m}$, the forecast at position $u$ is
+ridge regression (12) with penalty $z_u$ on the features $X_t=h_t(\upsilon)$; training row $s$ has
+label $f_{s-1}+\gs_nx_s$ and evaluation row $t$ has label $f_{T+t-1}+\gs_nx_{T+t}$. From these
+forecasts, $W_n(x,\upsilon)$ is the base vector defined before Assumption~10, with $\gs^2=\gs_n^2$,
+and $\mathsf S^{(1)}$, $\mathsf S^{(2)}$ are the coupling sums, with partial derivatives set to $0$
+where they do not exist. For $i=1,2$ and each state $\omega$,
+\[
+\cC_i(\omega)=\sup_{0\le\rho<1}\int\bigl\|\mathsf S^{(i)}\bigl(a,\rho a+\sqrt{1-\rho^2}\,b\bigr)\bigr\|
+\,d\bigl(\cN(0,I)\otimes\cN(0,I)\bigr)(a,b)\in[0,\infty],
+\]
+computed with $f_t$, $h_t$ and $z_u$ held at their values at $\omega$. The decoupled forecasts set
+$\upsilon=\zeta'$ and the actual forecasts $\upsilon=\zeta$; both use labels driven by $\zeta$.
+
+The hypotheses are the named input \lean{Assumed.HallHeydeCor31} and Assumption~10 (structure \lean{AssRFClt}), for constants $\delta$ and $C$, that
+is: (i) $\cH_Z$ is a sub-$\sigma$-algebra of $\cF$; the $\zeta_t$ and $\zeta'$ are measurable;
+$(\zeta,\zeta')$ has law $\cN(0,I_{T+m})\otimes\cN(0,I_{T+m})$ and is independent of $\cH_Z$;
+$\underline c\le\gs_n\le\bar c$ for all $n$, for constants $0<\underline c\le\bar c$; $f_t$ and
+the penalties are $\cH_Z$-measurable, and each penalty is positive almost surely;
+$(\omega,\upsilon)\mapsto h_t(\omega,\upsilon)$ is measurable for $\cH_Z$ and the Borel sets.
+(ii) For every state $\omega$ and every row $t<T+m$ of the sample, $\upsilon\mapsto
+h_t(\omega,\upsilon)$ is Lipschitz. (iii) The hypotheses of the Lean theorem for case~(a) of
+Theorem~I.1 (structure \lean{MainCaseAConditions}) hold for the decoupled forecasts of the
+normalized design, in which labels and conditional means are divided by $\gs_n$ and shocks,
+features, penalties and weights are unchanged, with $\cH_Z\vee\sigma(\zeta')$ as information set,
+variance $1$, the constants $\delta$ and $C$ of Assumption~4, the grid of decoupled forecasts at all
+positions and the reporting position. These are $T_{OOS}\to\infty$; Assumption~4; (A.4); the third
+and fourth conditional moments; the martingale conditions of Theorem~I.2 for the array summing to
+$\Lambda_T$, with limit $1$; Assumption~11; (I.16)--(I.17); and the conditions of Appendix~I.4
+($T/T_{OOS}$ bounded away from zero and infinity, $D$ bounded away from zero in probability,
+$A_1,A_2=O_p(1)$, $T_{OOS}^{-2}E[\|\widehat\cK'f_{OOS}\|^2+\|\widehat\cK f_{IS}\|^2]\to0$, and the
+noise variance at most $MSE_{OOS}/(1+\widehat\cL)+o_p(1)$ at every other grid position). Moreover,
+every coordinate of $W_n(\zeta,\zeta')$ is $O_p(1)$. (iv) For every $\epsilon>0$,
+$P\{\cC_1+\cC_2\ge\epsilon\}\to0$, with $P$ the outer probability.
+
+The conclusion concerns the actual forecast at the reporting position. With
+$\tilde R_*^2=1-\gs_n^2/(E_{OOS}[f^2]+\gs_n^2)$ as in (37), $\widehat R^2_{\mathrm{LB}}$ of (I.1),
+and $\hat\gs_{R^2}$ the pivotal estimator (I.41), computed with $\bar x$ minimized over the actual
+forecasts at all grid positions: for every $\ga\le0$,
+$\limsup_nP\{\sqrt m(\tilde R_*^2-\widehat R^2_{\mathrm{LB}})<\ga\hat\gs_{R^2}\}\le\Phi(\ga)$; and for
+every $0<\gamma\le\frac12$ and $z_{1-\gamma}$ with $\Phi(z_{1-\gamma})=1-\gamma$,
+$\liminf_nP\{\widehat R^2_{\mathrm{LB}}-z_{1-\gamma}\hat\gs_{R^2}/\sqrt m\le\tilde R_*^2\}\ge1-\gamma$.
+\clearpage
+\section*{Proposition G.4}
+\lhead{Printed statement.}
+\begin{printed}
+Let $e_s$ be the $s$th unit vector, $x_i'$ the $i$th row of $X$, and $\pi_s=\partial^\upsilon_s\bigl(MSE_{OOS}(\hat f)-\widehat\cB-\gs^2\widehat\cL\bigr)$. At the reporting penalty,
+\begin{align*}
+\partial^\zeta_s\mathsf N_1&=-\frac{2\gs}{\sqrt m}(K'r)_s\ (s\le T),\qquad \partial^\zeta_{T+t}\mathsf N_1=\frac{2\gs}{\sqrt m}r_t,\notag\\
+\partial^\upsilon_j\mathsf N_1&=-\frac2{\sqrt m}\Bigl(r'(\partial^\upsilon_jK)y_{IS}-g'(\partial^\upsilon_jK)f+\gs^2\tr\bigl(K'\partial^\upsilon_jK\bigr)\Bigr),\notag\\
+\mathsf S^{(1)}_{\mathsf N_1}&=-\frac{2\gs}{\sqrt m}\sum_{s=1}^T\Bigl(r'(\partial^\upsilon_sK)e_s-(Ke_s)'(\partial^\upsilon_sK)y_{IS}\Bigr),\tag{G.13}\\
+\mathsf S^{(2)}_{\mathsf N_1\mathsf N_1}&=-2\gs\sum_{s=1}^T(K'r)_s\,\pi_s+2\gs\sum_{t=1}^mr_t\,\pi_{T+t},\notag
+\end{align*}
+and
+\begin{equation*}\tag{G.14}
+(\partial^\upsilon_sK)e_s=\frac1T\bigl(\partial^\upsilon_sX_O-K\,\partial^\upsilon_sX\bigr)Qx_s-\frac1TX_OQ\sum_{i>s}H_{is}\,\partial^\upsilon_sx_i.
+\end{equation*}
+With
+\[
+\varsigma_n=(1+\|K\|_{op})\Bigl(1+\frac{\|r\|+\|g\|+\|K\|_F}{\sqrt m}+\frac{\|y_{IS}\|+\|f\|}{\sqrt T}\Bigr),
+\]
+$\beta=\|X_O\|_{op}/\sqrt m$, and $\omega^2=T^{-1}\sum_{j=1}^{T+m}\bigl(\|\partial^\upsilon_jX\|_F^2+\|\partial^\upsilon_jX_O\|_F^2\bigr)$,
+\begin{gather*}
+\|\partial^\upsilon_jK\|_F\le\frac1{\sqrt T}\Bigl(\frac{\|\partial^\upsilon_jX_O\|_F+\|K\|_{op}\|\partial^\upsilon_jX\|_F}{2\sqrt z}+\frac{\beta\sqrt{m/T}\,\|\partial^\upsilon_jX\|_F}{z}\Bigr),\\
+|\mathsf S^{(1)}_{\mathsf N_1}|+|\mathsf S^{(2)}_{\mathsf N_1\mathsf N_1}|\le c_z\,\varsigma_n^4(1+\beta)\sqrt T\,\omega,
+\end{gather*}
+where $c_z$ depends only on $\gs$, $z$, and $m/T$.
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_prop_rf_coupling} (pointwise form) and
+\lean{LimitsToLearning.paper_prop_rf_coupling_ae} (almost-everywhere form), both in module
+\lean{RFCoupling}. Both conclude the structure \lean{RFCouplingConclusion}, which collects all the
+printed identities and bounds.
+
+\lhead{Lean statement.} Fix integers $T,m\ge1$, a feature dimension $p$, a reporting penalty
+$z>0$, a scale $\gs>0$ and vectors $f\in\R^T$ and $f_O\in\R^m$. A causal design is a family of maps
+$h_t:\R^{T+m}\to\R^p$, $t\ge0$, such that $h_t(\upsilon)$ depends only on
+$\upsilon_1,\ldots,\upsilon_t$. Training row $s$ of $X(\upsilon)$ is $h_{s-1}(\upsilon)'$ and
+evaluation row $t$ of $X_O(\upsilon)$ is $h_{T+t-1}(\upsilon)'$. For a label argument
+$\zeta\in\R^{T+m}$ and a feature argument $\upsilon\in\R^{T+m}$, the sample has labels
+$y_{IS}=f+\gs(\zeta_1,\ldots,\zeta_T)'$ and $y_{OOS}=f_O+\gs(\zeta_{T+1},\ldots,\zeta_{T+m})'$ and
+weights $K=X_OQX'/T$ with $Q=(zI+X'X/T)^{-1}$ and $X=X(\upsilon)$, $X_O=X_O(\upsilon)$. Put
+$H=XQX'/T$, $r=y_{OOS}-Ky_{IS}$, $g=f_O-Kf$ and
+$\mathsf N_1=\sqrt m\,(MSE_{OOS}-\widehat\cB-\gs^2(1+\widehat\cL))$ for this sample. The derivatives
+$\partial^\zeta_j$ and $\partial^\upsilon_j$ are partial derivatives in the $j$th coordinate of
+$\zeta$ and of $\upsilon$; $\partial^\upsilon_jX$ and $\partial^\upsilon_jX_O$ are taken entrywise;
+$\pi_j=\partial^\upsilon_j(MSE_{OOS}-\widehat\cB-\gs^2\widehat\cL)$;
+$\mathsf S^{(1)}_{\mathsf N_1}=\sum_{j=1}^{T+m}\partial^\upsilon_j\partial^\zeta_j\mathsf N_1$ and
+$\mathsf S^{(2)}_{\mathsf N_1\mathsf N_1}=\sum_{j=1}^{T+m}\partial^\zeta_j\mathsf N_1\,\partial^\upsilon_j\mathsf N_1$;
+and $\varsigma_n$, $\beta$ and $\omega$ are as printed, with $\|K\|_{op}=\|K'K\|_{op}^{1/2}$ the
+spectral norm.
+
+The pointwise theorem: if at $\upsilon$ every entry of $X$ and of $X_O$ has a partial derivative in
+every coordinate $\upsilon_j$, $j\le T+m$, then for every $\zeta$:
+(a) $\partial^\zeta_s\mathsf N_1=-2\gs(K'r)_s/\sqrt m$ for $s\le T$ and
+$\partial^\zeta_{T+t}\mathsf N_1=2\gs r_t/\sqrt m$ for $t\le m$;
+(b) $\partial^\upsilon_jK$ is given by (G.11) with $\partial X=\partial^\upsilon_jX$ and
+$\partial X_O=\partial^\upsilon_jX_O$;
+(c) $\partial^\upsilon_j\mathsf N_1$ is given by the printed formula, and
+$\partial^\upsilon_j\mathsf N_1=\sqrt m\,\pi_j$;
+(d) each label partial $\partial^\zeta_j\mathsf N_1$ is differentiable in $\upsilon_j$, so the mixed
+partials in $\mathsf S^{(1)}_{\mathsf N_1}$ exist;
+(e) (G.13) and the printed formula for $\mathsf S^{(2)}_{\mathsf N_1\mathsf N_1}$;
+(f) (G.14) for every $s\le T$;
+(g) the printed bound on $\|\partial^\upsilon_jK\|_F$ for every $j\le T+m$;
+(h) $|\mathsf S^{(1)}_{\mathsf N_1}|+|\mathsf S^{(2)}_{\mathsf N_1\mathsf N_1}|\le c_z\varsigma_n^4(1+\beta)\sqrt T\,\omega$ with
+\[
+c_z=\Bigl(\frac1{2\sqrt z}+\frac{\sqrt{m/T}}z\Bigr)\Bigl(2\gs\bigl(1+\sqrt{T/m}\bigr)+4\gs(1+\gs^2)\Bigr).
+\]
+The almost-everywhere theorem: if every coordinate of every $h_t$ with $t<T+m$ is a globally
+Lipschitz function of $\upsilon$, then for almost every $\upsilon$ under the standard normal law
+$\cN(0,I_{T+m})$, (a)--(h) hold for every $\zeta$.
+\clearpage
+\section*{Lemma G.2}
+\lhead{Printed statement.}
+\begin{printed}
+Let $K$ and $K^\natural$ be the ridge weights~(12) with the same penalty $z$, computed from training and evaluation signals $(S,S_O)$ and $(S^\natural,S_O^\natural)$. Let $\mathcal N=S-S^\natural$, $\mathcal N_O=S_O-S_O^\natural$, $\delta=K-K^\natural$, $\varpi=\|\mathcal N\|_F/\sqrt T+\|\mathcal N_O\|_F/\sqrt m$, $\alpha=\|S\|_{op}/\sqrt T$, $\alpha^\natural=\|S^\natural\|_{op}/\sqrt T$, and $\beta=\|S_O^\natural\|_{op}/\sqrt m$. Then
+\[
+\|\delta\|_F\le\sqrt{m/T}\,\Bigl(\frac1{2\sqrt z}+\frac\beta z+\frac{(\alpha+\alpha^\natural)\beta}{2z^{3/2}}\Bigr)\varpi.
+\]
+For any diagonal $T\times T$ matrix $D$, $\eps\in\R^T$, $f\in\R^T$, and $f_O\in\R^m$, with $g=f_O-Kf$ and $g^\natural=f_O-K^\natural f$,
+\begin{align*}
+\bigl|\tr\bigl(D(K'K-K^{\natural\prime}K^\natural)\bigr)\bigr|&\le\|D\|_{op}\|\delta\|_F\bigl(\|K\|_F+\|K^\natural\|_F\bigr),\\
+\bigl|\eps'(K'K-K^{\natural\prime}K^\natural)\eps\bigr|&\le\|\delta\|_{op}\|\eps\|\bigl(\|K\eps\|+\|K^\natural\eps\|\bigr),\\
+\bigl|g'K\eps-g^{\natural\prime}K^\natural\eps\bigr|&\le\|\delta\|_{op}\bigl(\|g^\natural\|\|\eps\|+\|f\|\|K\eps\|\bigr).
+\end{align*}
+\end{printed}
+\lhead{Lean theorem.} The whole lemma, the Frobenius bound and the three trace and form bounds, is
+proved as one conjunction by \lean{LimitsToLearning.paper_lem_feedback_perturbation} in module
+\lean{FeedbackPerturbation}.
+
+\lhead{Lean statement.} Let $T$, $m$ and $P$ be natural numbers, $S,S^\natural\in\R^{T\times P}$,
+$S_O,S_O^\natural\in\R^{m\times P}$ and $z>0$. Put
+\[
+K=\frac1TS_O\Bigl(zI+\frac{S'S}T\Bigr)^{-1}S',\qquad
+K^\natural=\frac1TS_O^\natural\Bigl(zI+\frac{S^{\natural\prime}S^\natural}T\Bigr)^{-1}S^{\natural\prime},
+\qquad \delta=K-K^\natural .
+\]
+Let $\alpha$, $\alpha^\natural$ and $\beta$ be real numbers with $\|S\|_{op}\le\alpha\sqrt T$,
+$\|S^\natural\|_{op}\le\alpha^\natural\sqrt T$ and $\|S_O^\natural\|_{op}\le\beta\sqrt m$. Here and
+below a bound $\|M\|_{op}\le c$ means $c\ge0$ and $\|Mv\|\le c\|v\|$ for every vector $v$, with
+Euclidean norms. Then:
+(1) $\|\delta\|_F\le\sqrt{m/T}\,\bigl(1/(2\sqrt z)+\beta/z+(\alpha+\alpha^\natural)\beta/(2z\sqrt z)\bigr)\varpi$
+with $\varpi=\|S-S^\natural\|_F/\sqrt T+\|S_O-S_O^\natural\|_F/\sqrt m$;
+(2) for every $d\in\R^T$ and every $c_D$ with $\|\diag(d)\|_{op}\le c_D$,
+$|\tr(\diag(d)(K'K-K^{\natural\prime}K^\natural))|\le c_D\|\delta\|_F(\|K\|_F+\|K^\natural\|_F)$;
+(3) for every $c$ with $\|\delta\|_{op}\le c$ and every $\eps\in\R^T$,
+$|\eps'(K'K-K^{\natural\prime}K^\natural)\eps|\le c\|\eps\|(\|K\eps\|+\|K^\natural\eps\|)$;
+(4) for every such $c$ and all $\eps,f\in\R^T$ and $f_O\in\R^m$, with $g=f_O-Kf$ and
+$g^\natural=f_O-K^\natural f$,
+$|g'K\eps-g^{\natural\prime}K^\natural\eps|\le c(\|g^\natural\|\|\eps\|+\|f\|\|K\eps\|)$.
+\clearpage
+\section*{Lemma G.3}
+\lhead{Printed statement.}
+\begin{printed}
+Let $\mathcal U\subset[u_0,\infty)$, with $u_0>0$, be a finite set of multipliers containing $z_{ref}$, and set
+\[
+\hat z(u)=\frac uP\tr(\hat\Psi),\qquad\check z(u)=\frac uP\tr(\check\Psi),\qquad u\in\mathcal U.
+\]
+Suppose that the signals follow (G.6) with $\bar\phi=\sup_T\sum_{j\ge0}\|\phi_j\|<\infty$; that $E[\eps_s\mid\cG_{s-1}^Z]=0$ and $E[\eps_s^2\mid\cH_Z]\le\bar\gs_Z^2$ for all $s$, with $\bar\gs_Z^2$ $\cH_Z$-measurable and $O_p(1)$; that $T_{OOS}/T$ is bounded away from zero and infinity and $D$ is bounded away from zero in probability; that $P^{-1}\tr(\check\Psi)$ is bounded away from zero in probability; and that $\|Z\|_{op}^2/T$, $\|S_O\|_{op}^2/T_{OOS}$, $\|y\|^2/T$, $\|y_{OOS}\|^2/T_{OOS}$, $\|f\|^2/T$, and $\|f_{OOS}\|^2/T_{OOS}$ are $O_p(1)$. Then
+\begin{equation*}\tag{G.15}
+\delta_z:=\frac1P\bigl|\tr(\hat\Psi)-\tr(\check\Psi)\bigr|=O_p(P^{-1}).
+\end{equation*}
+\begin{itemize}
+\item[(i)] If $P\to\infty$ and case~(b) of Theorem~1, or case~(b) of Theorem~2 with a fixed $\kappa$, holds at the penalty $\check z(z_{ref})$, then its conclusions hold at $\hat z(z_{ref})$.
+\item[(ii)] If $\sqrt T/P\to0$ and case~(b) of Theorem~I.1 holds with the grid $\{\check z(u):u\in\mathcal U\}$ and the reporting penalty $\check z(z_{ref})$, then (I.2) holds for every $\ga<0$, and (I.3) is an asymptotic $(1-\gamma)$ lower confidence bound for every $\gamma\in(0,\frac12)$, with all quantities computed from the grid $\{\hat z(u):u\in\mathcal U\}$ and the reporting penalty $\hat z(z_{ref})$.
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} In module \lean{PenaltyFeedback}:
+\lean{LimitsToLearning.paper_lem_penalty_feedback_rate}, the rate (G.15). In module
+\lean{MainCaseB}: \lean{LimitsToLearning.paper_lem_penalty_feedback_i}, part (i) for case (b) of
+Theorem~1; \lean{LimitsToLearning.paper_lem_penalty_feedback_i_robust}, part (i) for case (b) of
+Theorem~2; \lean{LimitsToLearning.paper_lem_penalty_feedback_ii_lowrank}, part (ii) when case (b) of
+Theorem~I.1 holds under Assumption~8; \lean{LimitsToLearning.paper_lem_penalty_feedback_ii_tc}, part
+(ii) when it holds under Assumption~9.
+
+\lhead{Lean statement.} A sequence of experiments indexed by $n$ on one probability space carries
+sample sizes $T$ and $m=T_{OOS}$, an information set $\cH_Z$, conditional means $f_t$,
+innovations $\eps_t$ and a number of signals $P$, all of which may depend on $n$, and
+$\cG^Z_t=\cH_Z\vee\sigma(\eps_1,\ldots,\eps_t)$. The signals follow (G.6) by construction,
+$S_t=Z_t+\sum_{j=0}^{t-1}\phi_j\eps_{t-j}$, with random $Z_t\in\R^P$ and non-random $\phi_j\in\R^P$.
+Over the training rows, $\hat\Psi=S'S/T$ and $\check\Psi=Z'Z/T$; $\hat z(u)=u\tr(\hat\Psi)/P$,
+$\check z(u)=u\tr(\check\Psi)/P$, $\delta_z=|\tr(\hat\Psi)-\tr(\check\Psi)|/P$, and $\widehat\cK(z)$
+is the matrix of ridge weights (12) on $S$ at penalty $z$. The premises of the lemma (the structure
+\lean{PenaltyHyp}) are: $\cH_Z$ is a sub-$\sigma$-algebra and each $\eps_t$ is measurable; each
+$Z_t$ is $\cH_Z$-measurable; $\sum_j\|\phi_j\|\le B$ for all $n$, for one constant $B$; a random
+variable $\bar\gs^2_Z$ is $\cH_Z$-measurable and $O_p(1)$; for all $t\ge0$, real $M$ and
+$A\in\cG^Z_t$, $\eps_{t+1}$ is integrable on $A\cap\{\bar\gs^2_Z\le M\}$ with integral zero there;
+$\int_A\eps_{t+1}^2\,d\Prob\le\int_A\max\{\bar\gs^2_Z,0\}\,d\Prob$, both integrals in $[0,\infty]$,
+for all $t\ge0$ and $A\in\cH_Z$; eventually
+$c\le m/T\le C$ for some $c>0$; $D=E_{OOS}[y^2]$ and $\tr(\check\Psi)/P$ are bounded away from zero
+in probability; and $\|Z'Z/T\|_{op}$, $\|S_O'S_O/m\|_{op}$, $\|y\|^2/T$, $\|y_{OOS}\|^2/m$,
+$\|f\|^2/T$ and $\|f_{OOS}\|^2/m$ are $O_p(1)$.
+
+\textit{Rate.} Under these premises, $\delta_z=O_p(P^{-1})$: for every $\epsilon>0$ there is $M$ with
+$\Prob(\delta_z>M/P)\le\epsilon$ for all large $n$.
+
+\textit{Part (i), Theorem~1.} Assume further $P\to\infty$, a multiplier $u_{ref}>0$, that the forecast
+weights of experiment $n$ are $\widehat\cK(\check z(u_{ref}))$, and Assumption~7 at the penalty
+$\check z(u_{ref})$ as the Lean theorem for Theorem~1(b) states it (\lean{AssFeedbackLlg}): the
+hypotheses of Theorem~G.3 at this penalty ($T\to\infty$; $m/T$ bounded away from zero; uniformly
+bounded and uniformly vanishing tails of $\sum_j\|\phi_j\|^2$; the penalty $\cH_Z$-measurable,
+positive, with inverse $O_p(1)$; the innovation conditions of Theorem~G.2 with an
+$\cH_Z$-measurable fourth-moment bound $C_Z=O_p(1)$; $\|Z'Z\|_{op}/T$, $\|Z_O'Z_O\|_{op}/m$ and the
+training and evaluation averages of $f_t^4$ are $O_p(1)$), $P/T=O(1)$,
+$\gamma_H^{(J)},\gamma_A^{(J)}=o_p(1)$ for every fixed $J\ge1$, computed with leading eigenvectors of
+$\Omega$, $E[\eps_{t+1}^2\mid\cH_Z]=\gs_\eps^2$ with non-random $\gs_\eps^2>0$, and (A.1) given
+$\cH_Z$ with an $\cH_Z$-measurable $C_Z'=O_p(1)$, in the localized form of the entry for Theorem~1
+with the sum of absolute conditional covariances bounded by the positive part $\max\{C_Z',0\}$
+(this matches the printed bound by $C_Z'$, because the bounded sum is nonnegative, so a nonnegative
+witness can always be taken). Conclusion, for the sample with weights
+$\widehat\cK(\hat z(u_{ref}))$: $\liminf MSE_{OOS}/(1+\widehat\cL)\ge\gs_\eps^2$ in probability, and
+$MSE_{OOS}/(1+\widehat\cL)-\gs_\eps^2=o_p(1)$ if $f_t=0$ for all $t$.
+
+\textit{Part (i), Theorem~2.} Assume $P\to\infty$, $u_{ref}>0$, a fixed real $\kappa\ge0$, forecast
+weights $\widehat\cK(\check z(u_{ref}))$, and Assumption~6 at $\check z(u_{ref})$ as the Lean theorems
+for Theorem~2(b) state it (\lean{AssFeedbackRob}: the hypotheses of Theorem~G.3 at this penalty
+and the conditions on $\gamma_H^{(J)}$ and $\gamma_A^{(J)}$ of the previous paragraph, without
+$P/T=O(1)$, the variance condition and (A.1)). Conclusion, at $\widehat\cK(\hat z(u_{ref}))$: if $f_t=0$ for
+all $t$, then $R^2_{OOS}+\widehat\cL_{rob}=o_p(1)$; and if
+$\sum_sw_sf_{s-1}^2\le\kappa\widehat\cL E_{OOS}[f^2]+o_p(1)$, then
+$\tilde R_*^2\ge(R^2_{OOS}+\widehat\cL_{rob})/(1+\kappa\widehat\cL)-o_p(1)$, with $\tilde R_*^2$ as in (32).
+
+\textit{Part (ii).} Assume the named input \lean{Assumed.HallHeydeCor31}; a finite index set with multipliers
+$\mathrm{mult}(u)\ge u_0>0$ and a reporting index with multiplier $z_{ref}$; $\sqrt T/P\to0$; and
+case~(b) of Theorem~I.1 with the grid $\{\check z(\mathrm{mult}(u))\}$ and the reporting penalty
+$\check z(z_{ref})$, in the form of the Lean theorems for Theorem~I.1(b) without their hypothesis on
+the stored weights. Under Assumption~8 this is: a low-rank design (G.3) with fixed $J$, exogenous
+parts $Z_t^{\circ}$, coordinates $c_t$, directions $U$ and responses $\Theta_j$, whose signals
+equal $S_t$ for every $n$, $t$ and outcome; Assumption~8 at every grid penalty
+(\lean{AssFeedbackClt}: the hypotheses of Theorem~G.2, $\gs_{t+1}^2=\gs_\eps^2$,
+$E[\eps_{t+1}^3\mid\cG_t^Z]=0$, $E[\eps_{t+1}^4\mid\cG_t^Z]=3\gs_\eps^4$, $T\|A_\perp\|_{op}=O_p(1)$
+and the two rate conditions); and, for every grid penalty, the conditions of case~(a) of
+Theorem~I.1 (\lean{MainCaseAConditions}) for $\hat f_\perp$, the ridge forecast on
+$(I-UU')Z_t^{\circ}$ at that penalty, with $\cH_Z$ as information set and the grid of these
+forecasts. Under Assumption~9 it is: integers $J_n$ and $P\times J_n$ matrices $U_J$;
+Assumption~9 at every grid penalty (\lean{AssFeedbackCltTc}: $\sup_n\sum_j(1+j)\|\phi_j\|<\infty$,
+$J/\sqrt T\to0$, $\sqrt T\tau_J\to0$ with $\tau_J^2=\sum_j\|(I-U_JU_J')\phi_j\|^2$, $U_J'U_J=I$, the
+hypotheses of Theorem~G.3 and $P/T=O(1)$, the three innovation moments above, and the two rate
+conditions); and case~(a) of Theorem~I.1 for $\hat f_\perp$, the ridge forecast on
+$(I-U_JU_J')Z_t$. Conclusion in both cases: let $\widehat R^2_{\mathrm{LB}}$ be computed from the
+forecast with weights $\widehat\cK(\hat z(z_{ref}))$, $\hat\gs_{R^2}$ be the pivotal standard error
+(I.41), the nonnegative square root of the variance estimator there, at this penalty on the grid
+$\{\widehat\cK(\hat z(\mathrm{mult}(u)))\}$, and
+$\tilde R_*^2=1-\gs_\eps^2/(E_{OOS}[f^2]+\gs_\eps^2)$. Then for every $\ga<0$,
+\[
+\limsup_n\Prob\Bigl\{\hat\gs_{R^2}=0\ \text{or}\
+\frac{\sqrt m(\tilde R_*^2-\widehat R^2_{\mathrm{LB}})}{\hat\gs_{R^2}}<\ga\Bigr\}\le\Phi(\ga),
+\]
+and for every $\gamma\in(0,\frac12)$ and $z_{1-\gamma}$ with $\Phi(z_{1-\gamma})=1-\gamma$,
+$\liminf_n\Prob\{\widehat R^2_{\mathrm{LB}}-z_{1-\gamma}\hat\gs_{R^2}/\sqrt m\le\tilde R_*^2\}\ge1-\gamma$.
+\clearpage
+\section*{Lemma G.4}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose that $\check\tau$ is bounded away from zero in probability; that $E[\sum_{t\le T}(\partial^\upsilon_t\hat\tau)^2\mid\cH_Z]\le L_Z/T$ with $L_Z$ $\cH_Z$-measurable and $O_p(1)$; that $\|K(u_0/2)\|_{op}$, $\|y_{IS}\|^2/T$, $\|y_{OOS}\|^2/T_{OOS}$, $\|f\|^2/T$, and $\|f_O\|^2/T_{OOS}$ are $O_p(1)$; and that, for every sufficiently small $\varpi>0$, Assumption~10 holds with the grid $\{v\check\tau:v\in(\mathcal I\cap\varpi\mathbb Z)\cup\mathcal U\}$ and the reporting penalty $z_{ref}\check\tau$. Then the conclusion of Theorem~G.5 holds with the grid $\{u\hat\tau:u\in\mathcal U\}$ and the reporting penalty $z_{ref}\hat\tau$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_lem_penalty_rf} (module
+\lean{RFFeedbackClt}). It proves the whole lemma; its hypotheses are the named input \lean{Assumed.HallHeydeCor31} and the structure
+\lean{PenaltyRFHyp10} and its conclusion \lean{RFConfidenceBound}.
+
+\lhead{Lean statement.} A sequence of experiments indexed by $n$ on one probability space carries
+sample sizes $T$ and $m=T_{OOS}$, an information set $\cH_Z$, conditional means $f_t$ and
+innovations $\eps_t$; a feature dimension $p$; for each outcome a causal design, maps
+$h_t(\upsilon)\in\R^p$ that depend only on $\upsilon_1,\ldots,\upsilon_t$, with training row $s$ of
+$X(\upsilon)$ equal to $h_{s-1}(\upsilon)'$; a shock vector $\zeta\in\R^{T+m}$; and a non-random
+scale $\gs_n$. Let $0<u_0\le u_1$, let $\mathcal U\subset[u_0,u_1]$ be finite with
+$z_{ref}\in\mathcal U$, $\mathcal I=[u_0/2,2u_1]$, and $V_\varpi=(\mathcal I\cap\varpi\mathbb Z)\cup\mathcal U$
+for $\varpi>0$. Put $\tau(\upsilon)=\tr(X(\upsilon)'X(\upsilon))/(Tp)$, $\hat\tau=\tau(\zeta)$, and
+$\check\tau=\int\tau(\upsilon)\,\gamma(d\upsilon)$ with $\gamma=\cN(0,I_{T+m})$ and the outcome held
+fixed. Let $K(v)$ be the ridge weights at penalty $v\check\tau$ on the features at $\upsilon=\zeta$.
+The hypotheses are:
+(a) $\cH_Z$ is a sub-$\sigma$-algebra; each $f_t$ is $\cH_Z$-measurable;
+$\eps_t=\gs_n\zeta_t$ for $t\le T+m$; $\zeta$ is measurable with law $\cN(0,I_{T+m})$ and
+independent of $\cH_Z$; $(\omega,\upsilon)\mapsto h_t(\upsilon)$ is jointly measurable for $\cH_Z$
+and the Borel sets; for every outcome, each coordinate of each $h_t$ with $t<T+m$ is globally
+Lipschitz; $c\le\gs_n\le C$ for all $n$ with $c>0$; eventually $c'\le m/T\le C'$ with $c'>0$; and
+$m\to\infty$;
+(b) $\check\tau$ is bounded away from zero in probability;
+(c) there are $\cH_Z$-measurable $L_n=O_p(1)$ such that, for each $n$, almost surely
+$\int\sum_{t\le T}(\partial^\upsilon_t\tau(\upsilon))^2\,\gamma(d\upsilon)\le L_n/T$;
+(d) $\|K(u_0/2)\|_{op}$, $\|y_{IS}\|^2/T$, $\|y_{OOS}\|^2/m$, $\|f\|^2/T$ and $\|f_O\|^2/m$ are
+$O_p(1)$;
+(e) for given random vectors $\zeta'\in\R^{T+m}$ and constants $\delta,C_{mom}$, there is
+$\varpi_0>0$ such that for every $\varpi\in(0,\varpi_0)$ Assumption~10 holds, in the form of the
+Lean theorem for Theorem~G.5 (\lean{AssRFClt}), for the design with label shocks $\eps_t/\gs_n$,
+decoupled copy $\zeta'$, features $h_t$, scale $\gs_n$, grid positions $v\in V_\varpi$ with
+penalties $v\check\tau$, reporting position $z_{ref}$, and the constants $\delta$ and $C_{mom}$ of
+Assumption~4 in its condition (iii).
+Conclusion: let $\widehat R^2_{\mathrm{LB}}$ be computed from the forecast with weights at penalty
+$z_{ref}\hat\tau$ on the features at $\upsilon=\zeta$, $\hat\gs_{R^2}$ be the pivotal standard error
+(I.41), the nonnegative square root of the variance estimator there, at this penalty on the grid $\{u\hat\tau:u\in\mathcal U\}$, and $\tilde R_*^2=1-\gs_n^2/(E_{OOS}[f^2]+\gs_n^2)$. Then for
+every $\ga\le0$,
+$\limsup_n\Prob\{\sqrt m(\tilde R_*^2-\widehat R^2_{\mathrm{LB}})<\ga\hat\gs_{R^2}\}\le\Phi(\ga)$,
+and for every $\gamma\in(0,\frac12]$ and $z_{1-\gamma}$ with $\Phi(z_{1-\gamma})=1-\gamma$,
+$\liminf_n\Prob\{\widehat R^2_{\mathrm{LB}}-z_{1-\gamma}\hat\gs_{R^2}/\sqrt m\le\tilde R_*^2\}\ge1-\gamma$.
+\clearpage
+\section*{Theorem I.1 (Confidence Bound)}
+\lhead{Printed statement.}
+\begin{printed}
+\leavevmode\par\noindent
+Suppose that one of the following holds:
+\begin{itemize}
+\item[(a)] Assumption~4 and the conditions (A.4) hold, $E[\eps_t^3\mid\cG_{t-1}]=0$ and $E[\eps_t^4\mid\cG_{t-1}]=3\gs_\eps^4$ a.s., and the martingale conditions of Theorem~I.2, Assumption~11, the conditions (I.16)--(I.17) of Proposition~I.1, and the conditions of Appendix~I.4, including $A_1,A_2=O_p(1)$ and $T_{OOS}^{-2}E[\|\widehat\cK'f_{OOS}\|^2+\|\widehat\cK f_{IS}\|^2]\to0$, hold;
+\item[(b)] $\hat f$ is ridge regression~(12), and Assumption~8 or~9 in Appendix~G holds, with $f_t$, $\eps_{t+1}$, and $\gs_\eps^2$ as in case~(b) of Theorem~1;
+\item[(c)] $\hat f$ is ridge regression~(12) on features of the signals, and Assumption~10 in Appendix~G holds (where condition~(iv) of Assumption~10 is imposed across all entries of the coupling sums, Proposition~G.4 bounds two entries at the reporting penalty, the conditional moment condition in the remark after Proposition~G.4 makes those two entries small and requires vanishing feature responses while the other entries remain assumed, and Lemma~G.4 treats the shock-dependent penalty (53)).
+\end{itemize}
+Let
+\begin{equation*}\tag{I.1}
+\widehat R^2_{\mathrm{LB}}
+:=\frac{R^2_{OOS}(\hat f)+\widehat\cL}{1+\widehat\cL}.
+\end{equation*}
+Then, for the pivotal estimator $\hat\gs_{R^2}=\hat\gs_{R^2}(y,S)$ of (I.41),
+\begin{equation*}\tag{I.2}
+\lim\sup_{T,T_{OOS}\to\infty}
+\Prob\left\{
+\frac{\sqrt{T_{OOS}}(\tilde R_*^2-\widehat R^2_{\mathrm{LB}})}
+{\hat\gs_{R^2}}<\ga
+\right\}
+\leq\Phi(\ga)
+\end{equation*}
+for every $\ga\leq0$, where $\Phi$ is the standard normal c.d.f. Hence, for $0<\gamma\le\frac12$ and $z_{1-\gamma}=\Phi^{-1}(1-\gamma)$,
+\begin{equation*}\tag{I.3}
+\widehat R^2_{\mathrm{LB}}
+-\frac{z_{1-\gamma}\hat\gs_{R^2}}{\sqrt{T_{OOS}}}
+\end{equation*}
+is an asymptotic one-sided $(1-\gamma)$ confidence bound for $\tilde R_*^2$.
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_main_th_main_text_case_a}, case~(a) (module
+\lean{Pivotal}); \lean{LimitsToLearning.paper_main_th_main_text_case_b_lowrank}, case~(b) under
+Assumption~8, and \lean{LimitsToLearning.paper_main_th_main_text_case_b_tc}, case~(b) under
+Assumption~9 (module \lean{MainCaseB}); \lean{LimitsToLearning.paper_main_th_main_text_case_c},
+case~(c) (module \lean{RFFeedbackClt}).
+
+\lhead{Lean statement.} Each theorem takes a probability space $(\Omega,\cF,P)$, assumes the named
+input \lean{LimitsToLearning.Assumed.HallHeydeCor31}, and concerns a sequence of experiments indexed
+by $n$ (notation as in the entry for Lemma~I.1) with a reporting forecast $\hat f$, weights
+$\widehat\cK$, and a penalty grid on a fixed finite index set that contains the reporting position.
+All four have the same conclusions:
+\begin{itemize}
+\item[(C1)] for every $\ga\le0$, $\limsup_nP\{\hat\gs_{R^2}=0\text{ or }\sqrt{T_{OOS}}(\tilde
+  R_*^2-\widehat R^2_{\mathrm{LB}})/\hat\gs_{R^2}<\ga\}\le\Phi(\ga)$;
+\item[(C2)] for every $0<\gamma\le\frac12$ and every $z$ with $\Phi(z)=1-\gamma$,
+  $\liminf_nP\{\widehat R^2_{\mathrm{LB}}-z\hat\gs_{R^2}/\sqrt{T_{OOS}}\le\tilde R_*^2\}\ge1-\gamma$.
+\end{itemize}
+Here $\widehat R^2_{\mathrm{LB}}$ is (I.1) with $R^2_{OOS}(\hat f)$ as in (I.10), $\tilde R_*^2$ is (37)
+with the variance of the case, and $\hat\gs_{R^2}$ is the pivotal standard error of (I.41), the
+nonnegative square root of the variance estimator $\hat\gs_{R^2}^{\,2}$. That estimator is the
+supremum of $\max\{0,A_2x^2+A_1x\}$ over $0\le x\le\bar x$, divided by $\{1+\widehat\cL\}^2D^4$,
+with $D,M,C,\bar x$ as in (I.36) for $\hat f$ and the forecasts at the grid positions and
+$A_1,A_2$ as printed. In $A_1$ the shorthand $\|\hat q_{OOS}\|^2/T$ stands for
+$TT_{OOS}^{-2}\|\hat q_{OOS}\|^2$, with $\hat q_{OOS}=\widehat\cK'(\widehat\cK y-y_{OOS})$ the
+vector of Proposition~I.1.
+
+\textit{Case (a).} The grid weights $\widehat\cK(u)$ share $T$, $T_{OOS}$, $\cH$, $f_t$ and $\eps_t$ with
+the experiment, and $\widehat\cK(z)=\widehat\cK$ at the reporting position $z$. Hypotheses:
+$T_{OOS}\to\infty$; Assumption~4 for every $n$ (as stated in the entry for Lemma~I.1); (A.4), with
+expectations in $[0,\infty]$; $E[\eps_{t+1}^3\mid\cG_t]=0$ and $E[\eps_{t+1}^4\mid\cG_t]=3\gs_\eps^4$;
+the martingale conditions for the array of (I.14) with limit $1$ (item~(iii) of the entry for
+Theorem~I.2); Assumption~11; (I.16)--(I.17) (entry for Proposition~I.1); constants $0<c\le C$
+with $c\le T/T_{OOS}\le C$ for all large $n$; $D$ bounded away from zero in probability;
+$A_1,A_2=O_p(1)$; $T_{OOS}^{-2}E[\|\widehat\cK'f_{OOS}\|^2+\|\widehat\cK f_{IS}\|^2]\to0$; and, at every
+grid position $u\ne z$, $\gs_\eps^2\le MSE_{OOS}(\hat f(u))/(1+\widehat\cL(u))+o_p(1)$.
+
+\textit{Case (b), Assumption~8.} The experiment's $\sigma$-algebra $\cH$ is the exogenous field. For
+each $n$, exogenous signals $Z_t\in\R^P$ and coordinates $c_t\in\R^J$, a $P\times J$ matrix $U$ and
+responses $\Theta_j\in\R^J$ ($J$ fixed) define $S_t=Z_t+U(c_t+\sum_{j<t}\Theta_j(f_{t-j-1}+\eps_{t-j}))$.
+Each grid position $u$ carries a random penalty $z_u$. The weights $\widehat\cK$ are ridge
+regression~(12) on $S_t$ at the reporting penalty, the pivot uses the ridge forecasts on $S_t$ at
+the grid penalties, and $K_\perp(u)$ is ridge regression on $(I-UU')Z_t$ at penalty $z_u$.
+Hypotheses, at every grid position $u$: (1) $T\to\infty$, $T_{OOS}/T$ bounded away from zero,
+$U'U=I$, $\Theta_j$ non-random and the same for every $n$ with $\sum_j(1+j)\|\Theta_j\|<\infty$;
+$Z_t$, $c_t$, $f_t$ and $z_u$ $\cH$-measurable, $z_u>0$, $z_u^{-1}=O_p(1)$; for every $t\ge0$,
+$E[\eps_{t+1}\mid\cG_t]=0$ on the events $\{C_Z\le M\}$, $\gs_{t+1}^2=E[\eps_{t+1}^2\mid\cG_t]\ge
+\underline\gs^2>0$ and $E[\eps_{t+1}^4\mid\cH]\le C_Z$, with $C_Z$ $\cH$-measurable and $O_p(1)$;
+$\widehat\cL_\perp$, $q_\perp$, $a$, $\widehat\cB_\perp$ and $\|K_\perp\Lambda^\cH\|_F^2/T_{OOS}$ are
+$O_p(1)$, $\|A_\perp\|_{op}=o_p(1)$, and the training averages of $f_t^4$, $\|U'Z_t\|^2$, $\|c_t\|^2$
+and the evaluation averages of the last two are $O_p(1)$; (2) $\gs_{t+1}^2=\gs_\eps^2$,
+$E[\eps_{t+1}^3\mid\cG_t]=0$, $E[\eps_{t+1}^4\mid\cG_t]=3\gs_\eps^4$; (3) $T\|A_\perp\|_{op}=O_p(1)$;
+(4) $\|\gamma_H\|+\|\gamma_A\|+\iota=o_p(1)$ and
+$\sqrt T(\|\gamma_H\|+\iota)(\|\gamma_H\|+\|\gamma_A\|)=o_p(1)$, with $\gamma_H,\gamma_A$ as in (G.4)
+and $\iota=\|\psi_f\|+\|G'g_\perp\|/T_{OOS}$; (5) the hypotheses of case~(a) for the experiment with
+weights $K_\perp(u)$, grid $K_\perp(v)$ over all positions $v$, and reporting position $u$.
+
+\textit{Case (b), Assumption~9.} As for Assumption~8, with $S_t=Z_t+\sum_{j<t}\phi_j\eps_{t-j}$, non-random
+$\phi_j\in\R^P$ that may depend on $n$, integers $J_n$ and $P\times J_n$ matrices $U_J$ with
+$U_J'U_J=I$, $K_\perp(u)$ ridge regression on $(I-U_JU_J')Z_t$, and the quantities of (4) computed for
+$U=U_J$ and $\Theta_j=U_J'\phi_j$. Hypotheses: $\sup_n\sum_j(1+j)\|\phi_j\|<\infty$, $J_n/\sqrt T\to0$
+and $\sqrt T\tau_J\to0$ with $\tau_J^2=\sum_j\|(I-U_JU_J')\phi_j\|^2$; at every grid position, the
+hypotheses of Theorem~G.3 and $P/T=O(1)$ ($T\to\infty$, $T_{OOS}/T$ bounded away from zero,
+$\sum_j\|\phi_j\|^2$ bounded uniformly in $n$, $\sup_n\sum_{j\ge k}\|\phi_j\|^2\to0$ as $k\to\infty$,
+$Z_t$ and $f_t$ $\cH$-measurable, the penalty and innovation conditions of (1), and
+$\|Z'Z\|_{op}/T$, $\|Z_O'Z_O\|_{op}/T_{OOS}$ and the training and evaluation averages of $f_t^4$
+$O_p(1)$); (2); $\sqrt{J_n}(\|\gamma_H\|+\|\gamma_A\|+\iota)=o_p(1)$ and the second rate of (4); and (5).
+
+\textit{Case (c).} A random-feature design gives, for each $n$, an exogenous field $\cH_Z$, a
+non-random scale $\gs_n$, conditional means $f_t$, label shocks $\zeta_t$, a copy $\zeta'$ of
+$(\zeta_1,\ldots,\zeta_{T+T_{OOS}})$, random feature maps $\upsilon\mapsto h_t(\upsilon)$ for the
+rows with forecast origin $t$, and penalties $z_u$; $\eps_t=\gs_n\zeta_t$. The actual forecast is ridge regression~(12) on the features
+$h_t(\zeta)$, the decoupled forecast that on $h_t(\zeta')$; $W_n$, $\mathsf S^{(1)}$, $\mathsf
+S^{(2)}$, $\mathcal C_1$ and $\mathcal C_2$ are as in Appendix~G, with $\mathcal C_i$ the supremum over
+$0\le\rho<1$ of the Gaussian integral in $[0,\infty]$ that the paper specifies. Hypotheses: (i)
+$(\zeta_1,\ldots,\zeta_{T+T_{OOS}},\zeta')$ has law $\cN(0,I)\otimes\cN(0,I)$ and is independent of
+$\cH_Z$; $0<c\le\gs_n\le C$; $f_t$ and the penalties are $\cH_Z$-measurable, the penalties are
+positive almost surely, and $(\omega,\upsilon)\mapsto h_t(\upsilon)$ is jointly measurable for
+$\cH_Z$; (ii) each $h_t$ is globally Lipschitz; (iii) the hypotheses of case~(a), with variance $1$,
+for the decoupled forecasts of the design in which $f_t$ and the labels are divided by $\gs_n$, with
+field $\cH_Z\vee\sigma(\zeta')$; and every coordinate of $W_n(\zeta,\zeta')$ is $O_p(1)$; (iv)
+$P(\mathcal C_1+\mathcal C_2\ge\epsilon)\to0$ for every $\epsilon>0$. The conclusions concern the
+actual forecast, with $\gs_\eps^2=\gs_n^2$ in (37).
+\clearpage
+\section*{Lemma I.1}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose the moment conditions of Lemma~E.2 hold, the
+coefficient arrays $a_1,a_2,A_1,A_2,A_3$ in (I.9) are each, for every $T$, either identically zero or nonzero almost surely, and satisfy the negligibility condition (E.8) and the martingale conditions of
+Lemma~E.3, and $\gs_{MSE}$ below is bounded away
+from zero in probability. Then
+\begin{equation*}
+\frac{\sqrt T}{\gs_{MSE}}
+\left\{\frac{MSE_{OOS}(\hat f)-\widehat\cB}
+{1+\widehat\cL}-\gs_\eps^2\right\}
+\ \Longrightarrow\ \cN(0,1),
+\tag{I.4}\end{equation*}
+where
+\begin{equation*}\tag{I.5}
+\gs_{MSE}^2
+=\frac{
+2\frac{T}{T_{OOS}}\gs_\eps^4
++\gs_\eps^4\gs_V^2
++\gs_\eps^2\gs_I^2
++\gs_\eps^2\gs_{I,OOS}^2}
+{(1+\widehat\cL)^2},
+\end{equation*}
+and
+\begin{equation*}\tag{I.6}
+\begin{aligned}
+\gs_V^2
+&=2TT_{OOS}^{-2}\tr\{(\widehat\cK'\widehat\cK)^2\},\\
+\gs_I^2
+&=4TT_{OOS}^{-2}
+\|\widehat\cK'(f_{OOS}-\hat f^s_{OOS})\|^2,\\
+\gs_{I,OOS}^2
+&=4\frac{T}{T_{OOS}}
+\left(\widehat\cB+\gs_\eps^2\widehat\cL\right).
+\end{aligned}
+\end{equation*}
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_lem_MSE_CLT} (module \lean{MseCltVarying}).
+
+\lhead{Lean statement.} Let $(\Omega,\cF)$ be a standard Borel space with a probability measure
+$P$, and assume the named input \lean{LimitsToLearning.Assumed.HallHeydeCor31}. Consider a sequence
+of experiments indexed by $n$. Experiment $n$ has sample sizes $T$ and $T_{OOS}$, a sub-$\sigma$-algebra
+$\cH$, conditional means $f_t$, innovations $\eps_t$ ($t\ge1$) and weights $\widehat\cK$; put
+$\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$, $e=(\eps_1,\ldots,\eps_{T+T_{OOS}})'$ and
+$g=f_{OOS}-\hat f^s_{OOS}$, and let $a_1,a_2,A_1,A_2,A_3$ be the arrays of (I.9), defined from
+$\widehat\cK$ and $g$ exactly as printed. Let $\gs_\eps^2,\delta,C$ be constants, the same for every
+$n$, and let $S_L(n)\subseteq\{1,2\}$ and $S_Q(n)\subseteq\{1,2,3\}$ be sets that may depend on $n$.
+Suppose:
+\begin{itemize}
+\item[(i)] for every $n$, Assumption~4, that is: $f_t$ and the entries of $\widehat\cK$ are
+  $\cH$-measurable, each $\eps_t$ is measurable, $\gs_\eps^2>0$, $\delta>0$, and for every $t\ge0$,
+  $E[\eps_{t+1}\mid\cG_t]=0$, $E[\eps_{t+1}^2\mid\cG_t]=\gs_\eps^2$ and
+  $E[|\eps_{t+1}|^{4+\delta}\mid\cG_t]\le C$ (the experiment's conditional-variance field is
+  $\gs_\eps^2$); and $E[\eps_{t+1}^3\mid\cG_t]=0$, $E[\eps_{t+1}^4\mid\cG_t]=3\gs_\eps^4$;
+\item[(ii)] for every $n$, the arrays $a_k$, $k\in S_L(n)$, and $A_k$, $k\in S_Q(n)$, are nonzero almost
+  surely, and the other arrays are zero almost surely;
+\item[(iii)] for $k=1,2$ the ratio $\max_ta_{k,t}^2/\|a_k\|^2$, and for $k=1,2,3$ the ratio
+  $\|A_k\|_{op}^2/\tr(A_k^2)$, each replaced by $0$ at the $n$ where the array is not retained,
+  are $o_p(1)$; $\|\cdot\|$ is the Euclidean norm and $\|\cdot\|_{op}$ the spectral norm;
+\item[(iv)] for every $q_L\in\R^2$ and $q_Q\in\R^3$, the Cram\'er--Wold projection of the retained
+  standardized forms, with coefficient vector $\ell=\sum_{k\in S_L(n)}q_{L,k}a_k/\|a_k\|$ and
+  matrix $M=\sum_{k\in S_Q(n)}q_{Q,k}A_k/\{2\tr(A_k^2)\}^{1/2}$, satisfies (E.10) with limit
+  $v_n=\sum_{k\in S_L(n)}q_{L,k}^2+\sum_{k\in S_Q(n)}q_{Q,k}^2$. With $u_t=\eps_t/\gs_\eps$, its
+  array is $\Delta_t=b_tu_t+M_{tt}(u_t^2-1)$, $b_t=\ell_t+2\sum_{s<t}M_{st}u_s$, over
+  $t\le T+T_{OOS}$ and the filtration $(\cG_t)$. The conditions are
+  $\sum_t(b_t^2+2M_{tt}^2)-v_n=o_p(1)$, and, for every $\eta>0$, there are
+  $\cG_{t-1}$-measurable versions $L_t\ge0$ of $E[\Delta_t^2\mathbf 1\{|\Delta_t|>\eta\}\mid\cG_{t-1}]$
+  with $\sum_tL_t=o_p(1)$;
+\item[(v)] there is $c>0$ with $P(\gs_{MSE}<c)\to0$.
+\end{itemize}
+Then $\frac{\sqrt T}{\gs_{MSE}}\{(MSE_{OOS}(\hat f)-\widehat\cB)/(1+\widehat\cL)-\gs_\eps^2\}$ converges in
+distribution to $\cN(0,1)$ as $n\to\infty$, where $\gs_{MSE}$ is the nonnegative square root of (I.5)
+and $\gs_V^2$, $\gs_I^2$, $\gs_{I,OOS}^2$ are as in (I.6).
+\clearpage
+\section*{Theorem I.2 (Predictability Lower Bound)}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose the moment conditions of Lemma~E.2 and Assumption~11 hold, and the martingale difference array summing to the standardized statistic $\Lambda_T$ defined in (I.14) of the proof satisfies the predictable quadratic variation and conditional Lindeberg conditions of (E.10), with limit $1$. Let
+\begin{equation*}\tag{I.10}
+\begin{aligned}
+&R^2_{OOS}(\hat f)\ =\ 1\ -\ \frac{MSE_{OOS}(\hat f)}{E_{OOS}[y^2]}
+\end{aligned}
+\end{equation*}
+be the realized OOS $R^2$, and define
+\begin{equation*}\tag{I.11}
+\widehat R^2_{\mathrm{LB}}
+=\frac{R^2_{OOS}(\hat f)+\widehat\cL}{1+\widehat\cL}.
+\end{equation*}
+Then $\widehat R^2_{\mathrm{LB}}$ is an asymptotic one-sided lower-bound
+statistic for $\tilde R_*^2$: for every $\ga\leq0$,
+\begin{equation*}
+\limsup_{T,T_{OOS}\to\infty}
+\Prob\left(
+\frac{\sqrt{T_{OOS}}(\tilde R_*^2-\widehat R^2_{\mathrm{LB}})}
+{\gs_{R^2}}<\ga
+\right)
+\leq\Phi(\ga).
+\tag{I.12}\end{equation*}
+Here $\Phi$ is the standard normal c.d.f.,
+$MSE(0):=E_{OOS}[f^2]+\gs_\eps^2$, and
+\begin{equation*}\tag{I.13}
+\begin{aligned}
+&\gs_{R^2}^2\ =\ \frac{\dfrac{1}{MSE(0)^2} \gS_{1,1}+\Bigr(\dfrac{\widehat{MSE}}{MSE(0)^2}\Bigr)^2\gS_{2,2} -2\dfrac{\widehat{MSE}}{MSE(0)^3} \gS_{1,2}}{(1+\widehat\cL)^2}\\
+&\gS_{1,1}\ =\ \frac{T_{OOS}}{T}\gs^2_{MSE}(1+\widehat\cL)^2\\
+&\gS_{1,2}\ =\ 2\gs_\eps^4+4\gs_\eps^2 E_{OOS}[f (f-\hat f^s)]\\
+&\gS_{2,2}\ =\ 2\gs_\eps^4+4\gs_\eps^2 E_{OOS}[f^2]\\
+&\widehat{MSE}\ =\ \widehat\cB\ +\ \gs_\eps^2(1+\widehat\cL)\\
+&\gs_{MSE}^2\ =\ \frac{2\dfrac{T}{T_{OOS}}\gs_\eps^4+\gs_\eps^4\gs_V^2+\gs_\eps^2 \gs_I^2+\gs_\eps^2\gs_{I,OOS}^2}{(1+\widehat\cL)^2}\\
+\gs_V^2\ =\ &2TT_{OOS}^{-2}\tr ((\widehat\cK'\widehat\cK)^2)\\
+\gs_I^2\ =\ & 4T T_{OOS}^{-2}\|\widehat\cK'(f_{OOS}-\hat f^s_{OOS})\|^2\\
+\gs_{I,OOS}^2\ =\ & 4\frac{T}{T_{OOS}} \Big(\widehat\cB+\ \gs_\eps^2 \widehat\cL \Big)
+\end{aligned}
+\end{equation*}
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_main_th_r} (module \lean{MseCltVarying}).
+
+\lhead{Lean statement.} Let $(\Omega,\cF,P)$ be a probability space, and assume the named input
+\lean{LimitsToLearning.Assumed.HallHeydeCor31}. Consider a sequence of experiments indexed by $n$,
+with sample sizes $T,T_{OOS}\to\infty$, and notation as in the entry for Lemma~I.1
+($\cH$, $\cG_t$, $e$, $g=f_{OOS}-\hat f^s_{OOS}$ and the arrays $a_1,a_2,A_1,A_2,A_3$ of (I.9)).
+Let $\gs_\eps^2,\delta,C$ be constants. Suppose:
+\begin{itemize}
+\item[(i)] for every $n$, Assumption~4 (as stated in the entry for Lemma~I.1), and
+  $E[\eps_{t+1}^3\mid\cG_t]=0$ and $E[\eps_{t+1}^4\mid\cG_t]=3\gs_\eps^4$ for every $t\ge0$;
+\item[(ii)] Assumption~11: there is $c>0$ with $P(\gs_{R^2}<c)\to0$;
+\item[(iii)] the martingale conditions (E.10), with limit $1$, for the array
+  $\Delta_t=b_tu_t+M_{tt}(u_t^2-1)$, $b_t=\ell_t+2\sum_{s<t}M_{st}u_s$, $u_t=\eps_t/\gs_\eps$,
+  $t\le T+T_{OOS}$, with
+  \[
+  \ell=c_\Lambda\gs_\eps\Bigl(a_1+a_2-\frac{a_T}{b_T}a_4\Bigr),\qquad
+  M=c_\Lambda\gs_\eps^2\tilde A,\qquad c_\Lambda=\frac{\sqrt{T_{OOS}}}{(1+\widehat\cL)\gs_{R^2}b_T},
+  \]
+  where $a_T=\widehat{MSE}$, $b_T=MSE(0)$, $a_4=(2/T_{OOS})(0',f_{OOS}')'$ and
+  $\tilde A=(1-a_T/b_T)A_1+A_2+A_3$. The conditions are those of item~(iv) of the entry for
+  Lemma~I.1 with $v_n=1$: $\sum_t(b_t^2+2M_{tt}^2)\to1$ in probability, and
+  $\cG_{t-1}$-measurable versions $L_t\ge0$ of the Lindeberg terms with $\sum_tL_t=o_p(1)$ for every
+  $\eta>0$.
+\end{itemize}
+Then, for every $\ga\le0$,
+$\limsup_nP\bigl(\sqrt{T_{OOS}}(\tilde R_*^2-\widehat R^2_{\mathrm{LB}})/\gs_{R^2}<\ga\bigr)\le\Phi(\ga)$,
+where $\widehat R^2_{\mathrm{LB}}=(R^2_{OOS}(\hat f)+\widehat\cL)/(1+\widehat\cL)$ with
+$R^2_{OOS}(\hat f)=1-MSE_{OOS}(\hat f)/E_{OOS}[y^2]$, $\tilde R_*^2=1-\gs_\eps^2/(E_{OOS}[f^2]+\gs_\eps^2)$,
+$\gs_{R^2}$ is the nonnegative square root of $\gs_{R^2}^2$, and $MSE(0)$, $\gs_{R^2}^2$,
+$\gS_{1,1}$, $\gS_{1,2}$, $\gS_{2,2}$, $\widehat{MSE}$, $\gs_{MSE}^2$, $\gs_V^2$, $\gs_I^2$ and
+$\gs_{I,OOS}^2$ are defined as in (I.13).
+\clearpage
+\section*{Proposition I.1}
+\lhead{Printed statement.}
+\begin{printed}
+Let 
+\begin{equation*}
+\begin{aligned}
+&\hat q_{OOS}\ =\ \widehat\cK' (\widehat\cK y-y_{OOS})\,.
+\end{aligned}
+\tag{I.15}\end{equation*}
+Let $H_T=[\widehat\cK,-I_{T_{OOS}}]$. Suppose Assumption~4 holds, and
+\begin{equation*}\tag{I.16}
+\frac{T^2}{T_{OOS}^4}
+E\tr\left[
+\left\{H_T'\widehat\cK\widehat\cK'H_T\right\}^2
+\right]\longrightarrow0,
+\end{equation*}
+and that
+\begin{equation*}\tag{I.17}
+T^2T_{OOS}^{-4}E[(f_{OOS}-\hat f^s)'\widehat\cK \widehat\cK'\bigl(\widehat\cK\widehat\cK' + I\bigr)\widehat\cK \widehat\cK' (f_{OOS}-\hat f^s)]\ \to\ 0
+\end{equation*}
+as $T,T_{OOS}\to\infty.$ Then, 
+\begin{equation*}
+\begin{aligned}
+\frac14 \gs_I^2
+&=T T_{OOS}^{-2}
+\|\widehat\cK'(f_{OOS}-\hat f^s_{OOS})\|^2\\
+&=T T_{OOS}^{-2}\|\hat q_{OOS}\|^2
+-\gs_\eps^2\Big(\frac12 \gs_V^2
++\frac{T}{T_{OOS}}\widehat\cL\Big)+o_p(1).
+\end{aligned}
+\tag{I.18}\end{equation*}
+Thus, 
+\begin{equation*}
+\begin{aligned}
+\gs_{MSE}^2\ = \frac{2\dfrac{T}{T_{OOS}}\gs_\eps^4-\gs_\eps^4\gs_V^2+4\gs_\eps^2 T T_{OOS}^{-2}\|\hat q_{OOS}\|^2\ + 4 \gs_\eps^2 \dfrac{T}{T_{OOS}} \widehat\cB }{(1+\widehat\cL)^2}\,+\,o_p(1)
+\end{aligned}
+\tag{I.19}\end{equation*}
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_super_short_estim} (module
+\lean{ConfidenceBound}).
+
+\lhead{Lean statement.} Let $(\Omega,\cF,P)$ be a probability space and consider a sequence of
+experiments indexed by $n$, with notation as in the entry for Lemma~I.1, and constants
+$\gs_\eps^2,\delta,C$. Put $g=f_{OOS}-\hat f^s_{OOS}$, $H_T=[\widehat\cK,-I_{T_{OOS}}]$ and
+$\hat q_{OOS}=\widehat\cK'(\widehat\cK y-y_{OOS})$. Suppose that Assumption~4 (as stated in the entry
+for Lemma~I.1) holds for every $n$, and that
+\[
+\frac{T^2}{T_{OOS}^4}E\tr\bigl[\{H_T'\widehat\cK\widehat\cK'H_T\}^2\bigr]\to0,\qquad
+\frac{T^2}{T_{OOS}^4}E\bigl[g'\widehat\cK\widehat\cK'(\widehat\cK\widehat\cK'+I)\widehat\cK\widehat\cK'g\bigr]\to0,
+\]
+where each expectation is the integral of a nonnegative integrand with values in $[0,\infty]$. Then
+\begin{itemize}
+\item[(1)] for every $n$ and every outcome, $\frac14\gs_I^2=TT_{OOS}^{-2}\|\widehat\cK'g\|^2$;
+\item[(2)] $\frac14\gs_I^2-\bigl\{TT_{OOS}^{-2}\|\hat q_{OOS}\|^2-\gs_\eps^2\bigl(\frac12\gs_V^2
+  +\frac{T}{T_{OOS}}\widehat\cL\bigr)\bigr\}=o_p(1)$;
+\item[(3)] $\gs_{MSE}^2-\bigl\{2\frac{T}{T_{OOS}}\gs_\eps^4-\gs_\eps^4\gs_V^2
+  +4\gs_\eps^2TT_{OOS}^{-2}\|\hat q_{OOS}\|^2+4\gs_\eps^2\frac{T}{T_{OOS}}\widehat\cB\bigr\}
+  /(1+\widehat\cL)^2=o_p(1)$,
+\end{itemize}
+with $\gs_I^2$, $\gs_V^2$ as in (I.6) and $\gs_{MSE}^2$ as in (I.5).
+\clearpage
+\section*{Theorem I.3 (Theorem~M.2, full statement)}
+\lhead{Printed statement.}
+\begin{printed}
+Let Assumption~13 hold, and let $f_t$, $\eps_t$, $\cH$, $\cG_t$, and $\cH_\cE$ be as in
+Appendix~M. Suppose that, for every $t\geq1$, almost surely,
+\[
+\begin{aligned}
+E[\eps_t\mid\cH_\cE\vee\cG_{t-1}]&=0,
+&
+E[\eps_t^2\mid\cH_\cE\vee\cG_{t-1}]&=\gs_\eps^2\in(0,\infty),\\
+E[\eps_t^3\mid\cH_\cE\vee\cG_{t-1}]&=0,
+&
+E[\eps_t^4\mid\cH_\cE\vee\cG_{t-1}]&=3\gs_\eps^4,
+\end{aligned}
+\]
+and that, for some $\delta>0$ and a nonrandom $C_0<\infty$,
+$\sup_{t\geq1}E[|\eps_t|^{4+\delta}\mid\cH_\cE\vee\cG_{t-1}]\leq C_0$
+almost surely. Suppose that the conditions of case~(a) of Theorem~I.1 hold for the kernel
+$\widehat\cK_\cE$ under the conditioning field $\cH_\cE$ (Appendix~I.5). These include the
+martingale conditions of Theorem~I.2, the conditions (I.16)--(I.17) of
+Proposition~I.1, $T/T_{OOS}$ bounded away from zero,
+$T_{OOS}^{-2}E[\|\widehat\cK_\cE'f_{OOS}\|^2+\|\widehat\cK_\cE f_{IS}\|^2]\to0$, and the conditions of
+Appendix~I.4.
+Let $T,T_{OOS}\to\infty$ with $T/T_{OOS}=O(1)$. Then, with
+$\tilde R_*^2$ as in (37) and
+$\widehat R^2_{\mathrm{LB},\cE}=1-M/\{D(1+\widehat\cL_\cE)\}$ as in
+(M.7), for every $\ga\leq0$,
+\[
+\limsup_{T,T_{OOS}\to\infty}
+\Prob\left\{
+\frac{\sqrt{T_{OOS}}\,(\tilde R_*^2-\widehat R^2_{\mathrm{LB},\cE})}
+{\hat\gs_{R^2,\cE}}<\ga
+\right\}
+\leq\Phi(\ga),
+\]
+and, for $0<\gamma\leq\frac12$ and $z_{1-\gamma}=\Phi^{-1}(1-\gamma)$,
+$\widehat R^2_{\mathrm{LB},\cE}-z_{1-\gamma}\hat\gs_{R^2,\cE}/\sqrt{T_{OOS}}$
+is an asymptotic one-sided $(1-\gamma)$ lower confidence bound for
+$\tilde R_*^2$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_thm_ntk_clt_app} (module \lean{NtkClt}).
+
+\lhead{Lean statement.} Let $(\Omega,\cF,P)$ be a probability space, and assume the named input
+\lean{LimitsToLearning.Assumed.HallHeydeCor31}. For each $n$ let a base experiment carry sample sizes
+$T$ and $T_{OOS}$, conditional means $f_t$, innovations $\eps_t$ ($t\ge1$) and a $\sigma$-algebra $\cH_0$,
+let $\Theta$ be a $\sigma$-algebra, and put $\cH_\cE=\cH_0\vee\Theta$. Let $\Phi_I$ ($T\times p$) and
+$\Phi_O$ ($T_{OOS}\times p$) be matrices of gradient features whose entries are
+$\cH_\cE$-measurable, and for $u\in\R$ let
+$\widehat\cK_\cE(u)=\Phi_O\Phi_I'(TuI+\Phi_I\Phi_I')^{-1}$. Let the grid be $u\mapsto z_u$ on a fixed
+finite index set, with real values $z_u$ that do not depend on $n$, and let the reporting index
+$\hat z$ be random with $\{\hat z=u\}\in\cH_\cE$ for every $u$. The NTK experiment has the samples of the
+base experiment, the field $\cH_\cE$ and the weights $\widehat\cK_\cE=\widehat\cK_\cE(z_{\hat z})$; its
+filtration is $\cH_\cE\vee\sigma(\eps_1,\ldots,\eps_t)$. With constants $\gs_\eps^2,\delta,C_0$,
+suppose, for the NTK experiment:
+\begin{itemize}
+\item[(i)] for every $n$ and $t\ge1$: $f_{t-1}$ is $\cH_\cE$-measurable, $\gs_\eps^2>0$, $\delta>0$,
+  and, given $\cH_\cE\vee\sigma(\eps_1,\ldots,\eps_{t-1})$, $\eps_t$ has conditional mean $0$, second
+  moment $\gs_\eps^2$, third moment $0$, fourth moment $3\gs_\eps^4$ and
+  $(4+\delta)$-th absolute moment at most $C_0$ (the conditional-variance field is $\gs_\eps^2$);
+\item[(ii)] the conditions of case~(a) of Theorem~I.1 for the weights $\widehat\cK_\cE$ under the field
+  $\cH_\cE$, as listed in the entry for Theorem~I.1: (A.4); the martingale conditions (E.10) with
+  limit $1$ for the array of (I.14); Assumption~11; (I.16)--(I.17); $T_{OOS}\to\infty$ and $c\le
+  T/T_{OOS}\le C$ for all large $n$, with $c>0$; $E_{OOS}[y^2]$ bounded away from zero in
+  probability; $A_1,A_2=O_p(1)$; $T_{OOS}^{-2}E[\|\widehat\cK_\cE'f_{OOS}\|^2+\|\widehat\cK_\cE
+  f_{IS}\|^2]\to0$; and, at every grid point $u$,
+  $\gs_\eps^2\le M(u)/(1+\widehat\cL_\cE(u))+o_p(1)$ for the forecast with weights
+  $\widehat\cK_\cE(z_u)$.
+\end{itemize}
+Then the two conclusions (C1) and (C2) stated in the entry for Theorem~I.1 hold for the NTK
+experiment, with $\widehat R^2_{\mathrm{LB},\cE}=(R^2_{OOS}(\hat f^{NTK})+\widehat\cL_\cE)/
+(1+\widehat\cL_\cE)$, $\tilde R_*^2$ as in (37), and $\hat\gs_{R^2,\cE}$ the nonnegative square root
+of the right-hand side of (I.43), the variance estimator $\hat\gs_{R^2,\cE}^{\,2}$, with $D$, $M$, $C$, $\gs_V^2$, $A_1$, $A_2$ computed from $\widehat\cK_\cE$ and $\bar x$ the minimum
+over the grid of $M(u)/(1+\widehat\cL_\cE(u))$.
+\clearpage
+\section*{Theorem J.1}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose that Assumption~2 holds.
+\begin{itemize}
+\item[(i)] If $f_t=0$ for all $t$ and conditions~(b)--(d) of Assumption~12 hold, then $Q/\widehat V_0^{1/2}\Longrightarrow\cN(0,1)$, with the ratio set to zero on $\{\widehat V_0=0\}$.
+\item[(ii)] If Assumption~12 holds and the $\kappa$ in (J.3) satisfies $q\le\kappa\widehat\cL a+o_p(m^{-1/2})$, then, for $0<\gamma\le\frac12$,
+\begin{equation*}
+\limsup_{T,m\to\infty}\Prob\bigl\{\tilde R_*^2<\widehat R^2_{\mathrm{LB},\gamma}\bigr\}\le\gamma.
+\tag{J.7}\end{equation*}
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_thm_garch_inference_i}, part~(i) (module
+\lean{GarchInferenceNull}); \lean{LimitsToLearning.paper_thm_garch_inference_ii}, part~(ii) (module
+\lean{GarchInference}).
+
+\lhead{Lean statement.} Both theorems take a probability space $(\Omega,\cF,P)$, the named input
+\lean{LimitsToLearning.Assumed.HallHeydeCor31}, and a sequence of experiments indexed by $n$, with
+sample sizes $T$ and $m=T_{OOS}$, a sub-$\sigma$-algebra $\cH$, $\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$,
+conditional means $f_t$, innovations $\eps_t$, conditional variances $\gs_t^2$ and weights
+$K=\widehat\cK$. Both assume, for every $n$, Assumption~2 with an $\cH$-measurable $C_\cH$ and a
+constant $\underline\gs^2$, that is: $f_t$ and the entries of $K$ are $\cH$-measurable, $\eps_t$ is
+measurable, $\gs_{t+1}^2\ge0$ is $\cG_t$-measurable, and for every $t\ge0$,
+$E[\eps_{t+1}\mid\cG_t]=0$ on every event $\{C_\cH\le M\}$, $\gs_{t+1}^2=E[\eps_{t+1}^2\mid\cG_t]\ge
+\underline\gs^2>0$ and $E[\eps_{t+1}^4\mid\cH]\le C_\cH$; and they assume $C_\cH=O_p(1)$. With
+$B$, $Q$, $\widehat V_0$, $\rho_c$, $\Lambda(c)$, $\widehat V(c)$, $\bar\rho$ and the increments
+$\xi_t$ defined as in (J.2)--(J.5), both use $\cG_{t-1}$-measurable versions $s_t\ge0$ of
+$E[\xi_t^2\mid\cG_{t-1}]$, $v^2=\sum_{t\le T+m}s_t$, an $\cH$-measurable version $\bar v^2\ge0$ of
+$E[v^2\mid\cH]$, and $\cG_{t-1}$-measurable versions $L_t(\delta)\ge0$ of
+$E[\xi_t^2\mathbf 1\{|\xi_t|>\delta\bar v\}\mid\cG_{t-1}]$, and they state conditions (b)--(d)
+of Assumption~12 as follows: (b) for every $\epsilon>0$ there is $M$ with
+$P(M\,m\bar v^2<1)\le\epsilon$ for all large $n$; (c) $v^2/\bar v^2-1=o_p(1)$; (d)
+$\bar v^{-2}\sum_tL_t(\delta)=o_p(1)$ for every $\delta>0$; ratios with a zero denominator are $0$.
+
+\textit{Part (i).} If, in addition, $f_t=0$ for all $n$ and $t$, and (b)--(d) hold for the increments
+$\xi_t$ computed with an arbitrary $\kappa_n$ and an arbitrary $\bar b$, then
+$Q/\widehat V_0^{1/2}$ converges in distribution to $\cN(0,1)$, the ratio being $0$ where
+$\widehat V_0=0$.
+
+\textit{Part (ii).} Let $\kappa_n$ be real numbers, $\bar b\ge0$ an $\cH$-measurable variable, and
+$\overline{V}\ge0$ an $\cH$-measurable version of $E[\widehat V(\bar c)\mid\cH]$, where
+$\bar c=a/(a+\bar b)$ and $\xi_t$, $\rho_c$, $\widehat V$ use $\kappa=\kappa_n$. Suppose
+$\kappa_n\widehat\cL=O_p(1)$, $a=O_p(1)$, $m^{-1}\sum_r(f_{T+r-1}^4+\hat y_r^4)=O_p(1)$, (a)
+$b-\bar b=o_p(1)$, (b)--(d), (e) $(\widehat V(\bar c)-\overline V)/\bar v^2=o_p(1)$, and, for every
+$\delta>0$, $P\bigl(\sqrt m\,\kappa_n\widehat\cL a<\sqrt m\,q-\delta\bigr)\to0$. Then, for every
+$0<\gamma\le\frac12$ and every $z$ with $\Phi(z)=1-\gamma$,
+$\limsup_nP\{\tilde R_*^2<\widehat R^2_{\mathrm{LB},\gamma}\}\le\gamma$, where
+$\tilde R_*^2=a/(a+b)$ as in (32) and $\widehat R^2_{\mathrm{LB},\gamma}=\inf\{c\in\R:\Lambda(c)\le
+z\widehat V(c)^{1/2}\}$ is taken in $[-\infty,\infty]$.
+\clearpage
+\section*{Proposition K.1 (Merged bound)}
+\lhead{Printed statement.}
+\begin{printed}
+Let $\widehat\cK_1,\ldots,\widehat\cK_J$ be $\cH$-measurable kernels on a common training block of size $T$ and a common evaluation block of size $m=T_{OOS}$, with statistics $\widehat R^2_j$ as in (K.2), and suppose the conditions of Proposition~K.2 below hold. Then the $J$ statistics are jointly asymptotically normal conditionally on $\cH$, and there exist pivotal quantities $\hat\gs_1,\ldots,\hat\gs_J$, computable from $y$ and the kernels alone and given in (K.13), such that for $0<\gamma<1/2$
+\begin{equation*}\tag{K.1}
+\max\Bigl\{0,\ \max_{j}\Bigl(\widehat R^2_j-\frac{z_{1-\gamma/J}\,\hat\gs_j}{\sqrt m}\Bigr)\Bigr\}
+\end{equation*}
+is an asymptotic one-sided $(1-\gamma)$ lower confidence bound for $\tilde R_*^2$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_prop_merged} (module \lean{Merged}).
+
+\lhead{Lean statement.} Assume the named input \lean{Assumed.HallHeydeCor31} and that the ambient
+measurable space is standard Borel. Let experiments indexed by $n$ and random kernels
+$\widehat\cK_1,\ldots,\widehat\cK_J\in\R^{m\times T}$ on their common training and evaluation
+blocks be given, with the objects of (K.2)--(K.8) and $\tilde R_*^2=1-\gs_\eps^2/D_0$ as in the
+entry for Proposition~K.2. Suppose the Lean hypothesis bundle for the conditions of
+Proposition~K.2 holds, for some reals $\gs_\eps^2,\delta,C$, index sets $S_L,S_Q$ and matrices
+$\rho^L,\rho^Q$; the entry for Proposition~K.2 unfolds it into its items~(1)--(7). Let
+$\hat\gs_j=(\hat\gs_j^2)^{1/2}$ with $\hat\gs_j^2$ the feasible variance (K.13): with the
+observables $\hat y_j$, $C_j$, $P_{jl}$, $\hat\alpha_j$, $t_{jl}$, $u_{jl}$ of (K.11),
+$\bar x=\min\{D,\min_jc_jM_j\}$, $F_x=(D-x)_+$, $B_{j,x}=(M_j-x/c_j)_+$ and
+$H_{jl,x}=P_{jl}-xt_{jl}$, $\hat\gs_j^2$ is the supremum over $0\le x\le\bar x$ of
+$\widehat\gS^+_{jj}(x)=\{2x^2\hat\tau_{jj}+4x\hat\nu^+_{jj}(x)\}/D^2$, with $\hat\tau_{jl}$ and
+$\hat\nu^+_{jl}$ as in (K.12) and $\|\widehat\cK_j\|$ the spectral norm. Then:
+(a) there are random $J\times J$ matrices $E_n$, every entry $o_p(1)$, with $\gS_n+E_n$ positive
+semidefinite, such that $\omega\mapsto N(0,\gS_n(\omega)+E_n(\omega))$ is $\cH$-measurable and
+the L\'evy--Prokhorov distance between the conditional law of $(\sqrt m(\widehat
+R^2_j-\vartheta_j))_j$ given $\cH$ and $N(0,\gS_n+E_n)$ tends to zero in probability; (b) for all
+$0<\gamma<1/2$ and every $z$ with $\Phi(z)=1-\gamma/J$,
+\[
+\limsup_n\Prob\Bigl\{\tilde R_*^2<\max\Bigl\{0,\max_j\Bigl(\widehat R^2_j
+-\frac{z\,\hat\gs_j}{\sqrt m}\Bigr)\Bigr\}\Bigr\}\le\gamma.
+\]
+\clearpage
+\section*{Proposition K.2 (Joint CLT and merged bound on a common training block)}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose $T/m=O(1)$; the pairs $(v_j,\mathsf A_j)$, $j=1,\ldots,J$, satisfy
+the conditions of Lemma~E.3 with $\cH$ as the
+conditioning field (with identically zero arrays omitted as in that lemma, each array either identically zero or nonzero almost surely, and the set of omitted arrays the same for all $m$), and $\|\widehat\cK_j\|=O_p(1)$, $F=O_p(1)$, and
+$\widehat\cB_j=O_p(1)$ for all $j$; and each $s_j$ is bounded away from
+zero in probability. Then, conditionally on $\cH$,
+\begin{equation*}\tag{K.9}
+\bigl(\sqrt m(\widehat R^2_j-\vartheta_j)\bigr)_{j=1}^J
+\ \Longrightarrow\ N(0,\gS+o_p(1)),
+\qquad
+\max_j\vartheta_j\leq\tilde R_*^2.
+\end{equation*}
+If $\hat\gs_j\geq s_j-o_p(1)$ for every $j$, then for $0<\gamma<1/2$
+\begin{equation*}\tag{K.10}
+\max\Bigl\{0,\ \max_{j}\Bigl(\widehat R^2_j-\frac{\hat q\,\hat\gs_j}{\sqrt m}\Bigr)\Bigr\}
+\end{equation*}
+is an asymptotic one-sided $(1-\gamma)$ lower confidence bound for
+$\tilde R_*^2$ in each of the following cases:
+(i) $J\geq2$ and $\hat q=z_{1-\gamma/J}$;
+(ii) $J=2$ and $\hat q=q_\gamma(\bar\rho)$, where $\bar\rho=\max\{-1,\min\{1,\hat\rho\}\}$, with $\hat\rho\leq\rho+o_p(1)$.
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_prop_merged_app_case_i} proves (K.9) and
+case~(i) (module \lean{Merged}); \lean{LimitsToLearning.paper_prop_merged_app_case_ii} proves (K.9)
+and case~(ii) (module \lean{KappaExampleMerged}).
+
+\lhead{Lean statement.} Assume the named input \lean{Assumed.HallHeydeCor31} and that the ambient
+measurable space is standard Borel. The setting is a sequence, indexed by $n$, of experiments
+with a training block of size $T$, an evaluation block of size $m=T_{OOS}$, an information set
+$\cH$ with filtration $\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$, conditional means $f_t$ and
+innovations $\eps_{t+1}$, together with random matrices
+$\widehat\cK_1,\ldots,\widehat\cK_J\in\R^{m\times T}$, $J$ fixed. Kernel $j$ is the experiment with
+its weights replaced by $\widehat\cK_j$. The objects $M_j$, $\widehat\cL_j$, $c_j$, $D$,
+$\widehat R^2_j$, $r_j$, $\widehat\cB_j$, $F$, $D_0=F+\gs_\eps^2$, $\vartheta_j$, $\alpha_j$, the
+block arrays $\mathsf A_j$ and $v_j$ acting on $\xi=(\eps_1,\ldots,\eps_{T+m})'$, $\gS_{jl}$ and
+$s_j=\gS_{jj}^{1/2}$ are defined by the formulas (K.2)--(K.4) and (K.8), $\|\widehat\cK_j\|$ is the
+spectral norm, and $\tilde R_*^2=1-\gs_\eps^2/D_0$.
+
+The hypothesis, for reals $\gs_\eps^2,\delta,C$, index sets $S_L,S_Q\subseteq\{1,\ldots,J\}$ and
+$J\times J$ matrices $\rho^L,\rho^Q$, is the conjunction of:
+(1) for every $n$, Assumption~4: $\cH$ is contained in the ambient $\sigma$-algebra, $f_t$ and the
+entries of the experiment's own weight field are $\cH$-measurable, $\eps_t$ is measurable, and for
+$t\ge0$, $\eps_{t+1}$ is integrable with $E[\eps_{t+1}\mid\cG_t]=0$,
+$E[\eps_{t+1}^2\mid\cG_t]=\gs_\eps^2>0$, $E[|\eps_{t+1}|^{4+\delta}\mid\cG_t]\le C$ with
+$\delta>0$, the variance field equals $\gs_\eps^2$, $E[\eps_{t+1}^3\mid\cG_t]=0$ and
+$E[\eps_{t+1}^4\mid\cG_t]=3\gs_\eps^4$;
+(2) every entry of every $\widehat\cK_j$ is $\cH$-measurable, $m\to\infty$, and $T/m=O(1)$;
+(3) for every $n$, $v_j\ne0$ almost surely for $j\in S_L$ and $v_j=0$ almost surely for
+$j\notin S_L$, and likewise $\mathsf A_j$ with $S_Q$;
+(4) $v_j'v_l/(\|v_j\|\|v_l\|)-\rho^L_{jl}=o_p(1)$ for $j,l\in S_L$, and
+$\tr(\mathsf A_j\mathsf A_l)/\{\tr(\mathsf A_j^2)\tr(\mathsf A_l^2)\}^{1/2}-\rho^Q_{jl}=o_p(1)$ for
+$j,l\in S_Q$;
+(5) for all $q^L,q^Q\in\R^J$, the martingale-difference array (E.9) in the standardized
+innovations $\xi/\gs_\eps$ whose sum is
+\[
+\sum_{j\in S_L}q^L_j\frac{v_j'\xi}{\gs_\eps\|v_j\|}
++\sum_{j\in S_Q}q^Q_j\frac{\xi'\mathsf A_j\xi-\gs_\eps^2\tr\mathsf A_j}
+{\gs_\eps^2\{2\tr(\mathsf A_j^2)\}^{1/2}}
+\]
+satisfies (E.10) with limit
+$\sum_{j,l\in S_L}q^L_j\rho^L_{jl}q^L_l+\sum_{j,l\in S_Q}q^Q_j\rho^Q_{jl}q^Q_l$, the predictable
+quadratic variation being written through its value $\sum_t(b_t^2+2M_{tt}^2)$ under the moments
+in~(1), where $b_t$ is the coefficient of the $t$-th standardized innovation and $M$ the
+quadratic coefficient matrix of the array, and the Lindeberg sums through nonnegative
+measurable versions of the conditional expectations;
+(6) $\|\widehat\cK_j\|=O_p(1)$, $F=O_p(1)$ and $\widehat\cB_j=O_p(1)$ for every $j$;
+(7) every $s_j$ is bounded away from zero in probability.
+
+Under it: there are random $J\times J$ matrices $E_n$, every entry $o_p(1)$, with
+$\gS_n+E_n$ positive semidefinite for all $n$ and outcomes, such that
+$\omega\mapsto N(0,\gS_n(\omega)+E_n(\omega))$ is $\cH$-measurable and, for every $\epsilon>0$,
+the probability that the L\'evy--Prokhorov distance between the conditional law of
+$(\sqrt m(\widehat R^2_j-\vartheta_j))_j$ given $\cH$ and $N(0,\gS_n+E_n)$ is at least $\epsilon$
+tends to zero; and $\vartheta_j\le\tilde R_*^2$ for all $n$, $j$ and outcomes. Case~(i): for all
+functions $\hat\gs_j$ with $\hat\gs_j\ge s_j-o_p(1)$ for every $j$, all $0<\gamma<1/2$ and every
+$z$ with $\Phi(z)=1-\gamma/J$,
+\[
+\limsup_n\Prob\Bigl\{\tilde R_*^2<\max\Bigl\{0,\max_j\Bigl(\widehat R^2_j
+-\frac{z\,\hat\gs_j}{\sqrt m}\Bigr)\Bigr\}\Bigr\}\le\gamma.
+\]
+Case~(ii): with $J=2$, for all $\hat\gs_1,\hat\gs_2$ as in case~(i), every function $\hat\rho$ with
+$\hat\rho\le\rho+o_p(1)$, where $\rho=\gS_{12}/(\gS_{11}^{1/2}\gS_{22}^{1/2})$, and all
+$0<\gamma<1/2$, the same holds with $z$ replaced by $q_\gamma(\bar\rho)$,
+$\bar\rho=\max\{-1,\min\{1,\hat\rho\}\}$. Here $q_\gamma(r)$ is defined as the infimum of the
+solutions $q$ of $\Phi_2(q,q;r)=1-\gamma$, with $\Phi_2(q,q;r)$ the probability that both
+coordinates of a standard bivariate normal vector with correlation $r$ are at most $q$. For
+$r\in[-1,1]$ the solution exists and is unique (\lean{KappaExampleMerged.pairQ_spec}, in the same
+module).
+\clearpage
+\section*{Corollary K.1 (Feasible merged bound)}
+\lhead{Printed statement.}
+\begin{printed}
+Under the conditions of Proposition~K.2,
+$[s_j^2-\hat\gs_j^2]_+\to_p0$ for every $j$. Consequently, for $0<\gamma<1/2$,
+\begin{equation*}\tag{K.14}
+\max\Bigl\{0,\ \max_j\Bigl(\widehat R^2_j-\frac{z_{1-\gamma/J}\,\hat\gs_j}{\sqrt m}\Bigr)\Bigr\}
+\end{equation*}
+is an asymptotic one-sided $(1-\gamma)$ lower confidence bound for
+$\tilde R_*^2$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_cor_merged_feasible} (module \lean{Merged}).
+
+\lhead{Lean statement.} Assume the named input \lean{Assumed.HallHeydeCor31} and that the ambient
+measurable space is standard Borel. Let experiments indexed by $n$ and random kernels
+$\widehat\cK_1,\ldots,\widehat\cK_J\in\R^{m\times T}$ be given, with the objects of (K.2)--(K.8),
+$\tilde R_*^2=1-\gs_\eps^2/D_0$, and the feasible variances $\hat\gs_j^2$ of (K.13) and
+$\hat\gs_j=(\hat\gs_j^2)^{1/2}$, all as in the entries for Propositions~K.1 and~K.2. Suppose the
+Lean hypothesis bundle for the conditions of Proposition~K.2 holds, for some reals
+$\gs_\eps^2,\delta,C$, index sets $S_L,S_Q$ and matrices $\rho^L,\rho^Q$ (items~(1)--(7) in the
+entry for Proposition~K.2). Then (a) $\max\{s_j^2-\hat\gs_j^2,0\}=o_p(1)$ for every $j$, and (b)
+for all $0<\gamma<1/2$ and every $z$ with $\Phi(z)=1-\gamma/J$,
+\[
+\limsup_n\Prob\Bigl\{\tilde R_*^2<\max\Bigl\{0,\max_j\Bigl(\widehat R^2_j
+-\frac{z\,\hat\gs_j}{\sqrt m}\Bigr)\Bigr\}\Bigr\}\le\gamma.
+\]
+\clearpage
+\section*{Lemma K.1 (Pivotal standard errors in the merged bound)}
+\lhead{Printed statement.}
+\begin{printed}
+For kernel $j$, let $\gs_{R^2,j}$ be $\gs_{R^2}$ in (I.13) and $\hat\gs_{R^2,j}$ the pivotal estimator (I.41), both computed with $\widehat\cK=\widehat\cK_j$ and $T_{OOS}=m$. Then
+\begin{equation*}\tag{K.15}
+s_j^2=\gs_{R^2,j}^2.
+\end{equation*}
+Consequently, if, for every $j$, the conditions of case~(a) of Theorem~I.1 hold for $\widehat\cK_j$ and $s_j$ is bounded away from zero in probability (by (K.15), this is Assumption~11 for $\widehat\cK_j$), and the conditions of Proposition~K.2 hold, then $\hat\gs_j=\hat\gs_{R^2,j}$ satisfies $\hat\gs_j\geq s_j-o_p(1)$, and the conclusions of Proposition~K.2 hold with these $\hat\gs_j$.
+\end{printed}
+\lhead{Lean theorems.} Identity (K.15) is proved by
+\lean{LimitsToLearning.paper_lem_merged_pivotal_a}, and the consequence with case~(i) of
+Proposition~K.2 by \lean{LimitsToLearning.paper_lem_merged_pivotal_b}, both in module
+\lean{Merged}; the consequence with case~(ii) is proved by
+\lean{LimitsToLearning.paper_lem_merged_pivotal_case_ii} in module \lean{KappaExampleMerged}.
+
+\lhead{Lean statement.} Identity (K.15). Let one experiment be given, with sample sizes $T$ and
+$m$, an information set, conditional means and innovations, together with random matrices
+$\widehat\cK_1,\ldots,\widehat\cK_J\in\R^{m\times T}$, and let $\gs_\eps^2>0$, $T\ge1$ and $m\ge1$.
+Then for every $j$ and every outcome, $s_j^2=\gs_{R^2,j}^2$, where $s_j^2=\gS_{jj}$ is given by
+(K.2)--(K.4) and (K.8), and $\gs_{R^2,j}^2$ is the formula (I.13) evaluated for the experiment with
+weights $\widehat\cK_j$, so that $T_{OOS}=m$.
+
+Consequence. Assume the named input \lean{Assumed.HallHeydeCor31} and that the ambient measurable
+space is standard Borel. Let experiments indexed by $n$, kernels $\widehat\cK_j$, reals
+$\gs_\eps^2,\delta,C$, index sets $S_L,S_Q$ and matrices $\rho^L,\rho^Q$ be given; for each $j$ a
+finite index set $\iota_j$, the same for every $n$, a family of random matrices
+$\widehat\cK_j(u)\in\R^{m\times T}$, $u\in\iota_j$ (the penalty grid of kernel $j$), and a
+reporting index $z_j\in\iota_j$. Suppose: (A) for every $j$, the hypotheses of the Lean theorem
+for case~(a) of Theorem~I.1, other than the named input, hold for the experiments with weights
+$\widehat\cK_j$ and this grid, namely $\widehat\cK_j(z_j)=\widehat\cK_j$, $m\to\infty$,
+Assumption~4 with constants $\gs_\eps^2,\delta,C$ (including the $\cH$-measurability of
+$\widehat\cK_j$), zero third and Gaussian fourth conditional moments, (A.4), the martingale
+conditions (E.10) with limit $1$ for the array summing to $\Lambda_T$ of (I.14), Assumption~11
+($\gs_{R^2,j}$ bounded away from zero in probability), (I.16)--(I.17), constants $0<c\le C'$ with
+$c\le T/m\le C'$ for all large $n$, $D$ bounded away from zero in probability, $A_1,A_2=O_p(1)$,
+$m^{-2}E[\|\widehat\cK_j'f_{OOS}\|^2+\|\widehat\cK_jf_{IS}\|^2]\to0$, and
+$\liminf MSE_{OOS}(\widehat\cK_j(u))/(1+\widehat\cL(\widehat\cK_j(u)))\ge\gs_\eps^2$ in
+probability for every $u\ne z_j$; and (B) the Lean hypothesis bundle for the conditions of
+Proposition~K.2 holds (items~(1)--(7) in the entry for Proposition~K.2). Let $\hat\gs_{R^2,j}$ be
+the pivotal estimator (I.41) for kernel $j$, with $\bar x$ the minimum over $\iota_j$ and $A_1$,
+$A_2$, $C$ of Appendix~I.4 computed from $\widehat\cK_j$. Then $\hat\gs_{R^2,j}\ge s_j-o_p(1)$ for
+every $j$; the two parts of (K.9) hold, in the form stated in the entry for Proposition~K.2; and
+the bound of case~(i) holds with $\hat\gs_j=\hat\gs_{R^2,j}$: for $0<\gamma<1/2$ and every $z$ with
+$\Phi(z)=1-\gamma/J$, the failure probability of (K.10) has $\limsup$ at most $\gamma$. With
+$J=2$, \lean{paper_lem_merged_pivotal_case_ii} gives the same first two conclusions and, for every
+function $\hat\rho$ with $\hat\rho\le\rho+o_p(1)$ and every $0<\gamma<1/2$, the bound of case~(ii)
+with $\hat q=q_\gamma(\bar\rho)$ and these $\hat\gs_j$.
+\clearpage
+\section*{Corollary K.2 (Merged bound for the lag ensemble)}
+\lhead{Printed statement.}
+\begin{printed}
+For each feature map $j$, let $\bar\cK_j=\frac16\sum_{\ell=1}^6\widehat\cK_{\ell,j}$ be the averaged kernel (57), where $\widehat\cK_{\ell,j}$ is the ridge kernel of map $j$ on $(X_t,\ldots,X_{t-\ell})$, and let the penalty family of Appendix~I.4 be $u\mapsto\bar\cK_j(u)=\frac16\sum_{\ell=1}^6\widehat\cK_{\ell,j}(u)$. Suppose the conditions of Proposition~K.2 hold for the kernels $(\bar\cK_j)_j$ and those of Lemma~K.1 hold for each $\bar\cK_j$. Then (K.10), with $\widehat R^2_j$ and $\hat\gs_j=\hat\gs_{R^2,j}$ computed from $\bar\cK_j$ and $\hat q$ as in case~(i) or~(ii) of Proposition~K.2, is an asymptotic one-sided $(1-\gamma)$ lower confidence bound for $\tilde R_*^2$.
+\end{printed}
+\lhead{Lean theorems.} \lean{LimitsToLearning.paper_cor_merged_ensemble} proves the corollary
+with $\hat q$ as in case~(i) of Proposition~K.2 (module \lean{Merged}), and
+\lean{LimitsToLearning.paper_cor_merged_ensemble_case_ii} with $\hat q$ as in case~(ii) (module
+\lean{KappaExampleMerged}).
+
+\lhead{Lean statement.} Assume the named input \lean{Assumed.HallHeydeCor31} and that the ambient
+measurable space is standard Borel. Let experiments indexed by $n$ be given and, for each $n$,
+random matrices $\widehat\cK_{\ell,j}\in\R^{m\times T}$ for $\ell=1,\ldots,6$ and $j=1,\ldots,J$;
+for each $j$ a finite index set $\iota_j$, the same for every $n$, random matrices
+$\widehat\cK_{\ell,j}(u)$ for $u\in\iota_j$, and a reporting index $z_j$; and reals
+$\gs_\eps^2,\delta,C$, index sets $S_L,S_Q$ and matrices $\rho^L,\rho^Q$. Put
+$\bar\cK_j=\frac16\sum_{\ell=1}^6\widehat\cK_{\ell,j}$ and
+$\bar\cK_j(u)=\frac16\sum_{\ell=1}^6\widehat\cK_{\ell,j}(u)$. Suppose the Lean hypothesis bundle for
+the conditions of Proposition~K.2 holds for the kernels $(\bar\cK_j)_j$ (items~(1)--(7) in the
+entry for Proposition~K.2), and, for every $j$, the hypothesis bundle of the Lean theorem for
+case~(a) of Theorem~I.1 holds for the experiments with weights $\bar\cK_j$ and the penalty family
+$u\mapsto\bar\cK_j(u)$ with reporting index $z_j$; the entry for Lemma~K.1 lists its contents,
+among them $\bar\cK_j(z_j)=\bar\cK_j$. Let $\widehat R^2_j$ be (K.2) for $\bar\cK_j$ and
+$\hat\gs_{R^2,j}$ the pivotal estimator (I.41) of $\bar\cK_j$ over this family. Then, for
+$0<\gamma<1/2$ and every $z$ with $\Phi(z)=1-\gamma/J$,
+\[
+\limsup_n\Prob\Bigl\{\tilde R_*^2<\max\Bigl\{0,\max_j\Bigl(\widehat R^2_j
+-\frac{z\,\hat\gs_{R^2,j}}{\sqrt m}\Bigr)\Bigr\}\Bigr\}\le\gamma.
+\]
+With $J=2$, \lean{paper_cor_merged_ensemble_case_ii} gives, for every function $\hat\rho$ with
+$\hat\rho\le\rho+o_p(1)$, where $\rho=\gS_{12}/(\gS_{11}^{1/2}\gS_{22}^{1/2})$ is computed from the
+averaged kernels, and every $0<\gamma<1/2$, the same bound with $z$ replaced by
+$q_\gamma(\bar\rho)$, $\bar\rho=\max\{-1,\min\{1,\hat\rho\}\}$, and $q_\gamma$ as in the entry for
+Proposition~K.2.
+\clearpage
+\section*{Proposition L.1}
+\lhead{Printed statement.}
+\begin{printed}
+\begin{itemize}
+\item[(i)] If $g=\tanh$, then almost surely, for every $\ell\ge0$ with $q_\ell\le P$ and every $t$, $\sigma(S_\tau^{(\ell)}:\tau\le t)=\cF_t$. If $g=\mathrm{ReLU}$, the same holds for each $\ell$ on an event whose probability tends to one as $P\to\infty$.
+\item[(ii)] $R^2(h)=R_*^2-E[(f_t-h_t)^2]/E[y_{t+1}^2]$.
+\item[(iii)] $e_\ell$ decreases to zero as $\ell\to\infty$, and $R^2(f^{(\ell)})=R_*^2-e_\ell/E[y_{t+1}^2]$ increases to $R_*^2$.
+\item[(iv)] Let $g\in\{\tanh,\mathrm{ReLU}\}$ and, for each $\ell$, let $w_1^{(\ell)},w_2^{(\ell)},\ldots$ be i.i.d.\ $\cN(0,I_{q_\ell+1})$. Almost surely, for every $\ell$ and $\eta>0$ there are $P$ and $\beta\in\R^P$ such that $h_t=\sum_{k=1}^P\beta_kg\bigl(w_k^{(\ell)\prime}(1,x_t^{(\ell)\prime})'\bigr)$ satisfies $E[(f_t^{(\ell)}-h_t)^2]<\eta$. Unlike the random features (52) in the empirical analysis, these features $g(w'(1,x')')$ include an intercept, which is needed because intercept-free $\tanh$ features are odd functions of $x$. The $h$ in parts~(iv) and~(v) is therefore a linear combination of features with an intercept, not of the features in (52).
+\item[(v)] Let $\hat R_\gamma$ be an asymptotic $(1-\gamma)$ lower confidence bound for $\tilde R_*^2$, such as (I.3), and suppose that $\tilde R_*^2\to R_*^2$ in probability. If the confidence procedure uses the draws $(w_k^{(\ell)})$ of part~(iv), we require coverage and convergence for almost every fixed draw, with probabilities computed given that draw. Then, almost surely in $(w_k^{(\ell)})$, for every $\eta>0$,
+\[
+\liminf_{T,T_{OOS}\to\infty}\Prob\Bigl(R^2(h)\ge\hat R_\gamma-\eta\ \text{for some $\ell$, $P$, and $\beta$, with $h$ as in (iv)}\Bigr)\ge1-\gamma.
+\]
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} All in module \lean{History}. Part~(i) is proved by
+\lean{LimitsToLearning.paper_prop_history_i_tanh} for $g=\tanh$ and by
+\lean{LimitsToLearning.paper_prop_history_i_relu} for $g=\mathrm{ReLU}$, part~(ii) by
+\lean{LimitsToLearning.paper_prop_history_ii}, part~(iii) by
+\lean{LimitsToLearning.paper_prop_history_iii}, part~(iv) by
+\lean{LimitsToLearning.paper_prop_history_iv}, and part~(v) by
+\lean{LimitsToLearning.paper_prop_history_v}.
+
+\lhead{Lean statement.} The data are random vectors $X_t\in\R^d$ and random variables $y_{t+1}$,
+$t\in\Z$, on a probability space $(\Omega,\mu)$. The setting hypothesis
+(\lean{History.Hyp}) states that every $X_t$ and $y_{t+1}$ is measurable, that every coordinate
+of $X_t$ and $y_{t+1}$ has a finite second moment, and that the path
+$(X_{t+s},y_{t+s+1})_{s\in\Z}$, a random element of $(\R^d\times\R)^{\Z}$ with the product
+$\sigma$-field, has the same law for every $t$. The window $x_t^{(\ell)}\in\R^{q_\ell}$,
+$q_\ell=d(\ell+1)$, lists the coordinates $X_{t-k,i}$, $i\le d$, $0\le k\le\ell$, in a fixed
+order. $\cF_t=\sigma(X_\tau:\tau\le t)$, with $\tau$ ranging over all integers up to $t$;
+$f_t=E[y_{t+1}\mid\cF_t]$ and $f_t^{(\ell)}=E[y_{t+1}\mid x_t^{(\ell)}]$; and, at a date $t$,
+$R_*^2=E[f_t^2]/E[y_{t+1}^2]$, $e_\ell=E[(f_t-f_t^{(\ell)})^2]$ and
+$R^2(h)=1-E[(y_{t+1}-h)^2]/E[y_{t+1}^2]$. Feature weights are random vectors on a second
+probability space $(\Xi,\nu)$; ``i.i.d.\ $\cN(0,I_k)$'' means measurable, mutually independent,
+each with law the product of $k$ standard normal laws. Every $\sigma$-field and moment of the
+data is computed on $\Omega$ with the weights held at a drawn value $\xi\in\Xi$.
+$\mathrm{ReLU}(z)=\max(z,0)$.
+
+(i), $\tanh$. Let $P\ge0$ and, for every $\ell\ge0$, let the $P$ columns $w_1,\ldots,w_P$ of
+$W_\ell\in\R^{q_\ell\times P}$ be i.i.d.\ $\cN(0,I_{q_\ell})$. Then for $\nu$-almost every draw,
+for every $\ell$ with $q_\ell\le P$ and every $t$, the $\sigma$-field generated by
+$S_\tau^{(\ell)}=(\tanh(w_k'x_\tau^{(\ell)}))_{k\le P}$, $\tau\le t$, equals $\cF_t$. There is no
+hypothesis on the data.
+
+(i), ReLU. Let $\ell\ge0$ and, for every $P$, let $W_{\ell,P}\in\R^{q_\ell\times P}$ have i.i.d.\
+$\cN(0,I_{q_\ell})$ columns; nothing relates the matrices for different $P$. Then there are
+measurable events $A_P\subseteq\Xi$ with $\nu(A_P)\to1$ as $P\to\infty$ such that, for every
+$P$ and every draw in $A_P$, the ReLU features of $W_{\ell,P}$ satisfy
+$\sigma(S_\tau^{(\ell)}:\tau\le t)=\cF_t$ for every $t$.
+
+(ii). Under the setting hypothesis, for every $t$ with $E[y_{t+1}^2]>0$ and every
+$\cF_t$-measurable $h$ with $E[h^2]<\infty$,
+$R^2(h)=R_*^2-E[(f_t-h)^2]/E[y_{t+1}^2]$.
+
+(iii). Under the setting hypothesis, for every $t$ with $E[y_{t+1}^2]>0$: $\ell\mapsto e_\ell$ is
+nonincreasing and tends to $0$; $R^2(f^{(\ell)})=R_*^2-e_\ell/E[y_{t+1}^2]$ for every $\ell$; and
+$\ell\mapsto R^2(f^{(\ell)})$ is nondecreasing and tends to $R_*^2$.
+
+(iv). Assume the named input \lean{Assumed.Hornik1991Thm1L2} and the setting hypothesis, let $g\in\{\tanh,\mathrm{ReLU}\}$,
+and for every $\ell$ let $w_1^{(\ell)},w_2^{(\ell)},\ldots\in\R^{q_\ell+1}$ be i.i.d.\
+$\cN(0,I_{q_\ell+1})$. Then for $\nu$-almost every draw, for every $\ell$ and every $\eta>0$ there
+are $P$ and $\beta\in\R^P$ such that
+$h_t=\sum_{k=1}^P\beta_kg(w_{k,0}^{(\ell)}+\bar w_k^{(\ell)\prime}x_t^{(\ell)})$, where
+$w_{k,0}^{(\ell)}$ is the first coordinate of $w_k^{(\ell)}$ and $\bar w_k^{(\ell)}$ the others,
+satisfies $E[(f_t^{(\ell)}-h_t)^2]<\eta$ for every $t$, with $P$ and $\beta$ the same for all $t$.
+
+(v). Assume the named input, a nontrivial filter $L$ on an index set $I$, the setting
+hypothesis, a date $t$ with $E[y_{t+1}^2]>0$, $g$ and weights as in (iv), and a measurable
+sample space $\Lambda$. Then for $\nu$-almost every draw the following holds for every
+probability measure $Q$ on $\Lambda$, every real $\gamma$ and all families $\hat R_i,\tilde R_i:\Lambda\to\R$, $i\in I$. If
+$\liminf_LQ(\hat R_i\le\tilde R_i)\ge1-\gamma$ and $\tilde R_i\to R_*^2$ in $Q$-probability
+along $L$, then for every $\eta>0$
+\[
+\liminf_LQ\bigl(R^2(h)\ge\hat R_i-\eta\ \text{for some $\ell$, $P$ and $\beta\in\R^P$}\bigr)
+\ge1-\gamma,
+\]
+with $h$ the rule of (iv) at the drawn weights and $R^2(h)$ evaluated at date $t$. $Q$ of a set
+not known to be measurable is its outer measure.
+\clearpage
+\section*{Theorem M.1 (LLG implied by the NTK)}
+\lhead{Printed statement.}
+\begin{printed}
+Let Assumption~13 hold, and let $T,T_{OOS}\to\infty$ with $T/T_{OOS}=O(1)$.
+\begin{itemize}
+\item[(i)] If Assumption~4 holds for $t\ge0$ and $\tr(A_\cE^2)=o_p(1)$ for $A_\cE=\widehat\cK_\cE'\widehat\cK_\cE/T_{OOS}$, then
+\begin{equation*}\tag{M.5}
+\liminf\frac{MSE_{OOS}(\hat f^{NTK})}{1+\widehat\cL_\cE}\ \ge\ \gs_\eps^2
+\end{equation*}
+in probability, and, if $E[f_t^2]$ is constant in $t$ and $E_{OOS}[f^2]\to_pE[f_t^2]$,
+\begin{equation*}\tag{M.6}
+R^2_*\ \ge\ \limsup\frac{R^2_{OOS}(\hat f^{NTK})+\widehat\cL_\cE}{1+\widehat\cL_\cE}\,.
+\end{equation*}
+\item[(ii)] Suppose Assumption~2 holds for $t\ge0$ with $\cH_\cE$ in place of $\cH$, and compute $A$, $w_s$, $\widehat\cL$, and $\widehat\cL_{rob}$ from $\widehat\cK_\cE$. Then part~(i) of Theorem~2 holds for $\hat f^{NTK}$ under its conditions, and part~(ii) holds under condition~(35) if, in addition, Assumption~5 holds with $\cH_\cE$ and $\widehat\cK_\cE$ in place of $\cH$ and $\widehat\cK$.
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} All in module \lean{Ntk}: part~(i) is proved by
+\lean{LimitsToLearning.paper_thm_ntk_llg_i}, part~(ii) for part~(i) of Theorem~2 by
+\lean{LimitsToLearning.paper_thm_ntk_llg_ii_i}, and part~(ii) for part~(ii) of Theorem~2 by
+\lean{LimitsToLearning.paper_thm_ntk_llg_ii_ii}.
+
+\lhead{Lean statement.} The setting is a sequence, indexed by $n$, of base experiments with
+sample sizes $T$ and $m=T_{OOS}$, conditional means $f_t$, innovations $\eps_{t+1}$ and
+conditional variances $\gs^2_{t+1}$ for $t\ge0$, and an information set $\cH^0$, which stands
+for $\cH\vee\sigma(\eps_{-T_0+1},\ldots,\eps_0)$; its filtration is
+$\cG_t=\cH^0\vee\sigma(\eps_1,\ldots,\eps_t)$. Further, for each $n$, a $\sigma$-algebra
+$\Theta$, which stands for $\sigma(\theta_0)$, a number $p$ of parameters, random matrices
+$\Phi_I\in\R^{T\times p}$ and $\Phi_O\in\R^{T_{OOS}\times p}$ of gradient features at the
+training and evaluation dates, and a random penalty $z$. Put $\cH_\cE=\cH^0\vee\Theta$ and
+$\widehat\cK_\cE=\Phi_O\Phi_I'(TzI+\Phi_I\Phi_I')^{-1}$, with Lean's total matrix inverse.
+The NTK experiment has the same samples, the information set $\cH_\cE$, hence the filtration
+$\cH_\cE\vee\cG_t$, and the weights $\widehat\cK_\cE$. The forecast is
+$\hat f^{NTK}=\widehat\cK_\cE y$, and $\widehat\cL_\cE$, $A_\cE$, $W_\cE$, $q$,
+$\widehat\cL_{rob}$, $R^2_{OOS}$ and $\tilde R_*^2=E_{OOS}[f^2]/(E_{OOS}[f^2]+E_{OOS}[\gs^2])$ are
+computed from it. In every part the entries of $\Phi_I$, $\Phi_O$ and $z$ are
+$\cH_\cE$-measurable and $T_{OOS}\to\infty$.
+
+(i) Let, in addition, $\sigma$-algebras $\cD$ and constants $\gs_\eps^2$, $\delta$, $C$ be given.
+Suppose that for every $n$: $\cD$ and $\Theta$ are contained in the ambient $\sigma$-algebra,
+$\cH^0\subseteq\cD$, every $\eps_t$ is $\cD$-measurable, and $\Theta$ is independent of $\cD$;
+that for every $n$ Assumption~4 holds for the base experiment without a measurability condition
+on its weights, that is, $\cH^0$ is contained in the ambient $\sigma$-algebra, every $f_t$ is
+$\cH^0$-measurable, every $\eps_t$ is measurable, and for every $t\ge0$, $\eps_{t+1}$ is
+integrable with $E[\eps_{t+1}\mid\cG_t]=0$, $E[\eps_{t+1}^2\mid\cG_t]=\gs_\eps^2>0$ and
+$E[|\eps_{t+1}|^{4+\delta}\mid\cG_t]\le C$ with $\delta>0$, and $\gs^2_{t+1}=\gs_\eps^2$; that
+$T/T_{OOS}=O(1)$; and that $\tr(A_\cE^2)=o_p(1)$. Then
+$\liminf MSE_{OOS}(\hat f^{NTK})/(1+\widehat\cL_\cE)\ge\gs_\eps^2$ in probability; if $f_t=0$ for
+all $n$, $t$ and outcomes, $MSE_{OOS}(\hat f^{NTK})/(1+\widehat\cL_\cE)-\gs_\eps^2=o_p(1)$; and
+for every real $\mu_f$ with $E_{OOS}[f^2]-\mu_f=o_p(1)$, $\mu_f\ge0$ and, for every $\eta>0$,
+\[
+\Prob\Bigl(\frac{R^2_{OOS}(\hat f^{NTK})+\widehat\cL_\cE}{1+\widehat\cL_\cE}
+>\frac{\mu_f}{\mu_f+\gs_\eps^2}+\eta\Bigr)\to0.
+\]
+
+(ii) Let random variables $C_n$ and a real $\underline\gs^2$ be given, and suppose that for every
+$n$ Assumption~2 holds for the NTK experiment without a measurability condition on its weights,
+that is, the conditions of Assumption~2 with $\cH_\cE$ in place of $\cH$: $\cH_\cE$ is contained
+in the ambient $\sigma$-algebra, $f_t$ and $C_n$ are $\cH_\cE$-measurable, $\eps_t$ is
+measurable, and for $t\ge0$, $\gs^2_{t+1}$ is an $(\cH_\cE\vee\cG_t)$-measurable version of
+$E[\eps_{t+1}^2\mid\cH_\cE\vee\cG_t]$ with $\gs^2_{t+1}\ge\underline\gs^2>0$ everywhere,
+$E[\eps_{t+1}\mid\cH_\cE\vee\cG_t]=0$ localized on the events $\{C_n\le M\}$ (for every real $M$
+and every set $G$ of the conditioning $\sigma$-algebra, $\eps_{t+1}$ is integrable on
+$G\cap\{C_n\le M\}$ with integral zero), and $E[\eps_{t+1}^4\mid\cH_\cE]\le C_n$; and suppose
+$C_n=O_p(1)$. First, if $f_t=0$ for all $n$, $t$ and outcomes, $\widehat\cL_\cE/T_{OOS}=o_p(1)$
+and $\|A_\cE-W_\cE\|_F^2=o_p(1)$, then $R^2_{OOS}(\hat f^{NTK})+\widehat\cL_{rob}=o_p(1)$.
+Second, if instead $\widehat\cL_\cE=O_p(1)$, $\|A_\cE\|_{op}=o_p(1)$, $q=O_p(1)$ and
+$E_{OOS}[f^2]=O_p(1)$, and non-random $\kappa_n\ge0$ satisfy
+$q\le\kappa_n\widehat\cL_\cE E_{OOS}[f^2]+o_p(1)$, then
+$\tilde R_*^2\ge(R^2_{OOS}(\hat f^{NTK})+\widehat\cL_{rob})/(1+\kappa_n\widehat\cL_\cE)-o_p(1)$.
+\clearpage
+\section*{Theorem M.2 (NTK Confidence Bound)}
+\lhead{Printed statement.}
+\begin{printed}
+Suppose Assumption~13 holds and the conditions of case~(a) of Theorem~I.1 hold for the kernel $\widehat\cK_\cE$ under the field $\cH_\cE$ (Appendix~I.5). Let
+\begin{equation*}\tag{M.7}
+\widehat R^2_{\mathrm{LB},\cE}
+:=\frac{R^2_{OOS}(\hat f^{NTK})+\widehat\cL_\cE}{1+\widehat\cL_\cE}.
+\end{equation*}
+Then the conclusions of Theorem~I.1 hold with $\widehat R^2_{\mathrm{LB},\cE}$ and the pivotal estimator $\hat\gs_{R^2,\cE}$ of Appendix~I.5; in particular, for $0<\gamma\le\frac12$,
+\begin{equation*}\tag{M.8}
+\widehat R^2_{\mathrm{LB},\cE}
+-\frac{z_{1-\gamma}\hat\gs_{R^2,\cE}}{\sqrt{T_{OOS}}}
+\end{equation*}
+is an asymptotic one-sided $(1-\gamma)$ confidence bound for $\tilde R_*^2$.
+\end{printed}
+\lhead{Lean theorem.} \lean{LimitsToLearning.paper_thm_ntk_clt_main} (module \lean{NtkClt}). It
+is a corollary of \lean{LimitsToLearning.paper_thm_ntk_clt_app}, the theorem for Theorem~I.3.
+
+\lhead{Lean statement.} Assume the named input \lean{Assumed.HallHeydeCor31}. The setting is
+that of Theorem~M.1: base experiments indexed by $n$, with information set $\cH^0$ standing for
+$\cH\vee\sigma(\eps_{-T_0+1},\ldots,\eps_0)$ and filtration
+$\cG_t=\cH^0\vee\sigma(\eps_1,\ldots,\eps_t)$; $\sigma$-algebras $\Theta$ standing for
+$\sigma(\theta_0)$, with $\cH_\cE=\cH^0\vee\Theta$; and gradient features $\Phi_I\in\R^{T\times
+p}$, $\Phi_O\in\R^{T_{OOS}\times p}$ whose entries are $\cH_\cE$-measurable. Let $\iota$ be a
+finite index set and $u\mapsto z_u$ a penalty grid $\cZ$ on it, the same for every $n$; let
+$\hat\iota_n$ be a random index with $\{\hat\iota_n=u\}\in\cH_\cE$ for every $u$; and let
+$\gs_\eps^2$, $\delta$, $C_0$ be constants. Put
+$\widehat\cK_\cE(u)=\Phi_O\Phi_I'(Tz_uI+\Phi_I\Phi_I')^{-1}$ (Lean's matrix inverse is total)
+and let the NTK experiment have the base samples, the information set $\cH_\cE$ and the weights
+$\widehat\cK_\cE=\widehat\cK_\cE(\hat\iota_n)$ at the reporting penalty. Suppose the hypotheses
+of the Lean theorem for case~(a) of Theorem~I.1, other than the named input, hold for the NTK
+experiments, with the grid consisting of the reporting weights at an added index and of
+$\widehat\cK_\cE(u)$, $u\in\iota$. They are: $T_{OOS}\to\infty$; for every $n$, Assumption~4 with
+$\cH_\cE$ (all conditional moments given $\cH_\cE\vee\cG_t$, $t\ge0$: $\eps_{t+1}$ integrable with
+mean zero, $E[\eps_{t+1}^2\mid\cdot]=\gs_\eps^2>0$,
+$E[|\eps_{t+1}|^{4+\delta}\mid\cdot]\le C_0$, $\delta>0$; $f_t$ and $\widehat\cK_\cE$
+$\cH_\cE$-measurable; the variance field equal to $\gs_\eps^2$); $E[\eps_{t+1}^3\mid\cdot]=0$ and
+$E[\eps_{t+1}^4\mid\cdot]=3\gs_\eps^4$; the three conditions (A.4) for $\widehat\cK_\cE$; the
+predictable quadratic variation and conditional Lindeberg conditions (E.10), with limit $1$, for
+the martingale array in the standardized innovations whose sum is $\Lambda_T$ of (I.14);
+Assumption~11, that $\gs_{R^2}$ of (I.13) for $\widehat\cK_\cE$ is bounded away from zero in
+probability; (I.16) and (I.17); constants $0<c\le C$ with $c\le T/T_{OOS}\le C$ for all large
+$n$; $D=E_{OOS}[y^2]$ bounded away from zero in probability; $A_1,A_2=O_p(1)$;
+$T_{OOS}^{-2}E[\|\widehat\cK_\cE'f_{OOS}\|^2+\|\widehat\cK_\cE f_{IS}\|^2]\to0$; and, at every
+grid point $u$, $\liminf MSE_{OOS}(\hat f^{NTK}(u))/(1+\widehat\cL_\cE(u))\ge\gs_\eps^2$ in
+probability. The expectations in (A.4), (I.16), (I.17) and the condition before the last are
+taken in $[0,\infty]$.
+
+Let $\widehat R^2_{\mathrm{LB},\cE}=(R^2_{OOS}(\hat f^{NTK})+\widehat\cL_\cE)/(1+\widehat\cL_\cE)$,
+$\tilde R_*^2=1-\gs_\eps^2/(E_{OOS}[f^2]+\gs_\eps^2)$, and let $\hat\gs_{R^2,\cE}$ be the square
+root of (I.43): $\max_{0\le x\le\bar x}\max\{0,A_2x^2+A_1x\}/\{(1+\widehat\cL_\cE)^2D^4\}$, with
+$\bar x=\min_{u\in\iota}M(u)/(1+\widehat\cL_\cE(u))$ and $A_1$, $A_2$, $C$, $s=T_{OOS}/T$,
+$\|\hat q_{OOS}\|^2/T=TT_{OOS}^{-2}\|\widehat\cK_\cE'(\hat f^{NTK}-y_{OOS})\|^2$ and
+$\gs_V^2=2TT_{OOS}^{-2}\tr((\widehat\cK_\cE'\widehat\cK_\cE)^2)$ as in Appendix~I.5. Then for
+every $\ga\le0$
+\[
+\limsup_n\Prob\Bigl(\hat\gs_{R^2,\cE}=0\ \text{or}\
+\frac{\sqrt{T_{OOS}}(\tilde R_*^2-\widehat R^2_{\mathrm{LB},\cE})}{\hat\gs_{R^2,\cE}}<\ga\Bigr)
+\le\Phi(\ga),
+\]
+and for $0<\gamma\le\frac12$ and every $z$ with $\Phi(z)=1-\gamma$,
+$\liminf_n\Prob(\widehat R^2_{\mathrm{LB},\cE}-z\hat\gs_{R^2,\cE}/\sqrt{T_{OOS}}\le\tilde
+R_*^2)\ge1-\gamma$.
+\clearpage
+\section*{Proposition N.1}
+\lhead{Printed statement.}
+\begin{printed}
+Let $\widehat\cK\in\R^{m\times(T+m)}$ be $\cH$-measurable and satisfy (N.2), with $A$, $W$, $\widehat\cL$, $\widehat N$, and $q$ as just defined. Then:
+\begin{itemize}
+\item[(i)] Proposition~1 holds with $f=(f_0,\ldots,f_{T+m-1})'$ and $\eps=(\eps_1,\ldots,\eps_{T+m})'$;
+\item[(ii)] under Assumptions~1 and~3, the conclusion of Theorem~1 holds for arbitrary $T/T_{OOS}$, and
+\item[(iii)] under Assumption~2, part~(i) of Theorem~2 holds under (33), and part~(ii) holds under Assumption~5 and $q\le\kappa\widehat\cL E_{OOS}[f^2]+o_p(1)$ for some $\kappa\ge0$.
+\end{itemize}
+\end{printed}
+\lhead{Lean theorems.} All in module \lean{Expanding}, which uses the causal kernel of module
+\lean{Causal}: part~(i) is proved by \lean{LimitsToLearning.paper_prop_expanding_i}, part~(ii) by
+\lean{LimitsToLearning.paper_prop_expanding_ii}, part~(iii) for part~(i) of Theorem~2 by
+\lean{LimitsToLearning.paper_prop_expanding_iii_i}, and part~(iii) for part~(ii) of Theorem~2 by
+\lean{LimitsToLearning.paper_prop_expanding_iii_ii}.
+
+\lhead{Lean statement.} A causal experiment consists of an experiment, that is, sample sizes $T$
+and $m=T_{OOS}$, an information set $\cH$, conditional means $f_t$, innovations $\eps_{t+1}$ and
+conditional variances $\gs_{t+1}^2$ for $t\ge0$, together with a random matrix
+$\widehat\cK\in\R^{m\times(T+m)}$ whose entries are $\cH$-measurable and which is causal,
+$\widehat\cK_{rs}=0$ for $s\ge T+r$. Lean indexes rows and columns from $0$, which shifts both
+sides of this inequality, so it is (N.2). Its sample has the training vectors
+$f=(f_0,\ldots,f_{T+m-1})'$ and $\eps=(\eps_1,\ldots,\eps_{T+m})'$, $y=f+\eps$, and the
+evaluation vectors $(f_T,\ldots,f_{T+m-1})'$ and $(\eps_{T+1},\ldots,\eps_{T+m})'$. The forecast
+is $\hat f=\widehat\cK y$, and $MSE_{OOS}$, $E_{OOS}[y^2]$, $R^2_{OOS}=1-MSE_{OOS}/E_{OOS}[y^2]$,
+$A=\widehat\cK'\widehat\cK/m$, $w_s=A_{ss}$, $W=\diag(w_1,\ldots,w_{T+m})$, $\widehat\cL=\tr A$,
+$\widehat N=\sum_{s=1}^{T+m}w_sy_s^2$, $q=\sum_{s=1}^{T+m}w_sf_{s-1}^2$,
+$\widehat\cL_{rob}=\widehat N/E_{OOS}[y^2]$ and $\widehat\cB,\widehat\cI,\widehat\cV$ of
+(19)--(20) are computed from this sample. Finally
+$\tilde R_*^2=E_{OOS}[f^2]/(E_{OOS}[f^2]+E_{OOS}[\gs^2])$ as in (32).
+
+(i) For every causal experiment and every outcome,
+$MSE_{OOS}(\hat f)=E_{OOS}[\eps^2]+\widehat\cB+\widehat\cI+\widehat\cV$, $\widehat\cB\ge0$ and
+$\widehat\cV\ge0$.
+
+(ii) Let causal experiments be indexed by $n$, let $C_n$ and $C_n'$ be random variables and let
+$\underline\gs^2$ and $\gs_\eps^2$ be reals. Suppose that $m\to\infty$; that for every $n$
+Assumption~1 holds with $C_\cH=C_n$, that is, $\cH$ is contained in the ambient
+$\sigma$-algebra, every $f_t$, $C_n$ and the entries of the single-split weight field of the
+underlying experiment are $\cH$-measurable, every $\eps_t$ is measurable, and for every $t\ge0$,
+with $\cG_t=\cH\vee\sigma(\eps_1,\ldots,\eps_t)$, $\gs_{t+1}^2$ is a $\cG_t$-measurable version
+of $E[\eps_{t+1}^2\mid\cG_t]$ with $\gs_{t+1}^2\ge\underline\gs^2>0$ everywhere,
+$E[\eps_{t+1}\mid\cG_t]=0$ in the localized sense that for every real $M$ and every
+$G\in\cG_t$, $\eps_{t+1}$ is integrable on $G\cap\{C_n\le M\}$ with integral zero,
+$E[\eps_{t+1}^2\mid\cH]=\gs_\eps^2>0$ and $E[\eps_{t+1}^4\mid\cH]\le C_n$; that $C_n=O_p(1)$;
+that for every $n$ the volatility-mixing condition holds with $C'_n$, that is, $C'_n$ is
+$\cH$-measurable and, for every real $M$ and all $s,t\ge1$, the product
+$\mathbf 1\{C_n\le M\}(\gs_s^2-\gs_\eps^2)(\gs_t^2-\gs_\eps^2)$ is integrable and, for every $s$,
+almost surely on $\{C_n\le M\}$ the sum over $t\ge1$ of the absolute values of its conditional
+expectations given $\cH$, taken in $[0,\infty]$, is at most $\max\{C'_n,0\}$; that
+$C'_n=O_p(1)$; and that $\tr(A^2)=o_p(1)$.
+Then $\liminf MSE_{OOS}(\hat f)/(1+\widehat\cL)\ge\gs_\eps^2$ in probability, and if $f_t=0$ for
+all $n$, $t$ and outcomes, $MSE_{OOS}(\hat f)/(1+\widehat\cL)-\gs_\eps^2=o_p(1)$.
+
+(iii) Let causal experiments, random variables $C_n$ and a real $\underline\gs^2$ be given, and
+suppose that $m\to\infty$, that for every $n$ Assumption~2 holds with $C_\cH=C_n$ (the conditions
+listed in (ii) without $E[\eps_{t+1}^2\mid\cH]=\gs_\eps^2$) and that $C_n=O_p(1)$. First, if
+$f_t=0$ for all $n$, $t$ and outcomes, $\widehat\cL/m=o_p(1)$ and $\|A-W\|_F^2=o_p(1)$, then
+$R^2_{OOS}(\hat f)+\widehat\cL_{rob}=o_p(1)$. Second, suppose instead that $\widehat\cL=O_p(1)$,
+$\|A\|_{op}=o_p(1)$ (spectral norm), $q=O_p(1)$ and $E_{OOS}[f^2]=O_p(1)$, and let $\kappa_n\ge0$
+be non-random numbers with $q\le\kappa_n\widehat\cL E_{OOS}[f^2]+o_p(1)$. Then
+$\tilde R_*^2\ge(R^2_{OOS}(\hat f)+\widehat\cL_{rob})/(1+\kappa_n\widehat\cL)-o_p(1)$.
+\clearpage
+\end{document}

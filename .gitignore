@@ -1,0 +1,8 @@
+/.lake/
+__pycache__/
+scripts/_*.lean
+*.aux
+*.log
+*.out
+*.toc
+/.export-marker

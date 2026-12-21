@@ -1,0 +1,306 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,longtable}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Limits to (Machine) Learning: A Lean 4 Verification of the Proofs},
+  pdfauthor={Zhimin Chen, Bryan Kelly, and Semyon Malamud}}
+
+\newcommand{\repourl}{https://github.com/czm319319/CKM_LLG_Lean}
+\newcommand{\releasetag}{v1.0}
+
+\setlength{\textwidth}{6in}
+\setlength{\oddsidemargin}{0.25in}
+\setlength{\evensidemargin}{0.25in}
+\setlength{\textheight}{8.6in}
+\setlength{\topmargin}{-0.3in}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+
+\def\UrlBreaks{\do\.\do\_\do\/}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\repolink}{\expandafter\url\expandafter{\repourl}}
+
+\title{Limits to (Machine) Learning:\\ A Lean 4 Verification of the Proofs}
+\author{Zhimin Chen, Bryan Kelly, and Semyon Malamud\thanks{Zhimin Chen is at Nanyang
+Technological University. Bryan Kelly is at AQR Capital Management, Yale School of Management,
+and NBER. Semyon Malamud is at the Swiss Finance Institute, EPFL, and CEPR, and is a consultant
+to AQR.}}
+\date{Release \releasetag}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This note accompanies a Lean~4 formalization of the proofs in Chen, Kelly, and
+Malamud, ``Limits to (Machine) Learning.'' It describes the package, explains how to check it,
+and shows how to follow the Lean proof of any numbered result of the paper.
+\end{abstract}
+
+\section{The package}
+
+The paper \citep{CKM2026} has 44 numbered results (theorems, propositions, lemmas, corollaries
+and examples), 6 in the main text and 38 in the Appendix and Online Appendix. Each is proved in
+the Lean~4 theorem prover \citep{deMouraUllrich2021} with its mathematical library Mathlib
+\citep{Mathlib2020}. The proofs end in 89 Lean theorems whose names start with \lean{paper_}; together
+they cover every part and case of each result. The paper's numbered assumptions are hypotheses of these
+theorems.
+
+Twenty-four results are proved from Lean and Mathlib alone. The other twenty also use one of
+three textbook theorems that Mathlib does not contain, the \emph{named inputs}:
+\begin{itemize}
+\item the martingale central limit theorem for arrays \citep[Corollary~3.1]{HallHeyde1980},
+  used by 18 results;
+\item the Efron--Stein inequality \citep[Theorem~3.1]{BLM2013}, used by Proposition~G.1;
+\item the universal approximation theorem \citep[Theorem~1]{Hornik1991}, used by
+  Proposition~L.1.
+\end{itemize}
+Each is stated, with its citation, in \texttt{LimitsToLearning/Assumed.lean}, and a theorem that
+uses it takes it as an explicit hypothesis. None is an axiom. Every theorem depends only on Lean's
+three standard axioms, \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, on which
+all of Mathlib also rests.
+
+The repository is organized as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\texttt{LimitsToLearning/} & the formalization, one module per topic\\
+\texttt{LimitsToLearning/Assumed.lean} & the three named inputs\\
+\texttt{results.csv} & printed results, their Lean theorems and named inputs\\
+\texttt{AxiomCheck.lean} & \texttt{\#print axioms} for every \lean{paper_} theorem\\
+\texttt{scripts/check.py} & the checker of Section~2\\
+\texttt{doc/} & this note and the statement ledger\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Checking the proofs}
+
+Install Git, curl, \texttt{elan} (the Lean toolchain manager) and Python~3.7 or later. From the root of the
+repository, run
+\begin{verbatim}
+  lake exe cache get
+  lake build
+  python scripts/check.py
+\end{verbatim}
+The first command downloads the compiled Mathlib for the pinned revision, and the second builds
+the formalization. The checker prints \texttt{CHECK PASSED} only if
+\begin{enumerate}
+\item the build succeeds and no Lean source contains \lean{sorry}, \lean{admit} or
+  \lean{axiom} outside comments and docstrings;
+\item every theorem in \texttt{results.csv} exists and depends only on the three standard
+  axioms;
+\item each theorem assumes exactly the named inputs listed for it in \texttt{results.csv}, and its
+  proof uses each of them;
+\item the \lean{paper_} theorems are exactly those of \texttt{results.csv}.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper & Chen, Kelly, and Malamud, version of December 2026\\
+Repository & \repolink\\
+Release & \releasetag\\
+Lean & \texttt{leanprover/lean4:v4.37.0}\\
+Mathlib & \texttt{v4.37.0}, revision \texttt{b19a33db3379b26e9dd8e640ee93c4f0548fca0a}\\
+Time & Mathlib download 13 minutes; build 42 minutes; checker 4 minutes\\
+Test machine & Intel Core i9-14900 (32 threads), 64~GB RAM, Windows~11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Following a proof}
+
+Find the printed result in the table of Appendix~A, which gives the Lean theorems that prove it.
+After \texttt{lake build}, open the repository folder in VS Code with the Lean~4 extension and
+search for the theorem name among the workspace symbols. The statement lists the hypotheses and
+the conclusion. Hovering over a name shows its type and documentation, and Go to Definition
+opens its definition or proof, so the proof can be followed into the lemmas it uses. The statement ledger, \texttt{doc/ledger.pdf}, quotes each printed
+statement beside the Lean statement written in the paper's notation.
+
+\appendix
+\section{Results}
+
+Each printed result, the Lean theorems that prove it, and the named inputs they assume. Names
+are relative to the namespace \lean{LimitsToLearning}; \texttt{results.csv} gives them in full.
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1\textwidth}}
+{\footnotesize
+\begin{longtable}{@{}L{0.16}L{0.22}L{0.42}L{0.11}@{}}
+\toprule
+Printed result & Part & Lean theorem & Named input\\
+\midrule
+\endfirsthead
+\toprule
+Printed result & Part & Lean theorem & Named input\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Proposition~1 &  & \lean{paper_dec} & none\\
+\addlinespace[2pt]
+Theorem~1 & (a) & \lean{paper_llg1_case_a} & none\\
+ & (b) & \lean{paper_llg1_case_b} & none\\
+\addlinespace[2pt]
+Theorem~2 & (a)(i) & \lean{paper_thm_robust_llg_case_a_i} & none\\
+ & (a)(ii) & \lean{paper_thm_robust_llg_case_a_ii} & none\\
+ & (b)(i) & \lean{paper_thm_robust_llg_case_b_i} & none\\
+ & (b)(ii) & \lean{paper_thm_robust_llg_case_b_ii} & none\\
+\addlinespace[2pt]
+Proposition~2 &  & \lean{paper_param_learning} & none\\
+\addlinespace[2pt]
+Proposition~3 &  & \lean{paper_gap} & none\\
+\addlinespace[2pt]
+Proposition~4 &  & \lean{paper_prop_excess} & none\\
+\addlinespace[2pt]
+Lemma~A.1 &  & \lean{paper_lem_ridge_primitive_conditions} & none\\
+\addlinespace[2pt]
+Lemma~B.1 &  & \lean{paper_lem_robust_pieces} & none\\
+\addlinespace[2pt]
+Proposition~C.1 &  & \lean{paper_prop_eval_only_flips} & none\\
+\addlinespace[2pt]
+Proposition~C.2 &  & \lean{paper_prop_flip_mds} & none\\
+\addlinespace[2pt]
+Lemma~E.1 & (E.2) & \lean{paper_lem_quad} & none\\
+ & (E.3) & \lean{paper_lem_quad_conv} & none\\
+\addlinespace[2pt]
+Lemma~E.2 &  & \lean{paper_ext_sriniv} & Hall--Heyde\\
+\addlinespace[2pt]
+Lemma~E.3 &  & \lean{paper_ext_sriniv_multivar} & Hall--Heyde\\
+\addlinespace[2pt]
+Lemma~F.1 &  & \lean{paper_lem_kappa_identity} & none\\
+\addlinespace[2pt]
+Proposition~F.1 & (i) & \lean{paper_prop_kappa_i} & none\\
+ & (ii) & \lean{paper_prop_kappa_ii} & none\\
+ & (iii) & \lean{paper_prop_kappa_iii} & none\\
+\addlinespace[2pt]
+Example~F.1 &  & \lean{paper_ex_kappa_fixed} & none\\
+\addlinespace[2pt]
+Theorem~G.1 & (G.2) & \lean{paper_thm_feedback_identity} & none\\
+ & (i) & \lean{paper_thm_feedback_i} & none\\
+ & (ii) & \lean{paper_thm_feedback_ii} & none\\
+ & last sentence & \lean{paper_thm_feedback_strict} & none\\
+\addlinespace[2pt]
+Proposition~G.1 & bounds & \lean{paper_prop_stability} & Efron--Stein\\
+ & mean & \lean{paper_prop_stability_mean} & none\\
+ & variance & \lean{paper_prop_stability_var} & Efron--Stein\\
+ & in particular, $o_p(1)$ & \lean{paper_prop_stability_littleOP} & Efron--Stein\\
+ & in particular, Theorem G.1 & \lean{paper_prop_stability_feedback} & Efron--Stein\\
+\addlinespace[2pt]
+Theorem~G.2 & (G.5) & \lean{paper_thm_lowrank_feedback} & none\\
+ & (i) & \lean{paper_thm_lowrank_feedback_i} & none\\
+ & (ii) & \lean{paper_thm_lowrank_feedback_ii} & none\\
+\addlinespace[2pt]
+Theorem~G.3 & $\bar\tau_J\to 0$ & \lean{paper_thm_general_feedback_tau} & none\\
+ & (G.7) & \lean{paper_thm_general_feedback_xi} & none\\
+ & (i) & \lean{paper_thm_general_feedback_i} & none\\
+ & (ii) & \lean{paper_thm_general_feedback_ii} & none\\
+\addlinespace[2pt]
+Theorem~G.4 & (G.8)--(G.10) & \lean{paper_thm_rf_feedback} & none\\
+ & (G.11) & \lean{paper_eq_rf_dK} & none\\
+\addlinespace[2pt]
+Proposition~G.2 & comparison with $\hat f_\perp$ & \lean{paper_prop_feedback_clt} & none\\
+ & in particular, Lemma I.1 & \lean{paper_prop_feedback_clt_mse} & Hall--Heyde\\
+\addlinespace[2pt]
+Proposition~G.3 & comparison with $\hat f_\perp$ & \lean{paper_prop_feedback_clt_tc} & none\\
+ & in particular, Lemma I.1 & \lean{paper_prop_feedback_clt_tc_mse} & Hall--Heyde\\
+\addlinespace[2pt]
+Lemma~G.1 &  & \lean{Gauss.paper_lem_gauss_interp} & none\\
+\addlinespace[2pt]
+Theorem~G.5 &  & \lean{paper_thm_rf_clt} & Hall--Heyde\\
+\addlinespace[2pt]
+Proposition~G.4 & pointwise & \lean{paper_prop_rf_coupling} & none\\
+ & almost everywhere & \lean{paper_prop_rf_coupling_ae} & none\\
+\addlinespace[2pt]
+Lemma~G.2 &  & \lean{paper_lem_feedback_perturbation} & none\\
+\addlinespace[2pt]
+Lemma~G.3 & rate (G.15) & \lean{paper_lem_penalty_feedback_rate} & none\\
+ & (i), Theorem 1(b) & \lean{paper_lem_penalty_feedback_i} & none\\
+ & (i), Theorem 2(b) & \lean{paper_lem_penalty_feedback_i_robust} & none\\
+ & (ii), Assumption 8 & \lean{paper_lem_penalty_feedback_ii_lowrank} & Hall--Heyde\\
+ & (ii), Assumption 9 & \lean{paper_lem_penalty_feedback_ii_tc} & Hall--Heyde\\
+\addlinespace[2pt]
+Lemma~G.4 &  & \lean{paper_lem_penalty_rf} & Hall--Heyde\\
+\addlinespace[2pt]
+Theorem~I.1 & (a) & \lean{paper_main_th_main_text_case_a} & Hall--Heyde\\
+ & (b), Assumption 8 & \lean{paper_main_th_main_text_case_b_lowrank} & Hall--Heyde\\
+ & (b), Assumption 9 & \lean{paper_main_th_main_text_case_b_tc} & Hall--Heyde\\
+ & (c) & \lean{paper_main_th_main_text_case_c} & Hall--Heyde\\
+\addlinespace[2pt]
+Lemma~I.1 &  & \lean{paper_lem_MSE_CLT} & Hall--Heyde\\
+\addlinespace[2pt]
+Theorem~I.2 &  & \lean{paper_main_th_r} & Hall--Heyde\\
+\addlinespace[2pt]
+Proposition~I.1 &  & \lean{paper_super_short_estim} & none\\
+\addlinespace[2pt]
+Theorem~I.3 &  & \lean{paper_thm_ntk_clt_app} & Hall--Heyde\\
+\addlinespace[2pt]
+Theorem~J.1 & (i) & \lean{paper_thm_garch_inference_i} & Hall--Heyde\\
+ & (ii) & \lean{paper_thm_garch_inference_ii} & Hall--Heyde\\
+\addlinespace[2pt]
+Proposition~K.1 &  & \lean{paper_prop_merged} & Hall--Heyde\\
+\addlinespace[2pt]
+Proposition~K.2 & (i) & \lean{paper_prop_merged_app_case_i} & Hall--Heyde\\
+ & (ii) & \lean{paper_prop_merged_app_case_ii} & Hall--Heyde\\
+\addlinespace[2pt]
+Corollary~K.1 &  & \lean{paper_cor_merged_feasible} & Hall--Heyde\\
+\addlinespace[2pt]
+Lemma~K.1 & (K.15) & \lean{paper_lem_merged_pivotal_a} & none\\
+ & consequence, Proposition K.2(i) & \lean{paper_lem_merged_pivotal_b} & Hall--Heyde\\
+ & consequence, Proposition K.2(ii) & \lean{paper_lem_merged_pivotal_case_ii} & Hall--Heyde\\
+\addlinespace[2pt]
+Corollary~K.2 & Proposition K.2(i) & \lean{paper_cor_merged_ensemble} & Hall--Heyde\\
+ & Proposition K.2(ii) & \lean{paper_cor_merged_ensemble_case_ii} & Hall--Heyde\\
+\addlinespace[2pt]
+Proposition~L.1 & (i), tanh & \lean{paper_prop_history_i_tanh} & none\\
+ & (i), ReLU & \lean{paper_prop_history_i_relu} & none\\
+ & (ii) & \lean{paper_prop_history_ii} & none\\
+ & (iii) & \lean{paper_prop_history_iii} & none\\
+ & (iv) & \lean{paper_prop_history_iv} & Hornik\\
+ & (v) & \lean{paper_prop_history_v} & Hornik\\
+\addlinespace[2pt]
+Theorem~M.1 & (i) & \lean{paper_thm_ntk_llg_i} & none\\
+ & (ii), Theorem 2(i) & \lean{paper_thm_ntk_llg_ii_i} & none\\
+ & (ii), Theorem 2(ii) & \lean{paper_thm_ntk_llg_ii_ii} & none\\
+\addlinespace[2pt]
+Theorem~M.2 &  & \lean{paper_thm_ntk_clt_main} & Hall--Heyde\\
+\addlinespace[2pt]
+Proposition~N.1 & (i) & \lean{paper_prop_expanding_i} & none\\
+ & (ii) & \lean{paper_prop_expanding_ii} & none\\
+ & (iii), Theorem 2(i) & \lean{paper_prop_expanding_iii_i} & none\\
+ & (iii), Theorem 2(ii) & \lean{paper_prop_expanding_iii_ii} & none\\
+\end{longtable}}
+
+\begin{thebibliography}{9}
+
+\bibitem[Boucheron et~al.(2013)Boucheron, Lugosi, and Massart]{BLM2013}
+Boucheron, S., G. Lugosi, and P. Massart (2013). \emph{Concentration Inequalities: A Nonasymptotic
+Theory of Independence}. Oxford: Oxford University Press.
+
+\bibitem[Chen et~al.(2026)Chen, Kelly, and Malamud]{CKM2026}
+Chen, Z., B. Kelly, and S. Malamud (2026). Limits to (machine) learning. Working paper, version of December 2026.
+
+\bibitem[de~Moura and Ullrich(2021)]{deMouraUllrich2021}
+de~Moura, L. and S. Ullrich (2021). The Lean 4 theorem prover and programming language. In
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, pp.~625--635.
+Cham: Springer.
+
+\bibitem[Hall and Heyde(1980)]{HallHeyde1980}
+Hall, P. and C. C. Heyde (1980). \emph{Martingale Limit Theory and Its Application}. New York:
+Academic Press.
+
+\bibitem[Hornik(1991)]{Hornik1991}
+Hornik, K. (1991). Approximation capabilities of multilayer feedforward networks. \emph{Neural
+Networks} 4(2), 251--257.
+
+\bibitem[{The mathlib Community}(2020)]{Mathlib2020}
+The mathlib Community (2020). The Lean mathematical library. In \emph{Proceedings of the 9th ACM
+SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, pp.~367--381.
+
+\end{thebibliography}
+
+\end{document}

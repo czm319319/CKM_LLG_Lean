@@ -1,0 +1,90 @@
+kind,number,part,lean_name,named_input
+Proposition,1,,LimitsToLearning.paper_dec,
+Theorem,1,(a),LimitsToLearning.paper_llg1_case_a,
+Theorem,1,(b),LimitsToLearning.paper_llg1_case_b,
+Theorem,2,(a)(i),LimitsToLearning.paper_thm_robust_llg_case_a_i,
+Theorem,2,(a)(ii),LimitsToLearning.paper_thm_robust_llg_case_a_ii,
+Theorem,2,(b)(i),LimitsToLearning.paper_thm_robust_llg_case_b_i,
+Theorem,2,(b)(ii),LimitsToLearning.paper_thm_robust_llg_case_b_ii,
+Proposition,2,,LimitsToLearning.paper_param_learning,
+Proposition,3,,LimitsToLearning.paper_gap,
+Proposition,4,,LimitsToLearning.paper_prop_excess,
+Lemma,A.1,,LimitsToLearning.paper_lem_ridge_primitive_conditions,
+Lemma,B.1,,LimitsToLearning.paper_lem_robust_pieces,
+Proposition,C.1,,LimitsToLearning.paper_prop_eval_only_flips,
+Proposition,C.2,,LimitsToLearning.paper_prop_flip_mds,
+Lemma,E.1,(E.2),LimitsToLearning.paper_lem_quad,
+Lemma,E.1,(E.3),LimitsToLearning.paper_lem_quad_conv,
+Lemma,E.2,,LimitsToLearning.paper_ext_sriniv,Hall–Heyde
+Lemma,E.3,,LimitsToLearning.paper_ext_sriniv_multivar,Hall–Heyde
+Lemma,F.1,,LimitsToLearning.paper_lem_kappa_identity,
+Proposition,F.1,(i),LimitsToLearning.paper_prop_kappa_i,
+Proposition,F.1,(ii),LimitsToLearning.paper_prop_kappa_ii,
+Proposition,F.1,(iii),LimitsToLearning.paper_prop_kappa_iii,
+Example,F.1,,LimitsToLearning.paper_ex_kappa_fixed,
+Theorem,G.1,(G.2),LimitsToLearning.paper_thm_feedback_identity,
+Theorem,G.1,(i),LimitsToLearning.paper_thm_feedback_i,
+Theorem,G.1,(ii),LimitsToLearning.paper_thm_feedback_ii,
+Theorem,G.1,last sentence,LimitsToLearning.paper_thm_feedback_strict,
+Proposition,G.1,bounds,LimitsToLearning.paper_prop_stability,Efron–Stein
+Proposition,G.1,mean,LimitsToLearning.paper_prop_stability_mean,
+Proposition,G.1,variance,LimitsToLearning.paper_prop_stability_var,Efron–Stein
+Proposition,G.1,"in particular, o_p(1)",LimitsToLearning.paper_prop_stability_littleOP,Efron–Stein
+Proposition,G.1,"in particular, Theorem G.1",LimitsToLearning.paper_prop_stability_feedback,Efron–Stein
+Theorem,G.2,(G.5),LimitsToLearning.paper_thm_lowrank_feedback,
+Theorem,G.2,(i),LimitsToLearning.paper_thm_lowrank_feedback_i,
+Theorem,G.2,(ii),LimitsToLearning.paper_thm_lowrank_feedback_ii,
+Theorem,G.3,τ̄_J → 0,LimitsToLearning.paper_thm_general_feedback_tau,
+Theorem,G.3,(G.7),LimitsToLearning.paper_thm_general_feedback_xi,
+Theorem,G.3,(i),LimitsToLearning.paper_thm_general_feedback_i,
+Theorem,G.3,(ii),LimitsToLearning.paper_thm_general_feedback_ii,
+Theorem,G.4,(G.8)–(G.10),LimitsToLearning.paper_thm_rf_feedback,
+Theorem,G.4,(G.11),LimitsToLearning.paper_eq_rf_dK,
+Proposition,G.2,comparison with f̂_⊥,LimitsToLearning.paper_prop_feedback_clt,
+Proposition,G.2,"in particular, Lemma I.1",LimitsToLearning.paper_prop_feedback_clt_mse,Hall–Heyde
+Proposition,G.3,comparison with f̂_⊥,LimitsToLearning.paper_prop_feedback_clt_tc,
+Proposition,G.3,"in particular, Lemma I.1",LimitsToLearning.paper_prop_feedback_clt_tc_mse,Hall–Heyde
+Lemma,G.1,,LimitsToLearning.Gauss.paper_lem_gauss_interp,
+Theorem,G.5,,LimitsToLearning.paper_thm_rf_clt,Hall–Heyde
+Proposition,G.4,pointwise,LimitsToLearning.paper_prop_rf_coupling,
+Proposition,G.4,almost everywhere,LimitsToLearning.paper_prop_rf_coupling_ae,
+Lemma,G.2,,LimitsToLearning.paper_lem_feedback_perturbation,
+Lemma,G.3,rate (G.15),LimitsToLearning.paper_lem_penalty_feedback_rate,
+Lemma,G.3,"(i), Theorem 1(b)",LimitsToLearning.paper_lem_penalty_feedback_i,
+Lemma,G.3,"(i), Theorem 2(b)",LimitsToLearning.paper_lem_penalty_feedback_i_robust,
+Lemma,G.3,"(ii), Assumption 8",LimitsToLearning.paper_lem_penalty_feedback_ii_lowrank,Hall–Heyde
+Lemma,G.3,"(ii), Assumption 9",LimitsToLearning.paper_lem_penalty_feedback_ii_tc,Hall–Heyde
+Lemma,G.4,,LimitsToLearning.paper_lem_penalty_rf,Hall–Heyde
+Theorem,I.1,(a),LimitsToLearning.paper_main_th_main_text_case_a,Hall–Heyde
+Theorem,I.1,"(b), Assumption 8",LimitsToLearning.paper_main_th_main_text_case_b_lowrank,Hall–Heyde
+Theorem,I.1,"(b), Assumption 9",LimitsToLearning.paper_main_th_main_text_case_b_tc,Hall–Heyde
+Theorem,I.1,(c),LimitsToLearning.paper_main_th_main_text_case_c,Hall–Heyde
+Lemma,I.1,,LimitsToLearning.paper_lem_MSE_CLT,Hall–Heyde
+Theorem,I.2,,LimitsToLearning.paper_main_th_r,Hall–Heyde
+Proposition,I.1,,LimitsToLearning.paper_super_short_estim,
+Theorem,I.3,,LimitsToLearning.paper_thm_ntk_clt_app,Hall–Heyde
+Theorem,J.1,(i),LimitsToLearning.paper_thm_garch_inference_i,Hall–Heyde
+Theorem,J.1,(ii),LimitsToLearning.paper_thm_garch_inference_ii,Hall–Heyde
+Proposition,K.1,,LimitsToLearning.paper_prop_merged,Hall–Heyde
+Proposition,K.2,(i),LimitsToLearning.paper_prop_merged_app_case_i,Hall–Heyde
+Proposition,K.2,(ii),LimitsToLearning.paper_prop_merged_app_case_ii,Hall–Heyde
+Corollary,K.1,,LimitsToLearning.paper_cor_merged_feasible,Hall–Heyde
+Lemma,K.1,(K.15),LimitsToLearning.paper_lem_merged_pivotal_a,
+Lemma,K.1,"consequence, Proposition K.2(i)",LimitsToLearning.paper_lem_merged_pivotal_b,Hall–Heyde
+Lemma,K.1,"consequence, Proposition K.2(ii)",LimitsToLearning.paper_lem_merged_pivotal_case_ii,Hall–Heyde
+Corollary,K.2,Proposition K.2(i),LimitsToLearning.paper_cor_merged_ensemble,Hall–Heyde
+Corollary,K.2,Proposition K.2(ii),LimitsToLearning.paper_cor_merged_ensemble_case_ii,Hall–Heyde
+Proposition,L.1,"(i), tanh",LimitsToLearning.paper_prop_history_i_tanh,
+Proposition,L.1,"(i), ReLU",LimitsToLearning.paper_prop_history_i_relu,
+Proposition,L.1,(ii),LimitsToLearning.paper_prop_history_ii,
+Proposition,L.1,(iii),LimitsToLearning.paper_prop_history_iii,
+Proposition,L.1,(iv),LimitsToLearning.paper_prop_history_iv,Hornik
+Proposition,L.1,(v),LimitsToLearning.paper_prop_history_v,Hornik
+Theorem,M.1,(i),LimitsToLearning.paper_thm_ntk_llg_i,
+Theorem,M.1,"(ii), Theorem 2(i)",LimitsToLearning.paper_thm_ntk_llg_ii_i,
+Theorem,M.1,"(ii), Theorem 2(ii)",LimitsToLearning.paper_thm_ntk_llg_ii_ii,
+Theorem,M.2,,LimitsToLearning.paper_thm_ntk_clt_main,Hall–Heyde
+Proposition,N.1,(i),LimitsToLearning.paper_prop_expanding_i,
+Proposition,N.1,(ii),LimitsToLearning.paper_prop_expanding_ii,
+Proposition,N.1,"(iii), Theorem 2(i)",LimitsToLearning.paper_prop_expanding_iii_i,
+Proposition,N.1,"(iii), Theorem 2(ii)",LimitsToLearning.paper_prop_expanding_iii_ii,
